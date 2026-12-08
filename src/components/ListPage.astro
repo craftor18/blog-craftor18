@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import Sidebar from './Sidebar.astro';
+import type { Post } from '../utils/posts';
+interface Props { title: string; subtitle?: string; posts: Post[]; page?: number; pages?: number; base?: string; emoji?: string }
+const { title, subtitle, posts, page = 1, pages = 1, base = '', emoji = '' } = Astro.props;
+const href = (n: number) => (n <= 1 ? `${base}/` : `${base}/page/${n}/`);
+---
+<BaseLayout title={page > 1 ? `${title}（第 ${page} 页）` : title} description={subtitle}>
+  <div class="container">
+    <header class="list-head card card-pad">
+      <h1 class="page-title">{emoji} <span class="grad-text">{title}</span></h1>
+      {subtitle && <p class="page-sub">{subtitle}</p>}
+      <slot name="head" />
+    </header>
+    <div class="grid-2">
+      <div class="main-col">
+        <slot name="before" />
+        {posts.length === 0 ? <p class="empty card">这里还空空如也～ (｡•́︿•̀｡)</p> : (
+          <div class="list">{posts.map((p, i) => <PostCard post={p} index={i} />)}</div>
+        )}
+        {pages > 1 && (
+          <nav class="pager" aria-label="分页">
+            {page > 1 ? <a class="btn btn-ghost" href={href(page - 1)} rel="prev">← 上一页</a> : null}
+            <span class="cur">第 {page} / {pages} 页</span>
+            {page < pages ? <a class="btn btn-ghost" href={href(page + 1)} rel="next">下一页 →</a> : null}
+          </nav>
+        )}
+      </div>
+      <Sidebar />
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .list-head { margin-bottom: 22px; background-image: var(--grad-soft); }
+  .list-head .page-sub { margin-bottom: 0; }
+  .list { display: grid; gap: 16px; }
+  .main-col { min-width: 0; }
+</style>

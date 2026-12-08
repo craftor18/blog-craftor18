@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# 星屑生信手帐 · 后台配置（Sveltia CMS）
+# 本地：npm run dev 后用 Chrome/Edge 打开 http://localhost:4321/admin/ → “Work with Local Repository”，选择项目根目录
+# 线上：https://craftor18.top/admin/ → “Sign In with Token”（GitHub fine-grained token，仅需本仓库 Contents 读写权限）
+backend:
+  name: github
+  # TODO: 创建 GitHub 仓库后改成真实的 “用户名/仓库名”
+  repo: craftor18/blog-craftor18
+  branch: main
+  commit_messages:
+    create: "content: 新建 {{collection}} 「{{slug}}」"
+    update: "content: 更新 {{collection}} 「{{slug}}」"
+    delete: "content: 删除 {{collection}} 「{{slug}}」"
+    uploadMedia: "media: 上传 {{path}}"
+    deleteMedia: "media: 删除 {{path}}"
+
+site_url: https://craftor18.top
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+slug:
+  encoding: ascii
+  sanitize_replacement: "-"
+  timezone: local
+
+collections:
+  - name: notes
+    label: 🧬 学习笔记
+    label_singular: 学习笔记
+    folder: src/content/notes
+    create: true
+    extension: md
+    format: frontmatter
+    slug:
+      template: "{{year}}-{{month}}-{{day}}-{{uuid_shorter}}"
+      hint: 文件名（即网址），建议改成英文短语，如 2026-12-08-deseq2-notes
+    summary: "{{title}} · {{pubDate | date('YYYY-MM-DD')}}"
+    sortable_fields: [pubDate, title, category]
+    view_filters:
+      - { label: 草稿, field: draft, pattern: true }
+      - { label: 示例, field: sample, pattern: true }
+    fields: &postFields
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布时间, name: pubDate, widget: datetime }
+      - { label: 更新时间, name: updatedDate, widget: datetime, required: false }
+      - { label: 分类, name: category, widget: string, default: 未分类 }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 置顶, name: pinned, widget: boolean, default: false, required: false }
+      - { label: 草稿（不发布）, name: draft, widget: boolean, default: false, required: false }
+      - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
+      - { label: 来源, name: source, widget: hidden, default: cms }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: logs
+    label: 📓 工作日志
+    label_singular: 工作日志
+    folder: src/content/logs
+    create: true
+    extension: md
+    format: frontmatter
+    slug:
+      template: "{{year}}-{{month}}-{{day}}-{{uuid_shorter}}"
+      hint: 文件名（即网址），建议改成英文短语，如 2026-12-08-deseq2-notes
+    summary: "{{title}} · {{pubDate | date('YYYY-MM-DD')}}"
+    sortable_fields: [pubDate, title, category]
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布时间, name: pubDate, widget: datetime }
+      - { label: 分类, name: category, widget: select, options: [日常记录, 项目记录, 周报, 会议, 踩坑], default: 日常记录 }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 心情, name: mood, widget: select, options: ["😆", "😌", "🤔", "😵", "🥳", "😴"], required: false }
+      - { label: 工时（小时）, name: hours, widget: number, value_type: float, min: 0, required: false }
+      - { label: 草稿（不发布）, name: draft, widget: boolean, default: false, required: false }
+      - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
+      - { label: 来源, name: source, widget: hidden, default: cms }
+      - { label: 正文, name: body, widget: markdown }

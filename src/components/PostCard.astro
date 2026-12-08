@@ -1,0 +1,46 @@
+---
+import { SECTIONS } from '../site.config';
+import { type Post, postUrl, tagUrl, categoryUrl, fmtDate, readingStats } from '../utils/posts';
+interface Props { post: Post; index?: number }
+const { post, index = 0 } = Astro.props;
+const sec = SECTIONS[post.section];
+const { minutes } = readingStats(post.body);
+const d = post.data;
+---
+<article class="post-card card reveal" style={`animation-delay:${Math.min(index, 8) * 60}ms`}>
+  <div class="meta-top">
+    <a class={`chip ${post.section}`} href={`/${post.section}/`}>{sec.emoji} {sec.name}</a>
+    <a class="chip" href={categoryUrl(d.category)}>📂 {d.category}</a>
+    {d.pinned && <span class="chip pin">📌 置顶</span>}
+    {d.sample && <span class="chip sample" title="这是一篇示例文章">示例</span>}
+  </div>
+  <h3 class="title"><a href={postUrl(post)}>{d.title}</a></h3>
+  {d.description && <p class="desc">{d.description}</p>}
+  <div class="meta">
+    <time datetime={d.pubDate.toISOString()}>🗓 {fmtDate(d.pubDate)}</time>
+    <span>⏱ {minutes} 分钟</span>
+    {d.mood && <span>心情 {d.mood}</span>}
+  </div>
+  {d.tags.length > 0 && (
+    <ul class="chips tags" aria-label="标签">
+      {d.tags.slice(0, 5).map((t) => <li><a class="chip" href={tagUrl(t)}>#{t}</a></li>)}
+    </ul>
+  )}
+  <span class="corner" aria-hidden="true">{sec.emoji}</span>
+</article>
+<style>
+  .post-card { padding: 20px 22px 18px; overflow: hidden; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+  .post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgb(226 70 138 / .35); }
+  .post-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--grad); opacity: 0; transition: opacity .25s; }
+  .post-card:hover::before { opacity: 1; }
+  .meta-top { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; position: relative; z-index: 1; }
+  .pin { color: var(--primary-ink); }
+  .title { margin: 4px 0 6px; font-size: 1.2rem; line-height: 1.45; }
+  .title a { color: var(--text); text-decoration: none; background: linear-gradient(var(--primary), var(--primary)) 0 100% / 0 2px no-repeat; transition: background-size .3s, color .2s; }
+  .title a:hover { color: var(--primary-ink); background-size: 100% 2px; }
+  .title a::after { content: ''; position: absolute; inset: 0; z-index: 0; }
+  .desc { margin: 0 0 10px; color: var(--text-2); font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; color: var(--muted); }
+  .tags { margin-top: 10px; position: relative; z-index: 1; }
+  .corner { position: absolute; right: -6px; bottom: -14px; font-size: 4.2rem; opacity: .08; transform: rotate(-12deg); pointer-events: none; }
+</style>

@@ -1,0 +1,44 @@
+---
+// 可选：giscus 评论（基于 GitHub Discussions）。未配置环境变量时不渲染。
+const repo = import.meta.env.PUBLIC_GISCUS_REPO;
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
+const category = import.meta.env.PUBLIC_GISCUS_CATEGORY;
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+const enabled = Boolean(repo && repoId && category && categoryId);
+---
+{enabled ? (
+  <section class="comments card card-pad" aria-label="评论">
+    <h2>💬 评论</h2>
+    <div class="giscus-holder" data-repo={repo} data-repo-id={repoId} data-category={category} data-category-id={categoryId}></div>
+  </section>
+) : null}
+{enabled && (
+  <script>
+    const holder = document.querySelector<HTMLElement>('.giscus-holder');
+    if (holder) {
+      const load = () => {
+        const s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true; s.crossOrigin = 'anonymous';
+        const d = holder.dataset;
+        const attrs: Record<string, string> = {
+          'data-repo': d.repo!, 'data-repo-id': d.repoId!, 'data-category': d.category!, 'data-category-id': d.categoryId!,
+          'data-mapping': 'pathname', 'data-strict': '1', 'data-reactions-enabled': '1', 'data-emit-metadata': '0',
+          'data-input-position': 'top', 'data-lang': 'zh-CN', 'data-loading': 'lazy',
+          'data-theme': document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light',
+        };
+        for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+        holder.appendChild(s);
+      };
+      new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' }).observe(holder);
+      window.addEventListener('themechange', (e) => {
+        const f = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+        f?.contentWindow?.postMessage({ giscus: { setConfig: { theme: (e as CustomEvent).detail === 'dark' ? 'dark_dimmed' : 'light' } } }, 'https://giscus.app');
+      });
+    }
+  </script>
+)}
+<style>
+  .comments { margin-top: 24px; }
+  .comments h2 { margin: 0 0 12px; font-size: 1.1rem; }
+</style>

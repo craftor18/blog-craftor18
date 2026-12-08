@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SECTIONS } from '../site.config';
+import { getPosts, postUrl, fmtDate, dateParts } from '../utils/posts';
+const posts = await getPosts();
+const years = new Map<number, Map<number, typeof posts>>();
+for (const p of posts) {
+  const { y, m } = dateParts(p.data.pubDate);
+  if (!years.has(y)) years.set(y, new Map());
+  const ym = years.get(y)!;
+  if (!ym.has(m)) ym.set(m, []);
+  ym.get(m)!.push(p);
+}
+---
+<BaseLayout title="归档" description="按时间浏览全部文章">
+  <div class="container narrow">
+    <header class="card card-pad head">
+      <h1 class="page-title">🗂️ <span class="grad-text">归档</span></h1>
+      <p class="page-sub">共 {posts.length} 篇 · 学习笔记 {posts.filter((p) => p.section === 'notes').length} · 工作日志 {posts.filter((p) => p.section === 'logs').length}</p>
+      <div class="filters" role="group" aria-label="按栏目筛选">
+        <button type="button" class="chip on" data-f="all" aria-pressed="true">全部</button>
+        <button type="button" class="chip notes" data-f="notes" aria-pressed="false">🧬 学习笔记</button>
+        <button type="button" class="chip logs" data-f="logs" aria-pressed="false">📓 工作日志</button>
+      </div>
+    </header>
+    {[...years.entries()].map(([y, months]) => (
+      <section class="year card card-pad">
+        <h2>{y} <small class="muted">{[...months.values()].flat().length} 篇</small></h2>
+        {[...months.entries()].map(([m, list]) => (
+          <div class="month">
+            <h3>{m} 月</h3>
+            <ul>
+              {list.map((p) => (
+                <li data-sec={p.section}>
+                  <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate).slice(5)}</time>
+                  <span class={`dot ${p.section}`} title={SECTIONS[p.section].name} aria-hidden="true"></span>
+                  <a href={postUrl(p)}>{p.data.title}</a>
+                  <span class="sr-only">（{SECTIONS[p.section].name}）</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+<style>
+  .narrow { max-width: 900px; }
+  .head { margin-bottom: 22px; background-image: var(--grad-soft); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters .chip { cursor: pointer; min-height: 34px; padding: 4px 14px; font-size: .9rem; }
+  .filters .chip.on { background: var(--grad); color: #fff; border-color: transparent; text-shadow: 0 1px 2px rgb(80 20 80 / .35); }
+  .year { margin-bottom: 18px; }
+  .year h2 { margin: 0 0 6px; font-size: 1.6rem; }
+  .year h2 small { font-size: .9rem; font-weight: 400; }
+  .month h3 { font-size: 1rem; color: var(--lavender); margin: 14px 0 6px; }
+  .month ul { list-style: none; margin: 0; padding: 0 0 0 4px; border-left: 2px dashed var(--border); }
+  .month li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0 6px 14px; min-width: 0; }
+  .month li[hidden] { display: none; }
+  time { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); flex: none; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+  .dot.notes { background: var(--sky); } .dot.logs { background: var(--primary); }
+  .month a { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+  .month a:hover { color: var(--primary-ink); }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters [data-f]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    btns.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll<HTMLElement>('li[data-sec]').forEach((li) => { li.hidden = f !== 'all' && li.dataset.sec !== f; });
+  }));
+</script>

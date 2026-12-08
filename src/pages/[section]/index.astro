@@ -1,0 +1,18 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import Heatmap from '../../components/Heatmap.astro';
+import { SECTIONS, SITE, type SectionKey } from '../../site.config';
+import { getPosts } from '../../utils/posts';
+export function getStaticPaths() {
+  return (Object.keys(SECTIONS) as SectionKey[]).map((section) => ({ params: { section } }));
+}
+const section = Astro.params.section as SectionKey;
+const s = SECTIONS[section];
+const all = await getPosts(section);
+const pinned = all.filter((p) => p.data.pinned);
+const ordered = [...pinned, ...all.filter((p) => !p.data.pinned)];
+const pages = Math.max(1, Math.ceil(ordered.length / SITE.pageSize));
+---
+<ListPage title={s.name} subtitle={s.desc} emoji={s.emoji} posts={ordered.slice(0, SITE.pageSize)} page={1} pages={pages} base={`/${section}`}>
+  {section === 'logs' && <div slot="before" style="margin-bottom:18px"><Heatmap posts={all} title="工作日志热力图" /></div>}
+</ListPage>

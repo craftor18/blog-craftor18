@@ -1,0 +1,13 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { getPosts, slugify } from '../../utils/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const cats = [...new Set(posts.map((p) => p.data.category))];
+  return cats.map((c) => ({ params: { category: slugify(c) }, props: { name: c, posts: posts.filter((p) => p.data.category === c) } }));
+}
+const { name, posts } = Astro.props;
+---
+<ListPage title={`分类：${name}`} subtitle={`共 ${posts.length} 篇文章`} emoji="📂" posts={posts}>
+  <a slot="head" href="/categories/">← 全部分类</a>
+</ListPage>

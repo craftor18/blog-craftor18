@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+const tips = [
+  '欢迎回来～今天也要好好比对序列哦！',
+  '小提示：按 / 键可以快速打开搜索 ✨',
+  'samtools sort 之前记得确认内存参数 -m ～',
+  'FASTQ 的 Phred+33：质量值 = ASCII − 33 哦',
+  '写日志是对未来的自己最温柔的事 📓',
+  '点右上角的月亮可以切换夜间模式 🌙',
+  'conda 环境乱了？试试 micromamba，又快又省心～',
+  'P 值不显著也没关系，先检查一下批次效应吧！',
+];
+---
+<aside class="mascot" aria-label="看板娘">
+  <div class="bubble" role="status" aria-live="polite" hidden></div>
+  <div class="panel" hidden>
+    <button type="button" class="mini" data-act="tip">💬 换一句</button>
+    <button type="button" class="mini" data-act="sakura">🌸 樱花开关</button>
+    <button type="button" class="mini" data-act="hide">🙈 隐藏</button>
+  </div>
+  <button type="button" class="face" aria-label="和看板娘互动" aria-expanded="false">
+    <Image src={avatar} alt="" width={84} height={84} densities={[1, 2]} loading="lazy" decoding="async" />
+  </button>
+</aside>
+<button type="button" class="mascot-restore" aria-label="召唤看板娘" hidden>🌸</button>
+<script define:vars={{ tips }}>
+  (function () {
+    var root = document.querySelector('.mascot');
+    var restore = document.querySelector('.mascot-restore');
+    if (!root || !restore) return;
+    var bubble = root.querySelector('.bubble');
+    var panel = root.querySelector('.panel');
+    var face = root.querySelector('.face');
+    var timer = 0;
+    var hidden = false;
+    try { hidden = localStorage.getItem('mascot') === 'off'; } catch (e) {}
+    var setHidden = function (v) {
+      hidden = v; root.hidden = v; restore.hidden = !v;
+      try { localStorage.setItem('mascot', v ? 'off' : 'on'); } catch (e) {}
+    };
+    setHidden(hidden);
+    var say = function (text) {
+      bubble.textContent = text || tips[Math.floor(Math.random() * tips.length)];
+      bubble.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(function () { bubble.hidden = true; }, 5200);
+    };
+    face.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      face.setAttribute('aria-expanded', String(open));
+      if (open) say();
+    });
+    panel.addEventListener('click', function (e) {
+      var act = e.target.closest('[data-act]');
+      if (!act) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'tip') say();
+      if (a === 'hide') { panel.hidden = true; setHidden(true); }
+      if (a === 'sakura') {
+        var off = false;
+        try { off = localStorage.getItem('sakura') === 'off'; localStorage.setItem('sakura', off ? 'on' : 'off'); } catch (e) {}
+        window.dispatchEvent(new Event('sakura-toggle'));
+        say(off ? '樱花飘起来啦～🌸' : '樱花先休息一下～');
+      }
+    });
+    // 移动端：向下滚动时收起看板娘，避免遮挡正文；向上滚动或回到顶部时再出现
+    var lastY = window.scrollY;
+    var mq = window.matchMedia('(max-width: 767px)');
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      var away = mq.matches && y > 200 && y > lastY;
+      root.classList.toggle('tucked', away);
+      if (away) { panel.hidden = true; bubble.hidden = true; face.setAttribute('aria-expanded', 'false'); }
+      lastY = y;
+    }, { passive: true });
+    restore.addEventListener('click', function () { setHidden(false); say('我回来啦！'); });
+    var h = new Date().getHours();
+    setTimeout(function () {
+      if (hidden) return;
+      say(h < 6 ? '这么晚还在跑流程吗？早点休息哦 🌙' : h < 12 ? '早上好！今天的任务清单列好了吗？☀️' : h < 18 ? '下午好～来杯咖啡继续比对吧 ☕' : '晚上好！记得写今天的工作日志 📓');
+    }, 2500);
+  })();
+</script>
+<style>
+  .mascot { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(280px, calc(100vw - 90px)); }
+  .face { width: 76px; height: 76px; padding: 0; border-radius: 50%; border: 3px solid #fff; background: var(--grad); cursor: pointer; box-shadow: var(--shadow-lg); overflow: hidden; animation: floaty 4s ease-in-out infinite; }
+  .face :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .face:hover { transform: scale(1.06); }
+  @keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  .bubble { position: relative; padding: 10px 14px; border-radius: 16px; background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: .88rem; line-height: 1.55; color: var(--text); animation: pop .25s ease; }
+  .bubble::after { content: ''; position: absolute; left: 30px; bottom: -7px; width: 12px; height: 12px; background: var(--surface-solid); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
+  .bubble[hidden], .panel[hidden], .mascot[hidden], .mascot-restore[hidden] { display: none; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+  .panel { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini { font-size: .8rem; padding: 6px 10px; min-height: 32px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); cursor: pointer; color: var(--text-2); }
+  .mini:hover { border-color: var(--primary); color: var(--primary-ink); }
+  .mascot-restore { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; font-size: 1.2rem; }
+  .mascot { transition: transform .35s ease, opacity .35s ease; }
+  .mascot.tucked { transform: translateX(-130%); opacity: 0; pointer-events: none; }
+  @media (max-width: 767px) { .face { width: 50px; height: 50px; border-width: 2px; } .bubble { font-size: .82rem; } }
+  @media print { .mascot, .mascot-restore { display: none; } }
+</style>

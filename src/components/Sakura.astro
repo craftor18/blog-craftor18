@@ -1,0 +1,80 @@
+---
+// 樱花飘落：轻量 Canvas 动画。
+// - 尊重 prefers-reduced-motion；页面隐藏时暂停；移动端减少数量
+// - 可通过看板娘面板开关（localStorage: sakura=off）
+---
+<canvas id="sakura" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.getElementById('sakura') as HTMLCanvasElement | null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  type Petal = { x: number; y: number; s: number; vx: number; vy: number; r: number; vr: number; f: number; vf: number; hue: number };
+  let ctx: CanvasRenderingContext2D | null = null;
+  let petals: Petal[] = [];
+  let raf = 0;
+  let w = 0, h = 0, dpr = 1;
+  let running = false;
+
+  const enabled = () => {
+    try { if (localStorage.getItem('sakura') === 'off') return false; } catch {}
+    return !reduce.matches;
+  };
+  const resize = () => {
+    if (!canvas) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const make = (initial = false): Petal => ({
+    x: Math.random() * w, y: initial ? Math.random() * h : -20,
+    s: 6 + Math.random() * 7, vx: -0.3 + Math.random() * 0.9, vy: 0.5 + Math.random() * 0.9,
+    r: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.03,
+    f: Math.random() * Math.PI * 2, vf: 0.01 + Math.random() * 0.03, hue: 330 + Math.random() * 25,
+  });
+  const draw = (p: Petal) => {
+    if (!ctx) return;
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.abs(Math.cos(p.f)) * 0.7 + 0.3);
+    ctx.beginPath();
+    ctx.moveTo(0, -p.s);
+    ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.7, p.s * 0.6, 0, p.s);
+    ctx.bezierCurveTo(-p.s * 0.7, p.s * 0.6, -p.s * 0.9, -p.s * 0.6, 0, -p.s);
+    ctx.fillStyle = `hsla(${p.hue}, 90%, 82%, 0.85)`;
+    ctx.fill();
+    ctx.restore();
+  };
+  const tick = () => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of petals) {
+      p.x += p.vx + Math.sin(p.f) * 0.4; p.y += p.vy; p.r += p.vr; p.f += p.vf;
+      if (p.y > h + 20 || p.x < -30 || p.x > w + 30) Object.assign(p, make());
+      draw(p);
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (!canvas || running || !enabled()) return;
+    ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    resize();
+    const n = w < 640 ? 12 : w < 1200 ? 20 : 28;
+    petals = Array.from({ length: n }, () => make(true));
+    running = true; canvas.style.display = '';
+    raf = requestAnimationFrame(tick);
+  };
+  const stop = () => {
+    running = false; cancelAnimationFrame(raf);
+    ctx?.clearRect(0, 0, w, h);
+    if (canvas) canvas.style.display = 'none';
+  };
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { if (running) resize(); }, 150); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); } else if (running) { raf = requestAnimationFrame(tick); } });
+  reduce.addEventListener('change', () => (enabled() ? start() : stop()));
+  window.addEventListener('sakura-toggle', () => (enabled() ? start() : stop()));
+  // 首屏渲染完成后再启动，避免影响 LCP
+  const boot = () => (enabled() ? start() : stop());
+  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(boot, { timeout: 1500 });
+  else setTimeout(boot, 600);
+</script>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="404 · 迷路了" noindex>
+  <div class="container nf">
+    <div class="card card-pad box">
+      <p class="code grad-text" aria-hidden="true">404</p>
+      <h1>呜哇，这条序列比对不上…… (╥﹏╥)</h1>
+      <p class="muted">你要找的页面可能被移动、删除，或者从来没有存在过。</p>
+      <pre class="fake" aria-hidden="true">$ samtools view page.bam | grep "你要找的页面"
+[E::search] 0 reads mapped (0.00%) : N/A</pre>
+      <div class="acts">
+        <a class="btn btn-primary" href="/">🏠 回到首页</a>
+        <a class="btn btn-ghost" href="/search/">🔍 去搜索</a>
+        <a class="btn btn-ghost" href="/archive/">🗂️ 看归档</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .nf { display: grid; place-items: center; min-height: 60vh; }
+  .box { text-align: center; max-width: 640px; width: 100%; }
+  .code { font-size: clamp(4.5rem, 3rem + 8vw, 8rem); font-weight: 900; line-height: 1; margin: 0; letter-spacing: .06em; animation: wobble 3s ease-in-out infinite; }
+  @keyframes wobble { 50% { transform: rotate(-3deg) scale(1.03); } }
+  h1 { font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); margin: 10px 0 6px; }
+  .fake { text-align: left; font-family: var(--font-mono); font-size: .82rem; padding: 12px 14px; border-radius: 12px; background: #1b1730; color: #e6dcff; overflow-x: auto; margin: 18px 0; white-space: pre-wrap; word-break: break-all; }
+  .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+</style>

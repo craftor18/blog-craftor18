@@ -1,0 +1,12 @@
+---
+interface Props { type?: 'tip' | 'info' | 'warn'; title?: string }
+const { type = 'info', title } = Astro.props;
+const icon = { tip: '💡', info: 'ℹ️', warn: '⚠️' }[type];
+---
+<div class={`callout ${type}`}>
+  <span class="callout-icon" aria-hidden="true">{icon}</span>
+  <div class="callout-body">
+    {title && <p><strong>{title}</strong></p>}
+    <slot />
+  </div>
+</div>

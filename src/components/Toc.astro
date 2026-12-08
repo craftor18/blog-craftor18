@@ -1,0 +1,47 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[]; open?: boolean }
+const { open = true } = Astro.props;
+const items = Astro.props.headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+{items.length > 0 && (
+  <nav class="toc card" aria-label="文章目录">
+    <details open={open}>
+      <summary>📑 目录</summary>
+      <ol>
+        {items.map((h) => (
+          <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>
+        ))}
+      </ol>
+    </details>
+  </nav>
+)}
+<style>
+  .toc { padding: 14px 10px 14px 16px; font-size: .9rem; }
+  summary { cursor: pointer; font-weight: 700; padding: 2px 4px 8px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '▾'; float: right; color: var(--muted); transition: transform .2s; }
+  details:not([open]) summary::after { transform: rotate(-90deg); }
+  ol { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - var(--header-h) - 120px); overflow-y: auto; }
+  li a { display: block; padding: 5px 10px; border-left: 2px solid var(--border); color: var(--text-2); line-height: 1.45; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
+  li.d3 a { padding-left: 24px; font-size: .86rem; }
+  li a:hover { color: var(--primary-ink); }
+  li a.active { color: var(--primary-ink); border-left-color: var(--primary); background: var(--grad-soft); font-weight: 600; }
+</style>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const order = links.map((a) => a.dataset.toc!);
+    const setActive = () => {
+      const id = order.find((x) => visible.has(x));
+      if (!id) return;
+      links.forEach((a) => a.classList.toggle('active', a.dataset.toc === id));
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+      setActive();
+    }, { rootMargin: '-70px 0px -65% 0px' });
+    order.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="搜索" description="全文搜索学习笔记与工作日志">
+  <div class="container narrow">
+    <header class="card card-pad head">
+      <h1 class="page-title">🔍 <span class="grad-text">全文搜索</span></h1>
+      <p class="page-sub">支持中文 / 英文 / 命令名搜索，例如「比对」「samtools」「DESeq2」。</p>
+      <form class="search-form" role="search" action="/search/" method="get">
+        <label for="q" class="sr-only">搜索关键词</label>
+        <input id="q" name="q" type="search" placeholder="输入关键词…" autocomplete="off" enterkeyhint="search" spellcheck="false" />
+        <button class="btn btn-primary" type="submit">搜索</button>
+      </form>
+      <div class="filters" role="group" aria-label="栏目筛选">
+        <button type="button" class="chip on" data-sec="" aria-pressed="true">全部</button>
+        <button type="button" class="chip notes" data-sec="🧬 学习笔记" aria-pressed="false">🧬 学习笔记</button>
+        <button type="button" class="chip logs" data-sec="📓 工作日志" aria-pressed="false">📓 工作日志</button>
+      </div>
+    </header>
+    <p class="status muted" role="status" aria-live="polite"></p>
+    <ol class="results"></ol>
+  </div>
+</BaseLayout>
+<style>
+  .narrow { max-width: 860px; }
+  .head { margin-bottom: 18px; background-image: var(--grad-soft); }
+  .search-form { display: flex; gap: 10px; margin-bottom: 12px; }
+  .search-form input {
+    flex: 1; min-width: 0; height: 48px; padding: 0 18px; font: inherit; font-size: 1.05rem; color: var(--text);
+    border-radius: 999px; border: 2px solid var(--border); background: var(--surface-solid); outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .search-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgb(255 126 182 / .2); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters .chip { cursor: pointer; min-height: 34px; padding: 4px 14px; font-size: .9rem; }
+  .filters .chip.on { background: var(--grad); color: #fff; border-color: transparent; }
+  .status { min-height: 1.6em; margin: 0 4px 10px; }
+  .results { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .results :global(li) { padding: 16px 20px; }
+  .results :global(h2) { margin: 0 0 4px; font-size: 1.1rem; }
+  .results :global(h2 a) { color: var(--text); }
+  .results :global(h2 a:hover) { color: var(--primary-ink); }
+  .results :global(p) { margin: 0; color: var(--text-2); font-size: .94rem; overflow-wrap: anywhere; }
+  .results :global(mark) { background: rgb(255 126 182 / .3); color: inherit; border-radius: 4px; padding: 0 2px; }
+  .results :global(.sub) { margin-top: 6px; font-size: .85rem; }
+  .results :global(.sub a) { color: var(--sky-ink); }
+</style>
+<script>
+  type PF = { init: () => Promise<void>; options: (o: object) => Promise<void>; debouncedSearch: (q: string, o?: object, ms?: number) => Promise<any>; search: (q: string, o?: object) => Promise<any> };
+  const input = document.getElementById('q') as HTMLInputElement;
+  const form = document.querySelector('.search-form') as HTMLFormElement;
+  const status = document.querySelector('.status') as HTMLElement;
+  const list = document.querySelector('.results') as HTMLOListElement;
+  let pf: PF | null = null;
+  let sec = '';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  // Pagefind 返回的 excerpt 已转义并只包含 <mark>，这里再做一次白名单过滤
+  const safeExcerpt = (s: string) => esc(s).replace(/&lt;mark&gt;/g, '<mark>').replace(/&lt;\/mark&gt;/g, '</mark>');
+
+  async function load() {
+    if (pf) return pf;
+    try {
+      const url = '/pagefind/pagefind.js';
+      pf = (await import(/* @vite-ignore */ url)) as PF;
+      await pf.options({ excerptLength: 30 });
+      await pf.init();
+      return pf;
+    } catch {
+      status.textContent = '搜索索引尚未生成：请先运行 npm run build 后用 npm run preview 访问（开发模式下没有索引）。';
+      return null;
+    }
+  }
+  async function run(q: string) {
+    q = q.trim();
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    if (!q) { list.innerHTML = ''; status.textContent = ''; return; }
+    const p = await load();
+    if (!p) return;
+    status.textContent = '搜索中… (｀・ω・´)';
+    const res = await p.debouncedSearch(q, sec ? { filters: { 栏目: sec } } : {}, 200);
+    if (res === null) return; // 被更新的输入取消
+    const items = await Promise.all(res.results.slice(0, 20).map((r: any) => r.data()));
+    status.textContent = items.length ? `找到 ${res.results.length} 篇相关文章` : '没有找到相关内容，换个关键词试试吧 (；′⌒`)';
+    list.innerHTML = items.map((d: any) => `
+      <li class="card">
+        <h2><a href="${esc(d.url)}">${esc(d.meta?.title || d.url)}</a></h2>
+        <p>${safeExcerpt(d.excerpt)}</p>
+        ${(d.sub_results || []).filter((s: any) => s.url !== d.url).slice(0, 3).map((s: any) => `<p class="sub">↳ <a href="${esc(s.url)}">${esc(s.title)}</a></p>`).join('')}
+      </li>`).join('');
+  }
+  input.addEventListener('input', () => run(input.value));
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+  document.querySelectorAll<HTMLButtonElement>('.filters [data-sec]').forEach((b, _i, all) => b.addEventListener('click', () => {
+    sec = b.dataset.sec || '';
+    all.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    run(input.value);
+  }));
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) { input.value = q0; run(q0); }
+  input.focus({ preventScroll: true });
+  // 预热索引
+  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(() => load()); else setTimeout(load, 500);
+</script>

@@ -1,0 +1,69 @@
+---
+title: RNA-seq 差异表达分析流程速记（STAR + featureCounts + DESeq2）
+description: 一份可以直接照抄的 RNA-seq 上游到下游的最小流程，以及每一步需要注意的坑。
+pubDate: 2026-12-04
+category: 转录组
+tags: [RNA-seq, DESeq2, R, 流程]
+sample: true
+---
+
+<Callout type="info" title="示例文章">
+这是一篇 **MDX** 示例：可以在 Markdown 里直接使用组件，比如这个提示框。
+</Callout>
+
+## 总体流程
+
+1. 质控：`fastp` / `FastQC`
+2. 比对：`STAR`（或伪比对 `salmon`）
+3. 计数：`featureCounts`
+4. 差异分析：`DESeq2`
+5. 富集分析：`clusterProfiler`
+
+## 上游：比对与计数
+
+```bash
+# 建索引（只需一次）
+STAR --runMode genomeGenerate --runThreadN 16 \
+     --genomeDir ref/star_idx \
+     --genomeFastaFiles ref/genome.fa \
+     --sjdbGTFfile ref/genes.gtf --sjdbOverhang 149
+
+# 比对
+for s in ctrl_1 ctrl_2 treat_1 treat_2; do
+  STAR --runThreadN 16 --genomeDir ref/star_idx \
+       --readFilesIn clean/${s}_R1.fq.gz clean/${s}_R2.fq.gz \
+       --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate \
+       --outFileNamePrefix align/${s}.
+done
+
+# 计数（双端数据别忘了 -p --countReadPairs）
+featureCounts -T 16 -p --countReadPairs -a ref/genes.gtf \
+  -o counts/counts.txt align/*.bam
+```
+
+<Callout type="warn" title="常见坑">
+链特异性文库要设置 `-s 1` 或 `-s 2`，否则计数会少一半左右。可以先用 `infer_experiment.py` 判断。
+</Callout>
+
+## 下游：DESeq2
+
+```r
+library(DESeq2)
+cts <- read.table("counts/counts.txt", header = TRUE, row.names = 1, skip = 1)[, -(1:5)]
+coldata <- data.frame(condition = factor(c("ctrl", "ctrl", "treat", "treat")))
+dds <- DESeqDataSetFromMatrix(cts, coldata, design = ~ condition)
+dds <- dds[rowSums(counts(dds)) >= 10, ]
+dds <- DESeq(dds)
+res <- lfcShrink(dds, coef = "condition_treat_vs_ctrl", type = "apeglm")
+summary(res, alpha = 0.05)
+```
+
+DESeq2 的核心是负二项分布模型：
+
+$$
+K_{ij} \sim \mathrm{NB}(\mu_{ij}, \alpha_i), \qquad \mu_{ij} = s_j\, q_{ij}, \qquad \log_2 q_{ij} = \sum_r x_{jr}\, \beta_{ir}
+$$
+
+<Callout type="tip" title="小技巧">
+重复数 &lt; 3 时结果很不稳定，宁可少做几个条件，也要保证每组至少 3 个生物学重复。
+</Callout>

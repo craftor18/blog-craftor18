@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import { SITE, SECTIONS } from '../site.config';
+import { getPosts, countBy, tagUrl, categoryUrl } from '../utils/posts';
+const posts = await getPosts();
+const tags = countBy(posts, (p) => p.data.tags).slice(0, 24);
+const cats = countBy(posts, (p) => [p.data.category]).slice(0, 12);
+const notes = posts.filter((p) => p.section === 'notes').length;
+const logs = posts.filter((p) => p.section === 'logs').length;
+---
+<aside class="sidebar">
+  <section class="card card-pad profile">
+    <div class="avatar-ring"><Image src={avatar} alt={`${SITE.author} 的头像`} width={96} height={96} densities={[1, 2]} loading="lazy" /></div>
+    <h2 class="name">{SITE.author}</h2>
+    <p class="bio muted">生信学徒 · 正在和 reads、矩阵和流程打交道 (｡•̀ᴗ-)✧</p>
+    <dl class="stats">
+      <div><dt>{SECTIONS.notes.name}</dt><dd>{notes}</dd></div>
+      <div><dt>{SECTIONS.logs.name}</dt><dd>{logs}</dd></div>
+      <div><dt>标签</dt><dd>{countBy(posts, (p) => p.data.tags).length}</dd></div>
+    </dl>
+    <div class="links">
+      <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="/rss.xml">RSS</a>
+    </div>
+  </section>
+  <section class="card card-pad">
+    <h2 class="box-title">📂 分类</h2>
+    <ul class="chips">{cats.map(([c, n]) => <li><a class="chip" href={categoryUrl(c)}>{c} <span class="count">{n}</span></a></li>)}</ul>
+  </section>
+  <section class="card card-pad">
+    <h2 class="box-title">🏷️ 标签云</h2>
+    <ul class="chips">{tags.map(([t, n]) => <li><a class="chip" href={tagUrl(t)} style={`font-size:${(0.78 + Math.min(n, 6) * 0.04).toFixed(2)}rem`}>#{t}</a></li>)}</ul>
+  </section>
+</aside>
+<style>
+  .sidebar { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--header-h) + 18px); }
+  @media (max-width: 1023px) { .sidebar { position: static; } }
+  .profile { text-align: center; }
+  .avatar-ring { width: 104px; height: 104px; margin: 0 auto 8px; border-radius: 50%; padding: 4px; background: var(--grad); }
+  .avatar-ring :global(img) { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--surface-solid); object-fit: cover; }
+  .name { margin: 4px 0 2px; font-size: 1.2rem; }
+  .bio { margin: 0 0 12px; font-size: .9rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 14px; }
+  .stats div { padding: 8px 4px; border-radius: 12px; background: var(--surface-2); }
+  .stats dt { font-size: .74rem; color: var(--muted); }
+  .stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .links { display: flex; gap: 8px; justify-content: center; }
+  .links .btn { min-height: 38px; padding: 6px 16px; font-size: .9rem; }
+  .box-title { font-size: 1rem; margin: 0 0 12px; }
+</style>

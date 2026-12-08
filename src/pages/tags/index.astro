@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, countBy, tagUrl } from '../../utils/posts';
+const posts = await getPosts();
+const tags = countBy(posts, (p) => p.data.tags);
+const max = Math.max(1, ...tags.map(([, n]) => n));
+const hues = [330, 270, 200, 165, 300, 220];
+---
+<BaseLayout title="标签" description="按标签浏览全部文章">
+  <div class="container">
+    <header class="card card-pad head"><h1 class="page-title">🏷️ <span class="grad-text">标签云</span></h1><p class="page-sub">共 {tags.length} 个标签</p></header>
+    <ul class="cloud card card-pad">
+      {tags.map(([t, n], i) => (
+        <li><a href={tagUrl(t)} style={`--s:${(0.9 + (n / max) * 0.9).toFixed(2)}rem;--h:${hues[i % hues.length]}`}>#{t}<sup>{n}</sup></a></li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+<style>
+  .head { margin-bottom: 22px; background-image: var(--grad-soft); } .head .page-sub { margin: 0; }
+  .cloud { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; align-items: center; margin: 0; padding: 30px 20px; }
+  .cloud a { display: inline-block; font-size: var(--s); padding: 4px 12px; border-radius: 999px; color: hsl(var(--h) 75% 28%); background: hsl(var(--h) 90% 70% / .14); border: 1px solid hsl(var(--h) 80% 70% / .35); text-decoration: none; transition: transform .2s; overflow-wrap: anywhere; }
+  :global(:root[data-theme='dark']) .cloud a { color: hsl(var(--h) 90% 80%); }
+  .cloud a:hover { transform: translateY(-2px) rotate(-2deg); }
+  sup { font-size: .6em; margin-left: 2px; opacity: .75; }
+</style>
