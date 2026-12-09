@@ -1,17 +1,69 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { SectionKey } from '../site.config';
+import { execFileSync } from 'node:child_process';
+import { basename } from 'node:path';
 import { withBase } from './base';
 
-export type Post = (CollectionEntry<'notes'> | CollectionEntry<'logs'>) & { section: SectionKey };
+/** 补齐后的文章：title / pubDate 一定存在（上传的 Markdown 可能没写 frontmatter） */
+export type Post = (CollectionEntry<'notes'> | CollectionEntry<'logs'>) & {
+  section: SectionKey;
+  data: { title: string; pubDate: Date };
+};
 
 const isProd = import.meta.env.PROD;
+
+/** 正文里第一个一级标题（跳过代码块） */
+export function firstHeading(body = ''): string | undefined {
+  const text = body.replace(/```[\s\S]*?```/g, '');
+  const m = text.match(/^#[ \t]+(.+?)[ \t#]*$/m);
+  return m?.[1].trim() || undefined;
+}
+
+/** 文件名形如 2026-12-09-xxx.md 时取其中的日期（按北京时间当天 00:00） */
+function dateFromName(name: string): Date | undefined {
+  const m = name.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return undefined;
+  const d = new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00+08:00`);
+  return Number.isNaN(d.valueOf()) ? undefined : d;
+}
+
+/** 文件第一次提交到 Git 的时间；拿不到（浅克隆 / 未提交）时返回 undefined */
+function gitAddedDate(filePath?: string): Date | undefined {
+  if (!filePath) return undefined;
+  try {
+    const out = execFileSync('git', ['log', '--follow', '--diff-filter=A', '--format=%cI', '--', filePath], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .trim().split('\n').filter(Boolean).pop();
+    const d = out ? new Date(out) : undefined;
+    return d && !Number.isNaN(d.valueOf()) ? d : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const buildTime = new Date();
+const titleFromName = (id: string) => basename(id).replace(/^\d{4}-\d{2}-\d{2}-?/, '').replace(/[-_]+/g, ' ').trim() || basename(id);
+
+function normalize(e: CollectionEntry<'notes'> | CollectionEntry<'logs'>, section: SectionKey): Post {
+  const d = e.data;
+  if (d.categories && d.category === '未分类') d.category = d.categories;
+  d.title ||= firstHeading(e.body) || titleFromName(e.id);
+  d.pubDate ??= d.date ?? dateFromName(basename(e.filePath ?? e.id)) ?? gitAddedDate(e.filePath) ?? buildTime;
+  return Object.assign(e, { section }) as Post;
+}
+
+const cache = new Map<SectionKey, Post[]>();
 
 export async function getPosts(section?: SectionKey): Promise<Post[]> {
   const sections: SectionKey[] = section ? [section] : ['notes', 'logs'];
   const all: Post[] = [];
   for (const s of sections) {
-    const entries = await getCollection(s, ({ data }) => (isProd ? !data.draft : true));
-    for (const e of entries) all.push(Object.assign(e, { section: s }) as Post);
+    let list = cache.get(s);
+    if (!list) {
+      const entries = await getCollection(s, ({ data }) => (isProd ? !data.draft : true));
+      list = entries.map((e) => normalize(e, s));
+      if (isProd) cache.set(s, list);
+    }
+    all.push(...list);
   }
   return all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }

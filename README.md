@@ -66,12 +66,39 @@ hours: 6          # 日志可选：工时
    （项目在 WSL 里时，在选择框地址栏输入 `\\wsl.localhost\Ubuntu-SSR\root\blog-craftor18`）
 4. 编辑保存后文件直接写入 `src/content/`，再用 git 提交
 
-**部署后使用**
-1. 先把 `public/admin/config.yml` 中的 `backend.repo` 改成真实的 `用户名/仓库名`
-2. 打开 `https://craftor18.top/admin/` → 「Sign In with Token」
-3. 在 GitHub 生成 fine-grained token（只勾选本仓库，权限 Contents: Read and write），粘贴登录
-4. 保存即提交到 GitHub → Vercel 自动重新部署
-   （token 只保存在你自己浏览器的 localStorage 中，不进入代码仓库）
+**线上使用：https://craftor18.top/admin/ →「Sign In with GitHub」**
+
+GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完成（`config.yml` 里 `base_url: https://craftor18.top`、`auth_endpoint: api/auth`），不经过 Netlify。第一次使用前需要做一次配置：
+
+1. 在 GitHub 创建 OAuth App：<https://github.com/settings/applications/new>
+   - Application name：`星屑生信手帐 后台`（随意）
+   - Homepage URL：`https://craftor18.top`
+   - Authorization callback URL：`https://craftor18.top/api/callback`
+   - 不勾选 Enable Device Flow → Register application → 记下 Client ID，再点 Generate a new client secret 复制 Client Secret
+2. 在 Vercel 项目 blog-craftor18 → Settings → Environment Variables 新建（Production 环境）：
+   `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（**只放在 Vercel，不要写进仓库**）
+3. 重新部署一次（push 任意提交，或在 Vercel 里 Redeploy），然后打开后台点「Sign In with GitHub」授权即可
+4. 在后台编辑并保存 = 直接提交到 GitHub `main` → 自动重新部署（见下文「自动部署」）
+
+可选环境变量：`OAUTH_SCOPE`（默认 `public_repo,read:user`，仓库改为私有时改成 `repo,read:user`）、`OAUTH_ALLOWED_ORIGINS`（允许接收登录结果的后台地址，默认 craftor18.top / www / craftor18.github.io / localhost:4321）。
+备用：「Sign In Using Access Token」，用 fine-grained token（只勾选本仓库，Contents: Read and write）登录，token 只保存在你自己浏览器里。
+
+**上传 Markdown 文件直接变成文章**
+
+后台左侧「素材 / Assets」→ 选择「📥 上传 Markdown → 学习笔记」或「📥 上传 Markdown → 工作日志」→ Upload（或直接把 .md 拖进去）。
+文件会提交到 `src/content/notes/imported/` 或 `src/content/logs/imported/`，自动构建后出现在网站上，网址为 `/notes/imported/文件名/`。
+
+- 有 frontmatter：照常读取 `title`、`pubDate`、`tags`、`category`、`draft` 等；也兼容 Hexo/Hugo 的 `date`、`categories`，以及逗号分隔的 `tags: a, b`
+- 没有 frontmatter：标题取正文第一个 `# 标题`（并从正文去掉，避免重复），没有就用文件名；发布时间取文件名里的 `YYYY-MM-DD`，没有就用该文件第一次提交到 Git 的时间；分类为「未分类」
+- 不想发布：在 frontmatter 写 `draft: true`
+- 上传后也可以在「📥 已导入的学习笔记 / 工作日志」里继续编辑，保存时会补齐 frontmatter
+
+## 🔁 自动部署
+
+- GitHub Pages：`.github/workflows/deploy-pages.yml`，push 到 `main` 自动发布
+- Vercel（craftor18.top），二选一：
+  - **推荐**：Vercel 项目 Settings → Git → Connect Git Repository，选择 `craftor18/blog-craftor18`（首次需要在 GitHub 安装 Vercel App 并授权该仓库）。之后每次 push 到 `main` 自动部署正式站
+  - 或者：在 GitHub 仓库 Settings → Secrets and variables → Actions 新建 `VERCEL_TOKEN`（<https://vercel.com/account/tokens> 创建），由 `.github/workflows/deploy-vercel.yml` 部署。未设置时该工作流自动跳过；两种方式不要同时用
 
 ## 🔗 Notion 同步（可选）
 
@@ -102,7 +129,7 @@ hours: 6          # 日志可选：工时
 - GitHub Actions 工作流 `.github/workflows/deploy-pages.yml`：push 到 `main` 后用 Node 24 构建（已设置上述两个变量）并发布 `dist`。使用前需在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**，且仓库为公开（免费账号）。
 - 站内链接统一用 `src/utils/base.ts` 的 `withBase()` 生成；Markdown/MDX 正文里以 `/` 开头的链接和图片会由 `astro.config.mjs` 里的 rehype 插件自动补前缀；`public/` 下的 `manifest.webmanifest`、`admin/index.html` 使用相对路径；`scripts/copy-cms.mjs` 会按 `BASE_PATH` 改写后台的语言包/字体路径。
 - 本地模拟：`BASE_PATH=/blog-craftor18/ SITE_URL=https://craftor18.github.io npm run build:fast`，再把 `dist` 放在名为 `blog-craftor18/` 的目录下用静态服务器打开。
-- 注意：GitHub Pages 的 `/admin/` 页面可以打开，但 Sveltia 后台的 GitHub 登录与保存只依赖浏览器里的 token，不受部署位置影响。
+- 注意：GitHub Pages 的 `/admin/` 也能用「Sign In with GitHub」，登录弹窗同样走 `https://craftor18.top/api/auth`。
 
 ## 📁 目录结构
 
@@ -115,5 +142,6 @@ src/
   pages/                路由（首页、栏目、分类、标签、归档、搜索、关于、404、RSS）
   styles/global.css     主题与全局样式
 public/admin/           后台（config.yml）
+api/                    Vercel 函数：后台 GitHub 登录（OAuth）
 scripts/                copy-cms / notion-sync / verify
 ```

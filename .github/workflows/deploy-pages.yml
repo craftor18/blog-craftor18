@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # 完整历史：没写日期的上传文章用“首次提交时间”作为发布时间
       - uses: actions/setup-node@v7
         with:
           node-version: 24

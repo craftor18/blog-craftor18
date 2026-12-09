@@ -1,0 +1,56 @@
+# push 到 main 后自动把正式站发布到 Vercel（craftor18.top）。
+#
+# 两种自动部署方式二选一，不要同时启用，否则每次 push 会部署两次：
+#   A（推荐）在 Vercel 项目 Settings → Git 里连接 craftor18/blog-craftor18 仓库 —— 不需要本工作流，也不用设置任何 secret；
+#   B 在 GitHub 仓库 Settings → Secrets and variables → Actions 新建 secret：VERCEL_TOKEN（在 https://vercel.com/account/tokens 创建）。
+# 没有设置 VERCEL_TOKEN 时，本工作流只打印提示并成功结束，不会报错。
+name: Deploy to Vercel (craftor18.top)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_JrXD61IEI9eUkaQIEIV1xm1V
+  VERCEL_PROJECT_ID: prj_8doTrlayvqXmLZp6Nph3Fm1j9XGw
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check VERCEL_TOKEN
+        id: check
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::notice::未设置 VERCEL_TOKEN secret，跳过（如果 Vercel 已连接 GitHub 仓库，Vercel 会自己部署）。"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build & deploy (production)
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"

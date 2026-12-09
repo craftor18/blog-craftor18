@@ -2,22 +2,34 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// 上传的 Markdown 可能没有 frontmatter（或来自 Hexo/Hugo/Obsidian 等）：
+// title / pubDate 都允许缺省，缺省值在 src/utils/posts.ts 里按「首个 # 标题 / 文件名日期 / 提交时间」补齐。
+const tagList = z.preprocess(
+  (v) => (typeof v === 'string' ? v.split(/[,，]/).map((t) => t.trim()).filter(Boolean) : v ?? []),
+  z.array(z.coerce.string()),
+);
+const optDate = z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.date().optional());
+
 const postSchema = z.object({
-  title: z.string(),
-  description: z.string().default(''),
-  pubDate: z.coerce.date(),
-  updatedDate: z.coerce.date().optional(),
-  category: z.string().default('未分类'),
-  tags: z.array(z.string()).default([]),
-  draft: z.boolean().default(false),
-  pinned: z.boolean().default(false),
+  title: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.coerce.string().optional()),
+  description: z.preprocess((v) => v ?? '', z.string()),
+  pubDate: optDate,
+  /** Hexo / Hugo 常用的 date 字段，作为 pubDate 的别名 */
+  date: optDate,
+  updatedDate: optDate,
+  category: z.preprocess((v) => (v === null || v === '' ? undefined : Array.isArray(v) ? v[0] : v), z.coerce.string().default('未分类')),
+  /** Hexo 常用的 categories 字段（取第一个），作为 category 的别名 */
+  categories: z.preprocess((v) => (Array.isArray(v) ? v.flat(2)[0] : v) ?? undefined, z.coerce.string().optional()),
+  tags: tagList,
+  draft: z.preprocess((v) => v ?? false, z.boolean()),
+  pinned: z.preprocess((v) => v ?? false, z.boolean()),
   /** 示例文章标记，正式内容请删除或设为 false */
-  sample: z.boolean().default(false),
+  sample: z.preprocess((v) => v ?? false, z.boolean()),
   /** 工作日志可选字段 */
   mood: z.string().optional(),
   hours: z.number().optional(),
   /** 内容来源：手写 / CMS / Notion 同步 */
-  source: z.enum(['local', 'cms', 'notion']).default('local'),
+  source: z.string().default('local'),
 });
 
 const notes = defineCollection({

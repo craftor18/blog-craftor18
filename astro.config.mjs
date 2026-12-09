@@ -43,6 +43,18 @@ function rehypeBaseLinks() {
   return (/** @type {any} */ tree) => { if (BASE_PREFIX) walk(tree); };
 }
 
+// 上传的 Markdown 没写 frontmatter 的 title 时，标题取自正文第一个「# 标题」（见 src/utils/posts.ts）；
+// 页面头部已经显示这个标题，所以把正文开头的这一行一级标题去掉，避免重复。
+function remarkDropLeadingTitle() {
+  return (/** @type {any} */ tree, /** @type {any} */ file) => {
+    const fm = file?.data?.astro?.frontmatter;
+    if (fm && fm.title) return;
+    const i = tree.children?.findIndex((/** @type {any} */ n) => n.type !== 'yaml' && n.type !== 'toml');
+    const first = i >= 0 ? tree.children[i] : undefined;
+    if (first?.type === 'heading' && first.depth === 1) tree.children.splice(i, 1);
+  };
+}
+
 // 站点地址（正式域名）。可用环境变量 SITE_URL 覆盖：
 //   Vercel / craftor18.top：不设置 BASE_PATH，默认 https://craftor18.top
 //   GitHub Pages 项目站：SITE_URL=https://craftor18.github.io  BASE_PATH=/blog-craftor18/
@@ -63,7 +75,7 @@ export default defineConfig({
   markdown: {
     // 使用 unified 处理器以便启用 remark-math / rehype-katex（数学公式）
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkDropLeadingTitle],
       rehypePlugins: [[rehypeKatex, { strict: false, throwOnError: false }], rehypeTaskListA11y, rehypeBaseLinks],
       remarkRehype: { footnoteLabel: '脚注与参考', footnoteBackLabel: '返回正文' },
     }),

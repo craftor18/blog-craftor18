@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 # 星屑生信手帐 · 后台配置（Sveltia CMS）
 # 本地：npm run dev 后用 Chrome/Edge 打开 http://localhost:4321/admin/ → “Work with Local Repository”，选择项目根目录
-# 线上：https://craftor18.top/admin/ → “Sign In with Token”（GitHub fine-grained token，仅需本仓库 Contents 读写权限）
+# 线上：https://craftor18.top/admin/ → “Sign In with GitHub”（由本站 /api/auth、/api/callback 这个 Vercel 函数完成 OAuth）
+#       备用：“Sign In Using Access Token”（GitHub fine-grained token，仅需本仓库 Contents 读写权限）
 backend:
   name: github
-  # TODO: 创建 GitHub 仓库后改成真实的 “用户名/仓库名”
   repo: craftor18/blog-craftor18
   branch: main
+  # GitHub 登录走本站自己的 OAuth 服务（api/auth.js、api/callback.js），不再走 Netlify（那里会 404 卡在 Signing in…）
+  # GitHub Pages 镜像站的后台也用这个地址登录，所以这里写绝对地址
+  base_url: https://craftor18.top
+  auth_endpoint: api/auth
   commit_messages:
     create: "content: 新建 {{collection}} 「{{slug}}」"
     update: "content: 更新 {{collection}} 「{{slug}}」"
@@ -18,6 +22,21 @@ site_url: https://craftor18.top
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
+
+# 📥 上传 Markdown 直接成为文章：在后台「素材 / Assets」里选这两个文件夹，上传 .md 文件即可。
+#   文件会提交到 src/content/notes/imported/ 或 src/content/logs/imported/，推送后自动构建发布。
+#   没有 frontmatter 也可以：标题取正文第一个 “# 标题”（没有就用文件名），日期取文件名里的 YYYY-MM-DD（没有就用提交时间）。
+asset_collections:
+  - name: import-notes
+    label: 📥 上传 Markdown → 学习笔记
+    icon: upload_file
+    media_folder: /src/content/notes/imported
+    public_folder: /src/content/notes/imported
+  - name: import-logs
+    label: 📥 上传 Markdown → 工作日志
+    icon: upload_file
+    media_folder: /src/content/logs/imported
+    public_folder: /src/content/logs/imported
 
 slug:
   encoding: ascii
@@ -77,3 +96,32 @@ collections:
       - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
       - { label: 来源, name: source, widget: hidden, default: cms }
       - { label: 正文, name: body, widget: markdown }
+
+  # 通过「上传 Markdown」导入的文章，也可以在这里继续编辑（保存时会自动补齐 frontmatter）
+  - name: notes-imported
+    label: 📥 已导入的学习笔记
+    label_singular: 导入的学习笔记
+    folder: src/content/notes/imported
+    create: true
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields: &importFields
+      - { label: 标题, name: title, widget: string, required: false, hint: 留空则用正文第一个“# 标题”或文件名 }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布时间, name: pubDate, widget: datetime, required: false, hint: 留空则用文件名中的日期或提交时间 }
+      - { label: 分类, name: category, widget: string, required: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 置顶, name: pinned, widget: boolean, required: false }
+      - { label: 草稿（不发布）, name: draft, widget: boolean, required: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: logs-imported
+    label: 📥 已导入的工作日志
+    label_singular: 导入的工作日志
+    folder: src/content/logs/imported
+    create: true
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields: *importFields
