@@ -30,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     flex: 1; min-width: 0; height: 48px; padding: 0 18px; font: inherit; font-size: 1.05rem; color: var(--text);
     border-radius: 999px; border: 2px solid var(--border); background: var(--surface-solid); outline: none; transition: border-color .2s, box-shadow .2s;
   }
-  .search-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgb(255 126 182 / .2); }
+  .search-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent); }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filters .chip { cursor: pointer; min-height: 34px; padding: 4px 14px; font-size: .9rem; }
   .filters .chip.on { background: var(--grad); color: #fff; border-color: transparent; }
@@ -41,7 +41,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .results :global(h2 a) { color: var(--text); }
   .results :global(h2 a:hover) { color: var(--primary-ink); }
   .results :global(p) { margin: 0; color: var(--text-2); font-size: .94rem; overflow-wrap: anywhere; }
-  .results :global(mark) { background: rgb(255 126 182 / .3); color: inherit; border-radius: 4px; padding: 0 2px; }
+  .results :global(mark) { background: color-mix(in srgb, var(--primary) 30%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
   .results :global(.sub) { margin-top: 6px; font-size: .85rem; }
   .results :global(.sub a) { color: var(--sky-ink); }
 </style>

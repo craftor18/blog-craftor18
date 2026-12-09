@@ -55,7 +55,7 @@ export const resultPage = ({ provider = 'github', token, error, errorCode }) => 
   // JSON 再转义 <，防止 </script> 注入
   const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>后台登录 · 星屑生信手帐</title>
+<title>后台登录 · ZYの生信笔记</title>
 <style>body{font:16px/1.7 system-ui,sans-serif;max-width:36em;margin:3em auto;padding:0 1em;color:#333}</style></head>
 <body><p id="msg">${error ? '登录失败：' + esc(error) : '登录成功，正在返回后台…'}</p>
 <script>

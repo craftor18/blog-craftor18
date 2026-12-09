@@ -17,8 +17,12 @@ interface Props {
   pagefind?: boolean;
   publishedTime?: Date;
   tags?: string[];
+  /** 首页：横幅铺满到页面顶部，导航栏先透明叠在横幅上 */
+  home?: boolean;
+  /** 页面顶部有横幅（首页 / 文章页）：导航栏透明叠在横幅上 */
+  overlay?: boolean;
 }
-const { title, description = SITE.description, type = 'website', noindex = false, publishedTime, tags = [] } = Astro.props;
+const { title, description = SITE.description, type = 'website', noindex = false, publishedTime, tags = [], home = false, overlay = home } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.titleEn}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: heroImg, width: 1200, format: 'jpg', quality: 80 });
@@ -59,16 +63,18 @@ const ogUrl = new URL(og.src, Astro.site);
           var s = localStorage.getItem('theme');
           var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var a = localStorage.getItem('accent');
+          if (a && /^(lavender|sky|mint|peach)$/.test(a)) document.documentElement.dataset.accent = a;
         } catch (e) {}
       })();
     </script>
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ 'is-home': home, 'has-banner': overlay }}>
     <a class="skip-link" href="#main">跳到正文</a>
     <div class="bg-deco" aria-hidden="true"></div>
     <Sakura />
-    <Header />
+    <Header overlay={overlay} />
     <main id="main">
       <slot />
     </main>

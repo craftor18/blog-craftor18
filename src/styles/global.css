@@ -1,5 +1,5 @@
 /* ==========================================================
-   星屑生信手帐 · Global styles
+   ZYの生信笔记 · Global styles
    二次元 · 樱花 · 星屑 · 玻璃拟态；兼顾可读性与性能
    ========================================================== */
 :root {
@@ -29,6 +29,7 @@
   --radius-sm: 10px;
   --header-h: 64px;
   --maxw: 1200px;
+  --accent-soft: color-mix(in srgb, var(--primary) 14%, transparent);
   --font-sans: 'HarmonyOS Sans SC', 'MiSans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei',
     'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
@@ -84,7 +85,7 @@ a { color: var(--primary-ink); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--lavender); outline-offset: 2px; border-radius: 6px; }
-::selection { background: rgb(255 126 182 / 0.35); }
+::selection { background: color-mix(in srgb, var(--primary) 32%, transparent); }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; background: var(--surface-solid); border-radius: 10px; box-shadow: var(--shadow); transition: top .2s; }
 .skip-link:focus { top: 12px; }
@@ -117,6 +118,7 @@ button { font: inherit; color: inherit; }
 /* ---------- layout ---------- */
 .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(14px, 4vw, 28px); }
 main { flex: 1; padding-block: 28px 56px; }
+.has-banner main { padding-top: 0; }
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 @media (max-width: 1023px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
 
@@ -165,7 +167,7 @@ a.chip:hover { text-decoration: none; transform: translateY(-1px); color: var(--
   font-weight: 600; letter-spacing: .02em; text-decoration: none !important;
   transition: transform .18s ease, box-shadow .2s ease, filter .2s;
 }
-.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px rgb(226 70 138 / 0.65); text-shadow: 0 1px 2px rgb(80 20 80 / .35); }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--primary) 70%, transparent); text-shadow: 0 1px 2px rgb(80 20 80 / .35); }
 .btn-primary:hover { transform: translateY(-2px); filter: saturate(1.15); }
 .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 .btn-ghost:hover { transform: translateY(-2px); border-color: var(--primary); }
@@ -190,7 +192,7 @@ a.chip:hover { text-decoration: none; transform: translateY(-1px); color: var(--
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose li + li { margin-top: .3em; }
 .prose li::marker { color: var(--primary); }
-.prose a { color: var(--primary-ink); text-decoration: underline; text-decoration-color: rgb(226 70 138 / .35); text-underline-offset: 3px; }
+.prose a { color: var(--primary-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent); text-underline-offset: 3px; }
 .prose a:hover { text-decoration-color: currentColor; }
 .prose img { border-radius: 14px; margin: 1.2em auto; box-shadow: var(--shadow); }
 .prose hr { border: 0; height: 18px; margin: 2em 0; background: center / 120px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cg fill='%23ff7eb6'%3E%3Ccircle cx='30' cy='9' r='3'/%3E%3Ccircle cx='60' cy='9' r='4' fill='%23b388ff'/%3E%3Ccircle cx='90' cy='9' r='3' fill='%236ec6ff'/%3E%3C/g%3E%3C/svg%3E"); }
@@ -257,3 +259,50 @@ a.chip:hover { text-decoration: none; transform: translateY(-1px); color: var(--
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ==========================================================
+   主题色（右上角调色盘，保存在 localStorage；默认 樱花粉）
+   只改几组 CSS 变量，零运行时开销；不支持 color-mix 的旧浏览器会退回默认粉色
+   ========================================================== */
+:root[data-accent='lavender'] {
+  --primary: #8b5cf6; --primary-ink: #6227d4; --lavender: #7c3aed;
+  --grad: linear-gradient(120deg, #f0abfc 0%, #a78bfa 50%, #818cf8 100%);
+  --grad-text: linear-gradient(120deg, #a21caf 0%, #6d28d9 55%, #4338ca 100%);
+  --grad-soft: linear-gradient(135deg, rgb(240 171 252 / .16), rgb(167 139 250 / .16) 50%, rgb(129 140 248 / .14));
+}
+:root[data-accent='sky'] {
+  --primary: #0ea5e9; --primary-ink: #0369a1;
+  --grad: linear-gradient(120deg, #67e8f9 0%, #60a5fa 50%, #a78bfa 100%);
+  --grad-text: linear-gradient(120deg, #0e7490 0%, #1d4ed8 55%, #6d28d9 100%);
+  --grad-soft: linear-gradient(135deg, rgb(103 232 249 / .16), rgb(96 165 250 / .15) 50%, rgb(167 139 250 / .14));
+}
+:root[data-accent='mint'] {
+  --primary: #10b981; --primary-ink: #047857;
+  --grad: linear-gradient(120deg, #a7f3d0 0%, #34d399 45%, #38bdf8 100%);
+  --grad-text: linear-gradient(120deg, #047857 0%, #0f766e 50%, #0369a1 100%);
+  --grad-soft: linear-gradient(135deg, rgb(167 243 208 / .2), rgb(52 211 153 / .13) 50%, rgb(56 189 248 / .13));
+}
+:root[data-accent='peach'] {
+  --primary: #f97316; --primary-ink: #b93c0a;
+  --grad: linear-gradient(120deg, #fdba74 0%, #fb7185 55%, #f472b6 100%);
+  --grad-text: linear-gradient(120deg, #c2410c 0%, #be123c 55%, #be185d 100%);
+  --grad-soft: linear-gradient(135deg, rgb(253 186 116 / .2), rgb(251 113 133 / .14) 50%, rgb(244 114 182 / .14));
+}
+:root[data-theme='dark'][data-accent='lavender'] { --primary: #b79cff; --primary-ink: #c9b6ff; --grad-text: linear-gradient(120deg, #f5b8ff 0%, #c4b5fd 50%, #a5b4fc 100%); }
+:root[data-theme='dark'][data-accent='sky'] { --primary: #38bdf8; --primary-ink: #8fd9ff; --grad-text: linear-gradient(120deg, #a5f3fc 0%, #93c5fd 50%, #c4b5fd 100%); }
+:root[data-theme='dark'][data-accent='mint'] { --primary: #34d399; --primary-ink: #7ef0c4; --grad-text: linear-gradient(120deg, #bbf7d0 0%, #5eead4 50%, #7dd3fc 100%); }
+:root[data-theme='dark'][data-accent='peach'] { --primary: #fb923c; --primary-ink: #ffb98a; --grad-text: linear-gradient(120deg, #fed7aa 0%, #fda4af 50%, #f9a8d4 100%); }
+
+/* ---------- 小组件通用：带色条的卡片标题 ---------- */
+.widget-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1rem; font-weight: 700; }
+.widget-title::before { content: ''; width: 4px; height: 1.05em; border-radius: 4px; background: var(--grad); flex: none; }
+.widget-title .en { margin-left: auto; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- 星屑闪烁装饰（纯 CSS） ---------- */
+.sparkle { position: absolute; width: 14px; height: 14px; pointer-events: none; background: var(--primary); opacity: .55;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .25; } 50% { transform: scale(1) rotate(45deg); opacity: .8; } }
+
+/* ---------- 滚动条 ---------- */
+@supports (scrollbar-color: auto) { html { scrollbar-color: color-mix(in srgb, var(--primary) 45%, transparent) transparent; scrollbar-width: thin; } }
+@media print { .site-header, .site-footer, .to-top, .bg-deco, #sakura { display: none !important; } .card { box-shadow: none; backdrop-filter: none; } }

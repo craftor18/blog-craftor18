@@ -1,0 +1,19 @@
+---
+/**
+ * 站点头像（后台可换）。本地图片走 astro:assets：按显示尺寸输出 1x/2x 的 AVIF→WebP，
+ * 自带 width/height 防止布局抖动；外链 / public 图片用普通 <img>。
+ */
+import { Picture } from 'astro:assets';
+import { PROFILE } from '../utils/profile';
+interface Props { size: number; alt?: string; class?: string; eager?: boolean }
+const { size, alt = `${PROFILE.name} 的头像`, class: cls, eager = false } = Astro.props;
+const src = PROFILE.avatar;
+const loading = eager ? 'eager' : 'lazy';
+---
+{typeof src === 'string' ? (
+  <img class:list={['avatar-img', cls]} src={src} alt={alt} width={size} height={size} loading={loading} decoding="async" />
+) : src.format === 'svg' ? (
+  <img class:list={['avatar-img', cls]} src={src.src} alt={alt} width={size} height={size} loading={loading} decoding="async" />
+) : (
+  <Picture class:list={['avatar-img', cls]} src={src} alt={alt} width={size} height={size} densities={[1, 2]} formats={['avif', 'webp']} fit="cover" position="center" loading={loading} decoding="async" />
+)}

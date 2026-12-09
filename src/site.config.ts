@@ -1,8 +1,13 @@
 export const SITE = {
-  title: '星屑生信手帐',
-  titleEn: 'Stardust BioLog',
+  title: 'ZYの生信笔记',
+  titleEn: 'ZY · Bioinfo Notes',
+  /** 首页横幅副标题（打字机效果轮播） */
+  subtitle: '生物信息学 · 学习笔记 · 工作日志',
+  /** 建站日期（侧栏「运行天数」从这天算起） */
+  since: '2026-12-01',
   description: '一个二次元风格的生物信息学学习笔记与工作日志小站 —— 记录序列、代码与每天的一点点进步。',
-  author: 'craftor18',
+  author: 'ZY',
+  githubUser: 'craftor18',
   lang: 'zh-CN',
   locale: 'zh_CN',
   github: 'https://github.com/craftor18',

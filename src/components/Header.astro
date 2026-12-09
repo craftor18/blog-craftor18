@@ -3,8 +3,16 @@ import { NAV, SITE } from '../site.config';
 import { withBase, stripBase } from '../utils/base';
 const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const { overlay = false } = Astro.props as { overlay?: boolean };
+const ACCENTS = [
+  { key: 'sakura', name: '樱花粉', color: '#ff7eb6' },
+  { key: 'lavender', name: '薰衣草', color: '#a78bfa' },
+  { key: 'sky', name: '晴空蓝', color: '#38bdf8' },
+  { key: 'mint', name: '薄荷绿', color: '#34d399' },
+  { key: 'peach', name: '蜜桃橘', color: '#fb923c' },
+];
 ---
-<header class="site-header">
+<header class:list={['site-header', { overlay }]}>
   <div class="container bar">
     <a class="brand" href={withBase('/')}>
       <span class="logo" aria-hidden="true">
@@ -25,6 +33,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <a class="icon-btn" data-search-link href={withBase('/search/')} aria-label="搜索（快捷键 /）" title="搜索（快捷键 /）">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
+      <div class="accent-wrap">
+        <button class="icon-btn accent-toggle" type="button" aria-label="主题色" title="主题色" aria-expanded="false" aria-controls="accent-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg>
+        </button>
+        <div class="accent-panel card" id="accent-panel" role="group" aria-label="选择主题色" hidden>
+          <p class="ap-title">✿ 主题色</p>
+          <div class="swatches">
+            {ACCENTS.map((a) => (
+              <button type="button" class="sw" data-accent={a.key} aria-pressed="false" title={a.name} style={`--c:${a.color}`}><span class="dot" aria-hidden="true"></span><span class="lbl">{a.name}</span></button>
+            ))}
+          </div>
+        </div>
+      </div>
       <button class="icon-btn theme-toggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6L17 7.5l-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg>
@@ -63,6 +84,20 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   :global(:root[data-theme='dark']) .theme-toggle .sun { display: none; }
   :global(:root[data-theme='dark']) .theme-toggle .moon { display: block; }
   .menu-toggle { display: none; }
+  /* 首页：横幅铺到顶部，导航栏先做成渐隐的透明玻璃，滚动后恢复 */
+  .site-header.overlay:not(.scrolled) { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 62%, transparent), transparent); border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header { transition: background-color .3s, border-color .3s; }
+  .accent-wrap { position: relative; }
+  .accent-panel { position: absolute; right: 0; top: calc(100% + 10px); width: 210px; padding: 12px; z-index: 60; background: var(--surface-solid); animation: drop .18s ease; }
+  .accent-panel[hidden] { display: none; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+  .ap-title { margin: 0 0 8px; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+  .swatches { display: grid; gap: 4px; }
+  .sw { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 1px solid transparent; border-radius: 10px; background: none; cursor: pointer; font-size: .9rem; color: var(--text-2); text-align: left; min-height: 38px; }
+  .sw:hover { background: var(--surface-2); color: var(--text); }
+  .sw[aria-pressed='true'] { border-color: var(--c); color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .sw .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); flex: none; }
+  @media (max-width: 360px) { .accent-wrap { display: none; } }
   .read-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--grad); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); opacity: var(--po, 0); transition: opacity .3s; }
 
   @media (max-width: 1080px) {
@@ -101,6 +136,34 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     root.dataset.theme = e.matches ? 'dark' : 'light';
   });
 
+  // 主题色调色盘
+  const accentBtn = document.querySelector<HTMLButtonElement>('.accent-toggle');
+  const accentPanel = document.getElementById('accent-panel');
+  const syncAccent = () => {
+    const cur = root.dataset.accent || 'sakura';
+    accentPanel?.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.accent === cur)));
+  };
+  const setPanel = (open: boolean) => { if (accentPanel) accentPanel.hidden = !open; accentBtn?.setAttribute('aria-expanded', String(open)); };
+  syncAccent();
+  accentBtn?.addEventListener('click', (e) => { e.stopPropagation(); setPanel(!!accentPanel?.hidden); });
+  accentPanel?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.sw');
+    if (!b) return;
+    const k = b.dataset.accent || 'sakura';
+    if (k === 'sakura') delete root.dataset.accent; else root.dataset.accent = k;
+    try { k === 'sakura' ? localStorage.removeItem('accent') : localStorage.setItem('accent', k); } catch {}
+    syncAccent();
+  });
+  document.addEventListener('click', (e) => { if (accentPanel && !accentPanel.hidden && !(e.target as HTMLElement).closest('.accent-wrap')) setPanel(false); });
+
+  // 首页透明导航：滚过横幅一小段后变成玻璃
+  const header = document.querySelector<HTMLElement>('.site-header.overlay');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   const searchLink = document.querySelector<HTMLAnchorElement>('[data-search-link]');
   const menuBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
@@ -111,7 +174,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   };
   menuBtn?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Escape') { setMenu(false); setPanel(false); }
     const t = e.target as HTMLElement;
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/input|textarea|select/i.test(t.tagName) && !t.isContentEditable && searchLink && location.pathname !== searchLink.pathname) {
       e.preventDefault(); location.href = searchLink.href;

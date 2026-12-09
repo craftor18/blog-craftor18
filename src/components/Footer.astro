@@ -1,13 +1,14 @@
 ---
 import { withBase } from '../utils/base';
 import { SITE } from '../site.config';
+import { PROFILE } from '../utils/profile';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container inner">
     <div class="left">
       <p class="name"><span class="grad-text">{SITE.title}</span> · 记录生信学习与工作的每一天</p>
-      <p class="muted small">© {year} {SITE.author} · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> 许可</p>
+      <p class="muted small">© {year} {PROFILE.name} · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> 许可</p>
     </div>
     <ul class="links">
       <li><a href={withBase('/rss.xml')}>RSS</a></li>

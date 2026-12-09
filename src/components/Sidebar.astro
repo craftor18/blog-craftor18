@@ -1,52 +1,109 @@
 ---
 import { withBase } from '../utils/base';
-import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
+import Avatar from './Avatar.astro';
 import { SITE, SECTIONS } from '../site.config';
-import { getPosts, countBy, tagUrl, categoryUrl } from '../utils/posts';
+import { PROFILE } from '../utils/profile';
+import { getPosts, countBy, tagUrl, categoryUrl, readingStats, fmtDate } from '../utils/posts';
 const posts = await getPosts();
-const tags = countBy(posts, (p) => p.data.tags).slice(0, 24);
-const cats = countBy(posts, (p) => [p.data.category]).slice(0, 12);
+const allTags = countBy(posts, (p) => p.data.tags);
+const tags = allTags.slice(0, 24);
+const allCats = countBy(posts, (p) => [p.data.category]);
+const cats = allCats.slice(0, 12);
 const notes = posts.filter((p) => p.section === 'notes').length;
 const logs = posts.filter((p) => p.section === 'logs').length;
+const words = posts.reduce((n, p) => n + readingStats(p.body).words, 0);
+const fmtWords = words >= 10000 ? `${(words / 10000).toFixed(1)} 万` : words.toLocaleString('zh-CN');
+const since = new Date(`${SITE.since}T00:00:00+08:00`);
+const last = posts[0]?.data.pubDate;
+const DAY = 86400000;
+const buildDays = (d: Date) => Math.max(0, Math.floor((Date.now() - d.valueOf()) / DAY));
 ---
 <aside class="sidebar">
-  <section class="card card-pad profile">
-    <div class="avatar-ring"><Image src={avatar} alt={`${SITE.author} 的头像`} width={96} height={96} densities={[1, 2]} loading="lazy" /></div>
-    <h2 class="name">{SITE.author}</h2>
-    <p class="bio muted">生信学徒 · 正在和 reads、矩阵和流程打交道 (｡•̀ᴗ-)✧</p>
-    <dl class="stats">
-      <div><dt>{SECTIONS.notes.name}</dt><dd>{notes}</dd></div>
-      <div><dt>{SECTIONS.logs.name}</dt><dd>{logs}</dd></div>
-      <div><dt>标签</dt><dd>{countBy(posts, (p) => p.data.tags).length}</dd></div>
-    </dl>
-    <div class="links">
-      <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href={withBase('/rss.xml')}>RSS</a>
+  <section class="card profile" aria-label="博主">
+    <div class="ava-frame">
+      <Avatar size={280} class="ava" />
+      <span class="sparkle sp1" aria-hidden="true"></span><span class="sparkle sp2" aria-hidden="true"></span>
+    </div>
+    <div class="profile-body">
+      <h2 class="name">{PROFILE.name}</h2>
+      <span class="bar" aria-hidden="true"></span>
+      {PROFILE.bio && <p class="bio muted">{PROFILE.bio}</p>}
+      <dl class="stats">
+        <div><dt>{SECTIONS.notes.name}</dt><dd>{notes}</dd></div>
+        <div><dt>{SECTIONS.logs.name}</dt><dd>{logs}</dd></div>
+        <div><dt>标签</dt><dd>{allTags.length}</dd></div>
+      </dl>
+      <div class="links">
+        <a class="icon-btn" href={SITE.github} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+        <a class="icon-btn" href={withBase('/rss.xml')} aria-label="RSS 订阅" title="RSS 订阅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+        <a class="icon-btn" href={withBase('/archive/')} aria-label="文章归档" title="文章归档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></a>
+        <a class="icon-btn" href={withBase('/about/')} aria-label="关于我" title="关于我"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      </div>
     </div>
   </section>
-  <section class="card card-pad">
-    <h2 class="box-title">📂 分类</h2>
-    <ul class="chips">{cats.map(([c, n]) => <li><a class="chip" href={categoryUrl(c)}>{c} <span class="count">{n}</span></a></li>)}</ul>
+
+  <section class="card card-pad" aria-labelledby="w-stats">
+    <h2 class="widget-title" id="w-stats">站点统计<span class="en">Stats</span></h2>
+    <ul class="site-stats">
+      <li><span class="k">📝 文章</span><b>{posts.length}</b></li>
+      <li><span class="k">📂 分类</span><b>{allCats.length}</b></li>
+      <li><span class="k">🏷️ 标签</span><b>{allTags.length}</b></li>
+      <li><span class="k">✍️ 总字数</span><b>{fmtWords}</b></li>
+      <li><span class="k">🌱 运行天数</span><b><span data-days-since={since.toISOString()}>{buildDays(since)}</span> 天</b></li>
+      {last && <li><span class="k">⏰ 最后更新</span><b><time datetime={last.toISOString()} data-ago title={fmtDate(last)}>{fmtDate(last)}</time></b></li>}
+    </ul>
   </section>
-  <section class="card card-pad">
-    <h2 class="box-title">🏷️ 标签云</h2>
+
+  <section class="card card-pad" aria-labelledby="w-cats">
+    <h2 class="widget-title" id="w-cats">分类<span class="en">Categories</span></h2>
+    <ul class="cat-list">{cats.map(([c, n]) => <li><a href={categoryUrl(c)}><span>{c}</span><span class="count">{n}</span></a></li>)}</ul>
+  </section>
+  <section class="card card-pad" aria-labelledby="w-tags">
+    <h2 class="widget-title" id="w-tags">标签云<span class="en">Tags</span></h2>
     <ul class="chips">{tags.map(([t, n]) => <li><a class="chip" href={tagUrl(t)} style={`font-size:${(0.78 + Math.min(n, 6) * 0.04).toFixed(2)}rem`}>#{t}</a></li>)}</ul>
   </section>
 </aside>
+<script>
+  // 运行天数 / 最后更新：构建时已写入近似值，这里按访客当前时间刷新（零依赖，几行代码）
+  const DAY = 86400000;
+  document.querySelectorAll<HTMLElement>('[data-days-since]').forEach((el) => {
+    const t = Date.parse(el.dataset.daysSince || '');
+    if (!Number.isNaN(t)) el.textContent = String(Math.max(0, Math.floor((Date.now() - t) / DAY)));
+  });
+  document.querySelectorAll<HTMLTimeElement>('time[data-ago]').forEach((el) => {
+    const t = Date.parse(el.dateTime);
+    if (Number.isNaN(t)) return;
+    const d = Math.floor((Date.now() - t) / DAY);
+    el.textContent = d <= 0 ? '今天' : d === 1 ? '昨天' : d < 30 ? `${d} 天前` : el.title;
+  });
+</script>
 <style>
-  .sidebar { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--header-h) + 18px); }
-  @media (max-width: 1023px) { .sidebar { position: static; } }
-  .profile { text-align: center; }
-  .avatar-ring { width: 104px; height: 104px; margin: 0 auto 8px; border-radius: 50%; padding: 4px; background: var(--grad); }
-  .avatar-ring :global(img) { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--surface-solid); object-fit: cover; }
-  .name { margin: 4px 0 2px; font-size: 1.2rem; }
-  .bio { margin: 0 0 12px; font-size: .9rem; }
+  .sidebar { display: flex; flex-direction: column; gap: 18px; }
+  @media (max-width: 1023px) { .sidebar { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; } }
+  .profile { overflow: hidden; text-align: center; }
+  .ava-frame { position: relative; margin: 10px 10px 0; border-radius: calc(var(--radius) - 6px); overflow: hidden; aspect-ratio: 1; background: var(--grad-soft); }
+  .ava-frame :global(.ava), .ava-frame :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .profile:hover .ava-frame :global(img) { transform: scale(1.05); }
+  .ava-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); pointer-events: none; }
+  .sp1 { right: 12px; top: 12px; background: #fff; } .sp2 { left: 14px; bottom: 16px; width: 10px; height: 10px; background: #fff; animation-delay: 1.4s; }
+  .profile-body { padding: 14px 18px 18px; }
+  .name { margin: 0; font-size: 1.25rem; letter-spacing: .04em; }
+  .bar { display: block; width: 28px; height: 4px; margin: 6px auto 10px; border-radius: 4px; background: var(--grad); }
+  .bio { margin: 0 0 14px; font-size: .9rem; line-height: 1.6; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 14px; }
-  .stats div { padding: 8px 4px; border-radius: 12px; background: var(--surface-2); }
-  .stats dt { font-size: .74rem; color: var(--muted); }
-  .stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .stats div { padding: 8px 4px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+  .stats dt { font-size: .72rem; color: var(--muted); }
+  .stats dd { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
   .links { display: flex; gap: 8px; justify-content: center; }
-  .links .btn { min-height: 38px; padding: 6px 16px; font-size: .9rem; }
-  .box-title { font-size: 1rem; margin: 0 0 12px; }
+  .links .icon-btn { width: 38px; height: 38px; color: var(--text-2); }
+  .links .icon-btn:hover { color: var(--primary-ink); }
+  .links svg { width: 18px; height: 18px; }
+  .site-stats, .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .site-stats li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 6px; border-radius: 8px; font-size: .9rem; }
+  .site-stats li:hover { background: var(--surface-2); }
+  .site-stats .k { color: var(--text-2); }
+  .site-stats b { font-variant-numeric: tabular-nums; }
+  .cat-list a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; color: var(--text-2); font-size: .92rem; text-decoration: none; transition: background .2s, color .2s, padding .2s; }
+  .cat-list a:hover { background: var(--accent-soft); color: var(--primary-ink); padding-left: 12px; }
+  .cat-list .count { min-width: 26px; padding: 0 8px; border-radius: 999px; font-size: .76rem; text-align: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
 </style>

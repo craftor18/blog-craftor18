@@ -1,0 +1,239 @@
+/* ==========================================================
+   ZYの生信笔记 · 后台主题（Sveltia CMS）
+   做法：Sveltia UI 的配色、圆角、字体全部由 --sui-* CSS 变量驱动，界面渲染在普通 DOM 里（无 Shadow DOM）。
+   这里只覆盖这些变量，并给少量稳定的结构类名（.app-shell / .toolbar / .primary-sidebar / .sui.button…）
+   加装饰。不改 CMS 的 JS，所以登录、编辑、上传逻辑完全不受影响；万一 Sveltia 升级后类名变了，
+   最坏情况也只是退回默认外观。
+   Sveltia 的样式在运行时插到 <head> 末尾，这里统一用 html:root / html body 前缀提高优先级。
+   ========================================================== */
+
+html:root {
+  --zy-pink: #ff7eb6;
+  --zy-lav: #b388ff;
+  --zy-sky: #6ec6ff;
+  --zy-grad: linear-gradient(120deg, #ff7eb6 0%, #b388ff 50%, #6ec6ff 100%);
+  --zy-grad-soft: linear-gradient(135deg, rgb(255 126 182 / .14), rgb(179 136 255 / .12) 50%, rgb(110 198 255 / .14));
+  --zy-glass: rgb(255 255 255 / .72);
+  --zy-glass-strong: rgb(255 255 255 / .9);
+  --zy-line: rgb(180 150 210 / .32);
+  --zy-shadow: 0 10px 30px -14px rgb(120 70 170 / .32), 0 2px 6px -2px rgb(120 70 170 / .12);
+
+  --sui-base-hue: 318;
+  --sui-font-family-default: 'HarmonyOS Sans SC', 'MiSans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Sans 3', system-ui, sans-serif;
+  --sui-control-font-family: var(--sui-font-family-default);
+  --sui-textbox-font-family: var(--sui-font-family-default);
+  --sui-control-medium-border-radius: 12px;
+  --sui-button-medium-border-radius: 999px;
+  --sui-textbox-border-radius: 12px;
+  --sui-checkbox-border-radius: 7px;
+  --sui-focus-ring-width: 3px;
+}
+
+/* 浅色：粉紫奶油底 + 樱花粉强调色 */
+html:root[data-theme='light'], html:root:not([data-theme]) {
+  --sui-foreground-color-1-hsl: 255 30% 12%;
+  --sui-foreground-color-2-hsl: 255 22% 20%;
+  --sui-foreground-color-3-hsl: 255 14% 34%;
+  --sui-foreground-color-4-hsl: 255 10% 44%;
+  --sui-foreground-color-5-hsl: 255 8% 64%;
+  --sui-background-color-1-hsl: 300 60% 99.5%;
+  --sui-background-color-2-hsl: 300 55% 98.6%;
+  --sui-background-color-3-hsl: 295 55% 96.5%;
+  --sui-background-color-4-hsl: 290 50% 93.5%;
+  --sui-background-color-5-hsl: 285 40% 86%;
+  --sui-border-color-1-hsl: 280 30% 55%;
+  --sui-border-color-2-hsl: 280 35% 78%;
+  --sui-border-color-3-hsl: 280 40% 88%;
+  --sui-primary-accent-color: hsl(330 72% 47%);
+  --sui-primary-accent-color-light: hsl(330 80% 56%);
+  --sui-primary-accent-color-dark: hsl(330 75% 38%);
+  --sui-primary-accent-color-text: hsl(330 78% 38%);
+  --sui-primary-accent-color-translucent: hsl(330 80% 56% / 55%);
+  --sui-shadow-color: 280 40% 30%;
+}
+
+/* 深色：星空紫 */
+html:root[data-theme='dark'] {
+  --zy-glass: rgb(30 25 50 / .7);
+  --zy-glass-strong: rgb(30 25 50 / .92);
+  --zy-line: rgb(170 140 255 / .2);
+  --zy-shadow: 0 10px 30px -12px rgb(0 0 0 / .6);
+  --sui-background-color-1-hsl: 255 30% 8%;
+  --sui-background-color-2-hsl: 255 30% 10%;
+  --sui-background-color-3-hsl: 255 28% 14%;
+  --sui-background-color-4-hsl: 255 26% 18%;
+  --sui-background-color-5-hsl: 255 22% 28%;
+  --sui-primary-accent-color: hsl(330 85% 62%);
+  --sui-primary-accent-color-light: hsl(330 90% 70%);
+  --sui-primary-accent-color-dark: hsl(330 80% 52%);
+  --sui-primary-accent-color-text: hsl(330 100% 78%);
+}
+
+/* ---------- 全局背景：渐变光斑 + 漫画网点（同前台） ---------- */
+html body {
+  background:
+    radial-gradient(40% 35% at 10% 12%, rgb(255 126 182 / .26), transparent 70%),
+    radial-gradient(35% 30% at 92% 8%, rgb(110 198 255 / .24), transparent 70%),
+    radial-gradient(45% 40% at 78% 92%, rgb(179 136 255 / .22), transparent 70%),
+    hsl(var(--sui-background-color-2-hsl));
+  background-attachment: fixed;
+}
+html body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgb(150 110 200 / .14) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+html:root[data-theme='dark'] body::before { background-image: radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px); }
+html body .sui.app-shell { background: transparent; }
+html ::selection { background: rgb(255 126 182 / .35); }
+
+/* ---------- 顶部工具栏：玻璃 + 彩虹细线 ---------- */
+html body .toolbar-wrapper { position: relative; }
+html body .toolbar-wrapper > .sui.toolbar.primary {
+  background: var(--zy-glass);
+  backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+html body .toolbar-wrapper::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--zy-grad); opacity: .55; pointer-events: none; }
+html body .toolbar-wrapper img.logo { border-radius: 9px; }
+html body .sui.search-bar { border-radius: 999px; }
+html body .toolbar-wrapper .sui.search-bar { box-shadow: 0 0 0 1px var(--zy-line), 0 6px 18px -12px rgb(140 70 190 / .5); }
+html body .sui.search-bar input { border-radius: 999px !important; }
+
+/* ---------- 左侧集合栏 ---------- */
+html body nav.primary-sidebar { background: transparent; }
+html body nav.primary-sidebar .sui.treeitem > .row,
+html body nav.primary-sidebar [role='option'] { border-radius: 12px; transition: background-color .2s, transform .2s; }
+html body nav.primary-sidebar .sui.treeitem:hover > .row { transform: translateX(2px); }
+html body nav.primary-sidebar .sui.treeitem > .row { position: relative; }
+html body nav.primary-sidebar .sui.treeitem[aria-selected='true'] > .row {
+  background: var(--zy-grad-soft), var(--zy-glass-strong);
+  box-shadow: var(--zy-shadow);
+  color: var(--sui-primary-accent-color-text);
+  font-weight: 600;
+}
+html body nav.primary-sidebar .sui.treeitem[aria-selected='true'] > .row::before {
+  content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 4px; border-radius: 4px; background: var(--zy-grad);
+}
+/* 侧栏底部的看板娘（4.5KB WebP），窄屏/矮屏自动隐藏 */
+html body nav.primary-sidebar { position: relative; }
+@media (min-width: 768px) and (min-height: 620px) {
+  html body nav.primary-sidebar { padding-bottom: 150px; }
+  html body nav.primary-sidebar::after {
+    content: '今天也要好好写笔记哦～'; position: absolute; left: 12px; right: 12px; bottom: 14px; height: 120px;
+    padding: 12px 12px 0 98px; box-sizing: border-box; font-size: 12px; line-height: 1.55; color: hsl(var(--sui-foreground-color-3-hsl));
+    border-radius: 18px; border: 1px solid var(--zy-line);
+    background: url('mascot.webp') 10px 50% / 80px 80px no-repeat, var(--zy-grad-soft), var(--zy-glass);
+    box-shadow: var(--zy-shadow); pointer-events: none;
+  }
+}
+html body nav.primary-sidebar .count { border-radius: 999px; padding: 0 7px; background: rgb(179 136 255 / .14); font-variant-numeric: tabular-nums; }
+html body nav.primary-sidebar .sui.option-group > .label { letter-spacing: .12em; }
+
+/* ---------- 主内容区：玻璃卡片 ---------- */
+html body .page-root { padding: 0 10px 10px 0; }
+html body .sui.resizable-pane > .wrapper,
+html body main#collection-container,
+html body #page-container main {
+  background: var(--zy-glass);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--zy-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--zy-shadow);
+  overflow: hidden;
+}
+html body main#collection-container > .sui.toolbar.primary h2 { position: relative; padding-left: 14px; }
+html body main#collection-container > .sui.toolbar.primary h2::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 5px; border-radius: 4px; background: var(--zy-grad); }
+html body .sui.grid-row { border-radius: 12px; transition: background-color .15s; }
+html body .sui.grid-row:hover { background: rgb(255 126 182 / .07); }
+html body .sui.grid-row[aria-selected='true'] { background: rgb(255 126 182 / .12); }
+
+/* 编辑页：左右两栏也做成卡片 */
+html body .sui.resizable-pane-group .sui.resizable-pane > section,
+html body .sui.resizable-pane-group .sui.resizable-pane > .content-editor,
+html body .content-editor .sui.group { border-radius: 16px; }
+
+/* ---------- 按钮 ---------- */
+html body .sui.button.primary {
+  background: var(--zy-grad) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgb(80 20 80 / .35);
+  box-shadow: 0 8px 20px -10px rgb(226 70 138 / .7);
+  transition: transform .15s, filter .2s, box-shadow .2s;
+}
+html body .sui.button.primary:not(:disabled):hover { transform: translateY(-1px); filter: saturate(1.15); }
+html body .sui.button.primary:disabled { filter: grayscale(.6); opacity: .55; box-shadow: none; }
+html body .sui.button.secondary { background: var(--zy-glass-strong); border-color: var(--zy-line); }
+html body .sui.button.secondary:not(:disabled):hover { border-color: var(--zy-pink); }
+html body .sui.button.ghost.iconic:not(:disabled):hover { background: rgb(255 126 182 / .1); }
+
+/* ---------- 输入框 / 弹窗 / 菜单 ---------- */
+html body .sui.text-input, html body .sui.text-area, html body .sui.select, html body .sui.combobox { border-radius: 12px; }
+html body [role='dialog'] .content, html body .sui.dialog .content, html body .sui.popup .content, html body [role='menu'] {
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px -20px rgb(140 70 190 / .45) !important;
+}
+html body .sui.toast-base .toast, html body .sui.toast { border-radius: 14px; }
+
+/* 图片字段：圆角 + 樱花描边，看头像时更直观 */
+html body .image-preview img, html body .sui.image img, html body .preview img { border-radius: 14px; }
+
+/* ==========================================================
+   登录页（Sign In with GitHub / 本地仓库）
+   ========================================================== */
+html body .main > .container:has(> .inner > .buttons) {
+  position: relative; isolation: isolate;
+}
+/* 右侧二次元插画（纯装饰，1 张 56KB 的 WebP，只在登录页加载） */
+html body .main:has(> .container > .inner > .buttons)::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url('login-art.webp') 72% 35% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 18%, rgb(0 0 0 / .55) 52%, #000 80%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, rgb(0 0 0 / .55) 52%, #000 80%);
+  opacity: .9;
+}
+html:root[data-theme='dark'] body .main:has(> .container > .inner > .buttons)::before { opacity: .45; }
+html body .main > .container > .inner:has(> .buttons) {
+  position: relative; z-index: 1;
+  width: min(420px, calc(100vw - 32px));
+  padding: 34px 30px 28px;
+  border-radius: 26px;
+  background: var(--zy-glass);
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--zy-line);
+  box-shadow: 0 30px 70px -28px rgb(140 70 190 / .55);
+  overflow: hidden;
+}
+html body .main > .container > .inner:has(> .buttons)::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--zy-grad);
+}
+html body .main > .container > .inner:has(> .buttons)::after {
+  content: '✦ Bioinformatics × Daily Log ✦'; display: block; margin-top: 18px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-align: center;
+  color: var(--sui-primary-accent-color-text); opacity: .8;
+}
+html body .main > .container > .inner:has(> .buttons) img.logo {
+  width: 88px; height: 88px; border-radius: 26px;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / .8), 0 14px 30px -10px rgb(179 136 255 / .7);
+  animation: zy-float 4s ease-in-out infinite;
+}
+html body .main > .container > .inner:has(> .buttons) h1 {
+  font-size: 1.6rem; font-weight: 800; letter-spacing: .04em;
+  background: linear-gradient(120deg, #d0306f 0%, #7c4ddb 50%, #1f7fc4 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html:root[data-theme='dark'] body .main > .container > .inner:has(> .buttons) h1 { background-image: linear-gradient(120deg, #ff8fc2 0%, #c4a8ff 50%, #8fd6ff 100%); }
+html body .main > .container > .inner > .buttons { gap: 10px; }
+html body .main > .container > .inner > .buttons .sui.button { min-height: 42px; width: 100%; font-weight: 600; }
+html body .powered-by { position: relative; z-index: 1; opacity: .75; }
+@keyframes zy-float { 50% { transform: translateY(-6px); } }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 767px) {
+  html body .page-root { padding: 0; }
+  html body .sui.resizable-pane > .wrapper, html body main#collection-container, html body #page-container main { border-radius: 0 !important; border-width: 0 !important; }
+  html body .main:has(> .container > .inner > .buttons)::before { mask-image: linear-gradient(0deg, transparent 30%, #000 85%); -webkit-mask-image: linear-gradient(0deg, transparent 30%, #000 85%); background-position: 70% 0; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) { html body * { animation: none !important; transition: none !important; } }

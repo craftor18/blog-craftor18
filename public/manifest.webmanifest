@@ -1,6 +1,6 @@
 {
-  "name": "星屑生信手帐 · Stardust BioLog",
-  "short_name": "星屑生信",
+  "name": "ZYの生信笔记",
+  "short_name": "ZYの生信笔记",
   "description": "生物信息学学习笔记与工作日志",
   "start_url": "./",
   "display": "standalone",

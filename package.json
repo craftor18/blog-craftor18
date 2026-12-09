@@ -22,7 +22,7 @@
     "playwright-core": "^1.65.2",
     "typescript": "^6.0.3"
   },
-  "description": "星屑生信手帐 —— 二次元风格的生物信息学学习笔记与工作日志博客（Astro）",
+  "description": "ZYの生信笔记 —— 二次元风格的生物信息学学习笔记与工作日志博客（Astro）",
   "engines": {
     "node": ">=22.12.0"
   },

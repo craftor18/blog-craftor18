@@ -1,4 +1,4 @@
-# 🌸 星屑生信手帐 · Stardust BioLog
+# 🌸 ZYの生信笔记
 
 二次元风格的 **生物信息学学习笔记 + 工作日志** 静态博客。
 
@@ -71,7 +71,7 @@ hours: 6          # 日志可选：工时
 GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完成（`config.yml` 里 `base_url: https://craftor18.top`、`auth_endpoint: api/auth`），不经过 Netlify。第一次使用前需要做一次配置：
 
 1. 在 GitHub 创建 OAuth App：<https://github.com/settings/applications/new>
-   - Application name：`星屑生信手帐 后台`（随意）
+   - Application name：`ZYの生信笔记 后台`（随意）
    - Homepage URL：`https://craftor18.top`
    - Authorization callback URL：`https://craftor18.top/api/callback`
    - 不勾选 Enable Device Flow → Register application → 记下 Client ID，再点 Generate a new client secret 复制 Client Secret
@@ -92,6 +92,22 @@ GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完
 - 没有 frontmatter：标题取正文第一个 `# 标题`（并从正文去掉，避免重复），没有就用文件名；发布时间取文件名里的 `YYYY-MM-DD`，没有就用该文件第一次提交到 Git 的时间；分类为「未分类」
 - 不想发布：在 frontmatter 写 `draft: true`
 - 上传后也可以在「📥 已导入的学习笔记 / 工作日志」里继续编辑，保存时会补齐 frontmatter
+
+### 👤 更换头像 / 昵称（需登录后台）
+
+1. 打开 `/admin/` 并登录（线上用「Sign In with GitHub」）
+2. 左侧点 **⚙️ 站点设置 → 👤 头像与个人资料**
+3. 在「头像」处点 **替换**（还没有头像时是「选择图片」）→ 右上角 **上传** 选图片 → 选中刚上传的图片 → **插入**
+4. 需要的话改「昵称」「一句话简介」，然后点右上角 **保存**
+
+保存会提交 `src/data/profile.json` 和 `src/assets/avatar/` 里的新图片到 GitHub，几分钟后站点自动重建。
+头像显示在首页侧栏、文章作者栏、文章末尾版权卡片和「关于」页。JPG/PNG 会先在浏览器里压成 WebP 再上传；
+构建时 Astro 再按显示尺寸裁成正方形并输出 AVIF/WebP，访客只下载几 KB。没有仓库写权限的人无法登录后台，也就改不了头像。
+
+### 🎨 后台主题
+
+后台外观由 `public/admin/theme/admin-theme.css` 控制：只覆盖 Sveltia UI 的 `--sui-*` CSS 变量和少量结构样式，
+不改 CMS 的 JS，所以登录、编辑、上传逻辑不受影响。登录页插画是 `public/admin/theme/login-art.webp`（56 KB），侧栏看板娘是 `mascot.webp`。
 
 ## 🔁 自动部署
 

@@ -4,6 +4,10 @@ import 'katex/dist/katex.min.css';
 import BaseLayout from './BaseLayout.astro';
 import Toc from '../components/Toc.astro';
 import Comments from '../components/Comments.astro';
+import Avatar from '../components/Avatar.astro';
+import { PROFILE } from '../utils/profile';
+import { Picture } from 'astro:assets';
+import hero from '../assets/hero.jpg';
 import { SECTIONS } from '../site.config';
 import { type Post, getPosts, postUrl, tagUrl, categoryUrl, fmtDate, readingStats } from '../utils/posts';
 import type { MarkdownHeading } from 'astro';
@@ -26,7 +30,11 @@ const related = all
   .slice(0, 3)
   .map((x) => x.p);
 ---
-<BaseLayout title={d.title} description={d.description || `${sec.name} · ${d.title}`} type="article" publishedTime={d.pubDate} tags={d.tags}>
+<BaseLayout title={d.title} description={d.description || `${sec.name} · ${d.title}`} type="article" publishedTime={d.pubDate} tags={d.tags} overlay>
+  <!-- 顶部横幅：复用首页横幅的最小尺寸并做柔焦，体积很小，从首页进入时通常已在缓存里 -->
+  <div class="post-banner" aria-hidden="true">
+    <Picture src={hero} formats={['avif', 'webp']} alt="" widths={[640]} sizes="100vw" loading="eager" fetchpriority="low" />
+  </div>
   <div class="container post-grid">
     <article class="post" data-progress>
       <header class="post-head card card-pad">
@@ -34,6 +42,7 @@ const related = all
         <h1 class="post-title" data-pagefind-meta="title">{d.title}</h1>
         {d.description && <p class="lead">{d.description}</p>}
         <div class="post-meta muted">
+          <span class="byline"><Avatar size={28} alt="" class="by-ava" eager /><span>{PROFILE.name}</span></span>
           <span class={`chip ${post.section}`} data-pagefind-filter="栏目">{sec.emoji} {sec.name}</span>
           <time datetime={d.pubDate.toISOString()}>🗓 发布于 {fmtDate(d.pubDate)}</time>
           {d.updatedDate && <time datetime={d.updatedDate.toISOString()}>✏️ 更新于 {fmtDate(d.updatedDate)}</time>}
@@ -52,6 +61,15 @@ const related = all
       </div>
 
       <footer class="post-foot">
+        <section class="card license" aria-label="版权信息">
+          <Avatar size={56} alt="" class="lic-ava" />
+          <div class="lic-text">
+            <p class="lic-title">{d.title}</p>
+            <p class="muted">作者：{PROFILE.name} · 发布于 {fmtDate(d.pubDate)}{d.updatedDate && ` · 更新于 ${fmtDate(d.updatedDate)}`}</p>
+            <p class="muted">本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> 许可，转载请注明出处 ✿</p>
+          </div>
+          <span class="lic-mark" aria-hidden="true">©</span>
+        </section>
         {d.tags.length > 0 && (
           <ul class="chips" aria-label="标签">{d.tags.map((t) => <li><a class="chip" href={tagUrl(t)} data-pagefind-filter="标签">#{t}</a></li>)}</ul>
         )}
@@ -73,7 +91,11 @@ const related = all
 </BaseLayout>
 
 <style>
-  .post-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; max-width: 1160px; }
+  .post-banner { position: relative; height: clamp(200px, 30vw, 320px); margin-top: calc(-1 * var(--header-h)); overflow: hidden; z-index: 0; }
+  .post-banner :global(picture), .post-banner :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; filter: blur(6px) saturate(1.15); transform: scale(1.08); }
+  :global(:root[data-theme='dark']) .post-banner :global(img) { filter: blur(6px) brightness(.6) saturate(1.1); }
+  .post-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, color-mix(in srgb, var(--bg) 70%, transparent) 70%, var(--bg)); }
+  .post-grid { display: grid; position: relative; z-index: 1; margin-top: calc(-1 * clamp(110px, 16vw, 190px)); grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; max-width: 1160px; }
   .post { min-width: 0; }
   .toc-side { position: sticky; top: calc(var(--header-h) + 18px); }
   .toc-mobile { display: none; margin: 16px 0; }
@@ -82,7 +104,17 @@ const related = all
     .toc-side { display: none; }
     .toc-mobile { display: block; }
   }
-  .post-head { margin-bottom: 18px; background-image: var(--grad-soft); }
+  .post-head { margin-bottom: 18px; background-image: var(--grad-soft); overflow: hidden; }
+  .post-head::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--grad); }
+  .post-head::after { content: '✦'; position: absolute; right: 22px; top: 14px; font-size: 2.6rem; line-height: 1; color: var(--primary); opacity: .18; pointer-events: none; }
+  .byline { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 600; }
+  .byline :global(.by-ava), .byline :global(img) { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 3.5px var(--primary); }
+  .license { display: flex; gap: 14px; align-items: center; padding: 16px 18px; overflow: hidden; background-image: var(--grad-soft); }
+  .license :global(img) { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; flex: none; }
+  .lic-text { min-width: 0; font-size: .88rem; line-height: 1.6; }
+  .lic-text p { margin: 0; }
+  .lic-title { font-weight: 700; color: var(--text); font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lic-mark { position: absolute; right: 10px; bottom: -26px; font-size: 6rem; font-weight: 800; color: var(--primary); opacity: .08; pointer-events: none; line-height: 1; }
   .crumbs { font-size: .85rem; display: flex; gap: 6px; flex-wrap: wrap; }
   .crumbs a { color: var(--muted); }
   .post-title { font-size: clamp(1.55rem, 1.1rem + 2vw, 2.3rem); line-height: 1.3; margin: 8px 0 8px; letter-spacing: .01em; }

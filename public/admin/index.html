@@ -4,8 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>后台管理 · 星屑生信手帐</title>
+    <title>后台管理 · ZYの生信笔记</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fbf6fc" />
+    <!-- 后台二次元主题：只覆盖 Sveltia UI 的 CSS 变量与少量结构样式，不改 CMS 逻辑（登录 / 编辑 / 上传不受影响） -->
+    <link rel="preload" href="cms/sveltia-cms.js" as="script" />
+    <link rel="stylesheet" href="theme/admin-theme.css" />
   </head>
   <body>
     <!-- 路径均为相对路径，因此根目录与子路径（GitHub Pages 项目站）部署都能工作。
