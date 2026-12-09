@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../utils/base';
 import ListPage from '../../components/ListPage.astro';
 import { getPosts, slugify } from '../../utils/posts';
 export async function getStaticPaths() {
@@ -9,5 +10,5 @@ export async function getStaticPaths() {
 const { name, posts } = Astro.props;
 ---
 <ListPage title={`分类：${name}`} subtitle={`共 ${posts.length} 篇文章`} emoji="📂" posts={posts}>
-  <a slot="head" href="/categories/">← 全部分类</a>
+  <a slot="head" href={withBase('/categories/')}>← 全部分类</a>
 </ListPage>

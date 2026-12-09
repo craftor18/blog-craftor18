@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import { Picture } from 'astro:assets';
 import hero from '../assets/hero.jpg';
 import { SITE } from '../site.config';
@@ -12,8 +13,8 @@ const phrases = ['ATCG 的浪漫，从一条 read 开始 ✨', '今天也在和 
     <h1><span class="grad-text">{SITE.title}</span></h1>
     <p class="typed" aria-live="off"><span class="typed-text" data-phrases={JSON.stringify(phrases)}>{phrases[0]}</span><span class="caret" aria-hidden="true"></span></p>
     <div class="cta">
-      <a class="btn btn-primary" href="/notes/">🧬 学习笔记</a>
-      <a class="btn btn-ghost" href="/logs/">📓 工作日志</a>
+      <a class="btn btn-primary" href={withBase('/notes/')}>🧬 学习笔记</a>
+      <a class="btn btn-ghost" href={withBase('/logs/')}>📓 工作日志</a>
     </div>
   </div>
   <a class="scroll-hint" href="#latest" aria-label="向下浏览最新文章"><span aria-hidden="true">⌄</span></a>

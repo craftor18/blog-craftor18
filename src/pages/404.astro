@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="404 · 迷路了" noindex>
@@ -10,9 +11,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <pre class="fake" aria-hidden="true">$ samtools view page.bam | grep "你要找的页面"
 [E::search] 0 reads mapped (0.00%) : N/A</pre>
       <div class="acts">
-        <a class="btn btn-primary" href="/">🏠 回到首页</a>
-        <a class="btn btn-ghost" href="/search/">🔍 去搜索</a>
-        <a class="btn btn-ghost" href="/archive/">🗂️ 看归档</a>
+        <a class="btn btn-primary" href={withBase('/')}>🏠 回到首页</a>
+        <a class="btn btn-ghost" href={withBase('/search/')}>🔍 去搜索</a>
+        <a class="btn btn-ghost" href={withBase('/archive/')}>🗂️ 看归档</a>
       </div>
     </div>
   </div>

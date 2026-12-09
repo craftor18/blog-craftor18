@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { SectionKey } from '../site.config';
+import { withBase } from './base';
 
 export type Post = (CollectionEntry<'notes'> | CollectionEntry<'logs'>) & { section: SectionKey };
 
@@ -15,13 +16,13 @@ export async function getPosts(section?: SectionKey): Promise<Post[]> {
   return all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-export const postUrl = (p: Post) => `/${p.section}/${p.id}/`;
+export const postUrl = (p: Post) => withBase(`/${p.section}/${p.id}/`);
 
 export const slugify = (s: string) =>
   s.trim().toLowerCase().replace(/[\s/\\?#%]+/g, '-').replace(/^-+|-+$/g, '');
 
-export const tagUrl = (t: string) => `/tags/${slugify(t)}/`;
-export const categoryUrl = (c: string) => `/categories/${slugify(c)}/`;
+export const tagUrl = (t: string) => withBase(`/tags/${slugify(t)}/`);
+export const categoryUrl = (c: string) => withBase(`/categories/${slugify(c)}/`);
 
 export function countBy(posts: Post[], pick: (p: Post) => string[]) {
   const m = new Map<string, number>();

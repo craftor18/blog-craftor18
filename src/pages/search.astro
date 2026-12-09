@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="搜索" description="全文搜索学习笔记与工作日志">
@@ -6,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <header class="card card-pad head">
       <h1 class="page-title">🔍 <span class="grad-text">全文搜索</span></h1>
       <p class="page-sub">支持中文 / 英文 / 命令名搜索，例如「比对」「samtools」「DESeq2」。</p>
-      <form class="search-form" role="search" action="/search/" method="get">
+      <form class="search-form" role="search" action={withBase('/search/')} method="get">
         <label for="q" class="sr-only">搜索关键词</label>
         <input id="q" name="q" type="search" placeholder="输入关键词…" autocomplete="off" enterkeyhint="search" spellcheck="false" />
         <button class="btn btn-primary" type="submit">搜索</button>
@@ -46,6 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </style>
 <script>
   type PF = { init: () => Promise<void>; options: (o: object) => Promise<void>; debouncedSearch: (q: string, o?: object, ms?: number) => Promise<any>; search: (q: string, o?: object) => Promise<any> };
+  const BASE = import.meta.env.BASE_URL.replace(/\/*$/, '/');
   const input = document.getElementById('q') as HTMLInputElement;
   const form = document.querySelector('.search-form') as HTMLFormElement;
   const status = document.querySelector('.status') as HTMLElement;
@@ -59,9 +61,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   async function load() {
     if (pf) return pf;
     try {
-      const url = '/pagefind/pagefind.js';
+      // 索引位于「站点 base」下的 /pagefind/（子路径部署时为 /blog-craftor18/pagefind/）
+      const url = `${BASE}pagefind/pagefind.js`;
       pf = (await import(/* @vite-ignore */ url)) as PF;
-      await pf.options({ excerptLength: 30 });
+      await pf.options({ excerptLength: 30, baseUrl: BASE });
       await pf.init();
       return pf;
     } catch {

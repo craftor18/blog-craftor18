@@ -3,6 +3,7 @@
 import { cpSync, existsSync, mkdirSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { BASE_PREFIX } from './base-path.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pkg = join(root, 'node_modules', '@sveltia', 'cms');
@@ -22,12 +23,12 @@ const FONT = 'https://cdn.jsdelivr.net/fontsource/fonts/';
 // 版本检查请求改为读取本地 package.json（版本号固定，由 npm 依赖升级控制）
 writeFileSync(join(out, 'package.json'), JSON.stringify({ name: '@sveltia/cms', version }));
 const rewrites = [
-  ['`https://unpkg.com/${t}${e?`@${e}`:``}/package.json`', '`/admin/cms/package.json`'],
-  [`https://unpkg.com/@sveltia/cms@${version}/locales`, '/admin/cms/locales'],
-  [`${FONT}material-symbols-outlined:vf@`, null, '/admin/vendor/fonts/material-symbols-outlined.woff2'],
-  [`${FONT}noto-mono@`, null, '/admin/vendor/fonts/noto-mono-400.woff2'],
-  [`${FONT}source-sans-3:vf@`, 'italic', '/admin/vendor/fonts/source-sans-3-italic.woff2'],
-  [`${FONT}source-sans-3:vf@`, 'normal', '/admin/vendor/fonts/source-sans-3.woff2'],
+  ['`https://unpkg.com/${t}${e?`@${e}`:``}/package.json`', '`'+BASE_PREFIX+'/admin/cms/package.json`'],
+  [`https://unpkg.com/@sveltia/cms@${version}/locales`, BASE_PREFIX + '/admin/cms/locales'],
+  [`${FONT}material-symbols-outlined:vf@`, null, BASE_PREFIX + '/admin/vendor/fonts/material-symbols-outlined.woff2'],
+  [`${FONT}noto-mono@`, null, BASE_PREFIX + '/admin/vendor/fonts/noto-mono-400.woff2'],
+  [`${FONT}source-sans-3:vf@`, 'italic', BASE_PREFIX + '/admin/vendor/fonts/source-sans-3-italic.woff2'],
+  [`${FONT}source-sans-3:vf@`, 'normal', BASE_PREFIX + '/admin/vendor/fonts/source-sans-3.woff2'],
 ];
 const files = [join(out, 'sveltia-cms.js'), ...readdirSync(join(out, 'chunks')).filter((f) => f.endsWith('.js')).map((f) => join(out, 'chunks', f))];
 let hits = 0;

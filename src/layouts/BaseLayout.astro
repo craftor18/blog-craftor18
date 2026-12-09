@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Sakura from '../components/Sakura.astro';
 import Mascot from '../components/Mascot.astro';
 import { SITE } from '../site.config';
+import { withBase } from '../utils/base';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/hero.jpg';
 
@@ -36,11 +37,11 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="theme-color" content="#120f1d" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={withBase('/rss.xml')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

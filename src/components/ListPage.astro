@@ -1,11 +1,12 @@
 ---
+import { withBase } from '../utils/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import Sidebar from './Sidebar.astro';
 import type { Post } from '../utils/posts';
 interface Props { title: string; subtitle?: string; posts: Post[]; page?: number; pages?: number; base?: string; emoji?: string }
 const { title, subtitle, posts, page = 1, pages = 1, base = '', emoji = '' } = Astro.props;
-const href = (n: number) => (n <= 1 ? `${base}/` : `${base}/page/${n}/`);
+const href = (n: number) => withBase(n <= 1 ? `${base}/` : `${base}/page/${n}/`);
 ---
 <BaseLayout title={page > 1 ? `${title}（第 ${page} 页）` : title} description={subtitle}>
   <div class="container">

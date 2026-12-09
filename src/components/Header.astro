@@ -1,11 +1,12 @@
 ---
 import { NAV, SITE } from '../site.config';
-const path = Astro.url.pathname;
+import { withBase, stripBase } from '../utils/base';
+const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase('/')}>
       <span class="logo" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="30" height="30"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#6ec6ff"/></linearGradient></defs><path d="M10 3c0 8 12 8 12 13s-12 5-12 13" stroke="url(#lg)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 3c0 8-12 8-12 13s12 5 12 13" stroke="url(#lg)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M12 8h8M11.5 24h9M13 12.5h6M13 19.5h6" stroke="#b388ff" stroke-width="1.6" stroke-linecap="round"/></svg>
       </span>
@@ -15,13 +16,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <nav class="nav" aria-label="主导航" id="site-nav">
       <ul>
         {NAV.map((n) => (
-          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}><span>{n.label}</span></a></li>
+          <li><a href={withBase(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}><span>{n.label}</span></a></li>
         ))}
       </ul>
     </nav>
 
     <div class="actions">
-      <a class="icon-btn" href="/search/" aria-label="搜索（快捷键 /）" title="搜索（快捷键 /）">
+      <a class="icon-btn" data-search-link href={withBase('/search/')} aria-label="搜索（快捷键 /）" title="搜索（快捷键 /）">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
       <button class="icon-btn theme-toggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
@@ -100,6 +101,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     root.dataset.theme = e.matches ? 'dark' : 'light';
   });
 
+  const searchLink = document.querySelector<HTMLAnchorElement>('[data-search-link]');
   const menuBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
   const setMenu = (open: boolean) => {
@@ -111,8 +113,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMenu(false);
     const t = e.target as HTMLElement;
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/input|textarea|select/i.test(t.tagName) && !t.isContentEditable && location.pathname !== '/search/') {
-      e.preventDefault(); location.href = '/search/';
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/input|textarea|select/i.test(t.tagName) && !t.isContentEditable && searchLink && location.pathname !== searchLink.pathname) {
+      e.preventDefault(); location.href = searchLink.href;
     }
   });
   document.addEventListener('click', (e) => {

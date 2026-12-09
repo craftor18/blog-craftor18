@@ -90,6 +90,20 @@ hours: 6          # 日志可选：工时
 4. 阿里云 DNS：按 Vercel 提示添加记录（通常 `@` → A 记录，`www` → CNAME），以 Vercel 页面显示的值为准
 5. 站点地址在 `astro.config.mjs` 中默认 `https://craftor18.top`，可用环境变量 `SITE_URL` 覆盖
 
+## 🌐 GitHub Pages（项目站）与子路径部署
+
+同一份代码支持两种部署，由环境变量 `BASE_PATH` 决定：
+
+| 部署 | `BASE_PATH` | `SITE_URL` | 访问地址 |
+| --- | --- | --- | --- |
+| Vercel / craftor18.top（默认） | 不设置（即 `/`） | 默认 `https://craftor18.top` | 根目录 |
+| GitHub Pages 项目站 | `/blog-craftor18/` | `https://craftor18.github.io` | <https://craftor18.github.io/blog-craftor18/> |
+
+- GitHub Actions 工作流 `.github/workflows/deploy-pages.yml`：push 到 `main` 后用 Node 24 构建（已设置上述两个变量）并发布 `dist`。使用前需在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**，且仓库为公开（免费账号）。
+- 站内链接统一用 `src/utils/base.ts` 的 `withBase()` 生成；Markdown/MDX 正文里以 `/` 开头的链接和图片会由 `astro.config.mjs` 里的 rehype 插件自动补前缀；`public/` 下的 `manifest.webmanifest`、`admin/index.html` 使用相对路径；`scripts/copy-cms.mjs` 会按 `BASE_PATH` 改写后台的语言包/字体路径。
+- 本地模拟：`BASE_PATH=/blog-craftor18/ SITE_URL=https://craftor18.github.io npm run build:fast`，再把 `dist` 放在名为 `blog-craftor18/` 的目录下用静态服务器打开。
+- 注意：GitHub Pages 的 `/admin/` 页面可以打开，但 Sveltia 后台的 GitHub 登录与保存只依赖浏览器里的 token，不受部署位置影响。
+
 ## 📁 目录结构
 
 ```

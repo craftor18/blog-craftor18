@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
@@ -13,8 +14,8 @@ const stack = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snak
         <h1 class="page-title"><span class="grad-text">关于这里</span></h1>
         <p>你好呀～这里是 <strong>{SITE.title}</strong>，一个用来记录<strong>生物信息学学习</strong>与<strong>日常工作</strong>的小站。</p>
         <ul>
-          <li>🧬 <a href="/notes/">学习笔记</a>：系统整理的知识点、算法原理、工具用法与分析流程。</li>
-          <li>📓 <a href="/logs/">工作日志</a>：每天做了什么、遇到什么问题、怎么解决的、下一步计划。</li>
+          <li>🧬 <a href={withBase('/notes/')}>学习笔记</a>：系统整理的知识点、算法原理、工具用法与分析流程。</li>
+          <li>📓 <a href={withBase('/logs/')}>工作日志</a>：每天做了什么、遇到什么问题、怎么解决的、下一步计划。</li>
         </ul>
         <p class="muted">（本页为示例文案，可在 <code>src/pages/about.astro</code> 中修改。）</p>
       </div>
@@ -28,7 +29,7 @@ const stack = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snak
       <ul class="site-info">
         <li>静态站点框架：Astro（全静态输出，零服务器）</li>
         <li>搜索：Pagefind（构建时生成索引，本地离线全文搜索）</li>
-        <li>内容管理：Git + Markdown/MDX，后台 <a href="/admin/" rel="nofollow">/admin</a>（Sveltia CMS），可选 Notion 同步</li>
+        <li>内容管理：Git + Markdown/MDX，后台 <a href={withBase('/admin/')} rel="nofollow">/admin</a>（Sveltia CMS），可选 Notion 同步</li>
         <li>托管：Vercel · 域名：craftor18.top</li>
       </ul>
     </section>

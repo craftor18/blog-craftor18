@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import 'katex/dist/katex.min.css';
 import BaseLayout from './BaseLayout.astro';
 import Toc from '../components/Toc.astro';
@@ -29,7 +30,7 @@ const related = all
   <div class="container post-grid">
     <article class="post" data-progress>
       <header class="post-head card card-pad">
-        <nav class="crumbs muted" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href={`/${post.section}/`}>{sec.name}</a><span aria-hidden="true">/</span><a href={categoryUrl(d.category)}>{d.category}</a></nav>
+        <nav class="crumbs muted" aria-label="面包屑"><a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase(`/${post.section}/`)}>{sec.name}</a><span aria-hidden="true">/</span><a href={categoryUrl(d.category)}>{d.category}</a></nav>
         <h1 class="post-title" data-pagefind-meta="title">{d.title}</h1>
         {d.description && <p class="lead">{d.description}</p>}
         <div class="post-meta muted">
