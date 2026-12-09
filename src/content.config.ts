@@ -26,8 +26,9 @@ const postSchema = z.object({
   /** 示例文章标记，正式内容请删除或设为 false */
   sample: z.preprocess((v) => v ?? false, z.boolean()),
   /** 工作日志可选字段 */
-  mood: z.string().optional(),
-  hours: z.number().optional(),
+  // 后台保存时，没填的「心情 / 工时」会被写成 `mood: ''` / `hours: null`，这里按「未填」处理，避免保存一次就让构建失败
+  mood: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.string().optional()),
+  hours: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.number().optional()),
   /** 内容来源：手写 / CMS / Notion 同步 */
   source: z.string().default('local'),
 });

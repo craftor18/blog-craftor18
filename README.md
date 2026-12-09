@@ -91,7 +91,7 @@ GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完
 - 有 frontmatter：照常读取 `title`、`pubDate`、`tags`、`category`、`draft` 等；也兼容 Hexo/Hugo 的 `date`、`categories`，以及逗号分隔的 `tags: a, b`
 - 没有 frontmatter：标题取正文第一个 `# 标题`（并从正文去掉，避免重复），没有就用文件名；发布时间取文件名里的 `YYYY-MM-DD`，没有就用该文件第一次提交到 Git 的时间；分类为「未分类」
 - 不想发布：在 frontmatter 写 `draft: true`
-- 上传后也可以在「📥 已导入的学习笔记 / 工作日志」里继续编辑，保存时会补齐 frontmatter
+- 上传后的文章直接出现在「🧬 学习笔记」「📓 工作日志」列表的 `imported` 文件夹里，和 OneNote 导入的 `suibi/…` 文章、后台新建的文章是同一个列表（左侧按文件夹展开），都能继续编辑；保存时保留原路径、文件名、分类和来源，网址不变
 
 ### 👤 更换头像 / 昵称（需登录后台）
 
@@ -112,6 +112,7 @@ GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完
 ## 🔁 自动部署
 
 - GitHub Pages：`.github/workflows/deploy-pages.yml`，push 到 `main` 自动发布
+- 后台保存 = 向 `main` 提交一次 → 不是实时：GitHub Pages 约 1～2 分钟（构建约 1 分钟 + CDN 缓存）更新；Vercel 取决于下面哪种方式（连接 Git 后同样约 1～2 分钟）
 - Vercel（craftor18.top），二选一：
   - **推荐**：Vercel 项目 Settings → Git → Connect Git Repository，选择 `craftor18/blog-craftor18`（首次需要在 GitHub 安装 Vercel App 并授权该仓库）。之后每次 push 到 `main` 自动部署正式站
   - 或者：在 GitHub 仓库 Settings → Secrets and variables → Actions 新建 `VERCEL_TOKEN`（<https://vercel.com/account/tokens> 创建），由 `.github/workflows/deploy-vercel.yml` 部署。未设置时该工作流自动跳过；两种方式不要同时用

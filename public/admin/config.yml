@@ -31,6 +31,7 @@ public_folder: /images/uploads
 
 # 📥 上传 Markdown 直接成为文章：在后台「素材 / Assets」里选这两个文件夹，上传 .md 文件即可。
 #   文件会提交到 src/content/notes/imported/ 或 src/content/logs/imported/，推送后自动构建发布。
+#   上传后的文章会直接出现在下面的「🧬 学习笔记」「📓 工作日志」列表里（和 OneNote 导入的 suibi/ 文章、后台新建的文章是同一个列表，一视同仁）。
 #   没有 frontmatter 也可以：标题取正文第一个 “# 标题”（没有就用文件名），日期取文件名里的 YYYY-MM-DD（没有就用提交时间）。
 asset_collections:
   - name: import-notes
@@ -54,6 +55,9 @@ collections:
     label: 🧬 学习笔记
     label_singular: 学习笔记
     folder: src/content/notes
+    # 递归列出子文件夹里的所有 .md（OneNote 导入的 suibi/<分区>/*.md、上传的 imported/*.md、后台新建的根目录文章）。
+    # subfolders: false = 子文件夹里是普通的 .md 文章，不是「文件夹/index.md」；编辑时保留原路径与文件名，网址不变。
+    nested: { depth: 10, subfolders: false }
     create: true
     extension: md
     format: frontmatter
@@ -66,9 +70,9 @@ collections:
       - { label: 草稿, field: draft, pattern: true }
       - { label: 示例, field: sample, pattern: true }
     fields: &postFields
-      - { label: 标题, name: title, widget: string }
+      - { label: 标题, name: title, widget: string, required: false, hint: 留空则用正文第一个“# 标题”或文件名（上传的 .md 可能没有 frontmatter） }
       - { label: 摘要, name: description, widget: text, required: false }
-      - { label: 发布时间, name: pubDate, widget: datetime }
+      - { label: 发布时间, name: pubDate, widget: datetime, required: false, hint: 留空则用文件名中的日期或提交时间 }
       - { label: 更新时间, name: updatedDate, widget: datetime, required: false }
       - { label: 分类, name: category, widget: string, default: 未分类 }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
@@ -82,6 +86,9 @@ collections:
     label: 📓 工作日志
     label_singular: 工作日志
     folder: src/content/logs
+    # 递归列出子文件夹里的所有 .md（OneNote 导入的 suibi/<分区>/*.md、上传的 imported/*.md、后台新建的根目录文章）。
+    # subfolders: false = 子文件夹里是普通的 .md 文章，不是「文件夹/index.md」；编辑时保留原路径与文件名，网址不变。
+    nested: { depth: 10, subfolders: false }
     create: true
     extension: md
     format: frontmatter
@@ -91,10 +98,10 @@ collections:
     summary: "{{title}} · {{pubDate | date('YYYY-MM-DD')}}"
     sortable_fields: [pubDate, title, category]
     fields:
-      - { label: 标题, name: title, widget: string }
+      - { label: 标题, name: title, widget: string, required: false, hint: 留空则用正文第一个“# 标题”或文件名（上传的 .md 可能没有 frontmatter） }
       - { label: 摘要, name: description, widget: text, required: false }
-      - { label: 发布时间, name: pubDate, widget: datetime }
-      - { label: 分类, name: category, widget: select, options: [日常记录, 项目记录, 周报, 会议, 踩坑], default: 日常记录 }
+      - { label: 发布时间, name: pubDate, widget: datetime, required: false, hint: 留空则用文件名中的日期或提交时间 }
+      - { label: 分类, name: category, widget: string, default: 日常记录, hint: "常用：日常记录 / 项目记录 / 周报 / 会议 / 踩坑；导入的文章是「课题记录」，可任意填写" }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
       - { label: 心情, name: mood, widget: select, options: ["😆", "😌", "🤔", "😵", "🥳", "😴"], required: false }
       - { label: 工时（小时）, name: hours, widget: number, value_type: float, min: 0, required: false }
@@ -102,35 +109,6 @@ collections:
       - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
       - { label: 来源, name: source, widget: hidden, default: cms }
       - { label: 正文, name: body, widget: markdown }
-
-  # 通过「上传 Markdown」导入的文章，也可以在这里继续编辑（保存时会自动补齐 frontmatter）
-  - name: notes-imported
-    label: 📥 已导入的学习笔记
-    label_singular: 导入的学习笔记
-    folder: src/content/notes/imported
-    create: true
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
-    fields: &importFields
-      - { label: 标题, name: title, widget: string, required: false, hint: 留空则用正文第一个“# 标题”或文件名 }
-      - { label: 摘要, name: description, widget: text, required: false }
-      - { label: 发布时间, name: pubDate, widget: datetime, required: false, hint: 留空则用文件名中的日期或提交时间 }
-      - { label: 分类, name: category, widget: string, required: false }
-      - { label: 标签, name: tags, widget: list, required: false }
-      - { label: 置顶, name: pinned, widget: boolean, required: false }
-      - { label: 草稿（不发布）, name: draft, widget: boolean, required: false }
-      - { label: 正文, name: body, widget: markdown }
-
-  - name: logs-imported
-    label: 📥 已导入的工作日志
-    label_singular: 导入的工作日志
-    folder: src/content/logs/imported
-    create: true
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
-    fields: *importFields
 
   # ⚙️ 站点设置：头像与个人资料。只有登录后台（有仓库写权限）的人才能改，保存后提交到 GitHub，自动重新构建。
   - name: settings
