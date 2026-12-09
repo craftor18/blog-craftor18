@@ -85,9 +85,12 @@ export const sendHtml = (res, status, html, headers = {}) => {
   res.end(html);
 };
 
-export const notConfiguredPage = () => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>后台登录尚未配置</title><style>body{font:16px/1.8 system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em;color:#333}code{background:#f3f3f3;padding:0 .3em}</style></head>
-<body><h1>GitHub 登录还差最后一步</h1>
-<p>站点的 OAuth 服务已经部署，但 Vercel 里还没有设置 <code>GITHUB_CLIENT_ID</code> 和 <code>GITHUB_CLIENT_SECRET</code>。</p>
-<p>请在 GitHub 创建 OAuth App（回调地址 <code>https://craftor18.top/api/callback</code>），把两项凭据填到 Vercel 项目的环境变量后重新部署。</p>
-<p>在此之前，可以关闭本窗口，在后台改用「Sign In Using Access Token」登录。</p></body></html>`;
+// 还没在 Vercel 配置 OAuth App 凭据时：把错误通过同样的握手发回后台，后台会显示这条提示，而不是一直卡在「Signing in…」
+export const notConfiguredPage = () =>
+  resultPage({
+    provider: 'github',
+    error:
+      '后台的 GitHub 登录还差最后一步：需要在 GitHub 创建 OAuth App（回调地址 https://craftor18.top/api/callback），' +
+      '并在 Vercel 设置 GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET 后重新部署。在此之前请用「Sign In Using Access Token」登录。',
+    errorCode: 'not_configured',
+  });
