@@ -3,8 +3,11 @@ import { withBase } from '../utils/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import { PROFILE } from '../utils/profile';
-import { SITE } from '../site.config';
-const stack = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snakemake / Nextflow', 'BWA / Bowtie2 / STAR', 'samtools / bcftools', 'GATK', 'DESeq2', 'Scanpy / Seurat'];
+import { SITE, ABOUT } from '../site.config';
+import { mdToHtml } from '../utils/md';
+const DEFAULT_STACK = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snakemake / Nextflow', 'BWA / Bowtie2 / STAR', 'samtools / bcftools', 'GATK', 'DESeq2', 'Scanpy / Seurat'];
+const stack = ABOUT.skills.length ? ABOUT.skills : DEFAULT_STACK;
+const introHtml = await mdToHtml(ABOUT.intro);
 ---
 <BaseLayout title="关于" description={`关于 ${SITE.title} 与博主`}>
   <div class="container narrow">
@@ -17,11 +20,11 @@ const stack = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snak
           <li>🧬 <a href={withBase('/notes/')}>学习笔记</a>：系统整理的知识点、算法原理、工具用法与分析流程。</li>
           <li>📓 <a href={withBase('/logs/')}>工作日志</a>：每天做了什么、遇到什么问题、怎么解决的、下一步计划。</li>
         </ul>
-        <p class="muted">（本页为示例文案，可在 <code>src/pages/about.astro</code> 中修改。）</p>
+        {introHtml ? <Fragment set:html={introHtml} /> : <p class="muted">（这段简介可以在后台「⚙️ 站点设置 → 关于页」里修改。）</p>}
       </div>
     </section>
     <section class="card card-pad">
-      <h2 class="h2">🛠️ 常用技能树</h2>
+      <h2 class="h2">技能树</h2>
       <ul class="chips">{stack.map((s) => <li><span class="chip">{s}</span></li>)}</ul>
     </section>
     <section class="card card-pad">
@@ -31,6 +34,7 @@ const stack = ['Linux / WSL', 'Bash', 'Python', 'R', 'conda / micromamba', 'Snak
         <li>搜索：Pagefind（构建时生成索引，本地离线全文搜索）</li>
         <li>内容管理：Git + Markdown/MDX，后台 <a href={withBase('/admin/')} rel="nofollow">/admin</a>（Sveltia CMS），可选 Notion 同步</li>
         <li>托管：Vercel · 域名：craftor18.top</li>
+        <li>界面：可切换场景、首页任务面板、访客地图</li>
       </ul>
     </section>
   </div>

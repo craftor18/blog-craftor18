@@ -184,7 +184,10 @@ for (const [w, h] of VIEWPORTS) {
     await page.goto(ORIGIN + PREFIX + '/', { waitUntil: 'networkidle' });
     for (const label of ['学习笔记', '工作日志', '分类', '标签', '归档', '关于']) {
       if (w < 900) { await page.click('.menu-toggle'); }
-      await page.locator('#site-nav a', { hasText: label }).first().click();
+      const link = page.locator('#site-nav a', { hasText: label }).first();
+      // 分类 / 标签等可能收在「更多」下拉里：看不见时先展开
+      if (!(await link.isVisible()) && (await page.locator('.more-btn').isVisible())) await page.click('.more-btn');
+      await link.click();
       await page.waitForLoadState('networkidle');
       const p = new URL(page.url()).pathname;
       if (!inBase(p)) fail(where, `点击「${label}」跳到 ${p}`); else ok();

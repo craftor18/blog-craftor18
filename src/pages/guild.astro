@@ -1,0 +1,58 @@
+---
+// 公会大厅：友链 + 留言板。友链和留言入口都在后台「⚙️ 站点设置 → 公会」里改。
+// 留言：配置了 giscus 环境变量时直接在页面里留言（GitHub Discussions，免费）；
+//       没配置时提供 GitHub Issues 留言入口（免费，不需要任何密钥）。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+import { GUILD, SITE } from '../site.config';
+const giscus = Boolean(import.meta.env.PUBLIC_GISCUS_REPO && import.meta.env.PUBLIC_GISCUS_REPO_ID && import.meta.env.PUBLIC_GISCUS_CATEGORY && import.meta.env.PUBLIC_GISCUS_CATEGORY_ID);
+---
+<BaseLayout title="公会大厅 · 友链与留言" description={`${SITE.title} 的友链与留言板`}>
+  <div class="container guild">
+    <header class="card card-pad sao-window">
+      <div class="win-bar"><span>Guild Hall · 公会大厅</span><span class="win-x" aria-hidden="true"><i></i><i></i></span></div>
+      <h1 class="page-title"><span class="grad-text">公会大厅</span></h1>
+      {GUILD.intro && <p class="page-sub">{GUILD.intro}</p>}
+    </header>
+
+    <section aria-labelledby="friends-h">
+      <div class="section-head"><h2 id="friends-h">友链 · 公会成员</h2></div>
+      {GUILD.friends.length ? (
+        <ul class="friends">
+          {GUILD.friends.map((f) => (
+            <li><a class="card friend" href={f.url} target="_blank" rel="noopener">
+              <span class="f-ico" aria-hidden="true">{f.icon}</span>
+              <span class="f-txt"><strong>{f.name}</strong>{f.desc && <small>{f.desc}</small>}</span>
+            </a></li>
+          ))}
+        </ul>
+      ) : <p class="muted">还没有友链，可以在后台添加。</p>}
+    </section>
+
+    <section class="card card-pad sao-window" aria-labelledby="gb-h">
+      <div class="win-bar"><span id="gb-h">Message Board · 留言板</span></div>
+      {giscus ? (
+        <p class="muted">在下方用 GitHub 账号登录即可留言（基于 GitHub Discussions）。</p>
+      ) : (
+        <div class="gb">
+          <p>留言会发在 GitHub Issues 上，需要一个 GitHub 账号，免费、公开可见。</p>
+          <a class="btn btn-primary" href={GUILD.guestbookUrl} target="_blank" rel="noopener">✉️ 去 GitHub 留言</a>
+          {SITE.email && <a class="btn btn-ghost" href={`mailto:${SITE.email}`}>📮 发邮件</a>}
+        </div>
+      )}
+    </section>
+    {giscus && <Comments />}
+  </div>
+</BaseLayout>
+<style>
+  .guild { display: grid; gap: 18px; max-width: 980px; }
+  .guild .section-head { margin-top: 6px; }
+  .friends { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .friend { display: flex; gap: 12px; align-items: center; padding: 14px 16px; color: var(--text); text-decoration: none !important; transition: transform .2s, box-shadow .2s; }
+  .friend:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--primary), var(--shadow-lg); }
+  .f-ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; font-size: 1.3rem; border-radius: 50%; background: var(--surface-solid); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent); }
+  .f-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.45; }
+  .f-txt small { color: var(--muted); }
+  .gb { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .gb p { flex-basis: 100%; margin: 0; }
+</style>

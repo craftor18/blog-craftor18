@@ -1,0 +1,195 @@
+/* ==========================================================
+   刀剑神域（SAO）风格层：场景配色 + 系统窗口 + HUD + 特效
+   全部为原创 CSS / SVG，不使用任何官方立绘、截图或 Logo。
+   场景：data-scene = aincrad | kirito | asuna | alo | ggo | underworld
+   ========================================================== */
+
+/* ---------- 场景配色（浅色） ---------- */
+:root, :root[data-scene='aincrad'] {
+  --primary: #e8890c; --primary-ink: #9a5200;
+  --sky: #2b9fe0; --sky-ink: #0b5f96; --lavender: #4f7cff;
+  --c-a: #ffb547; --c-b: #5cc8ff; --c-c: #8fb3ff;
+  --bg: #f3f7fb; --bg-2: #e7eef7;
+  --hud-glow: rgb(255 181 71 / .55);
+  --scene-sky: radial-gradient(60% 50% at 15% 10%, rgb(92 200 255 / .30), transparent 70%), radial-gradient(45% 40% at 85% 15%, rgb(255 181 71 / .22), transparent 70%), radial-gradient(50% 40% at 70% 90%, rgb(143 179 255 / .22), transparent 70%);
+}
+:root[data-scene='kirito'] {
+  --primary: #2f6bff; --primary-ink: #1748c4;
+  --sky: #0ea5e9; --sky-ink: #075985; --lavender: #475569;
+  --c-a: #3b82f6; --c-b: #1e293b; --c-c: #60a5fa;
+  --bg: #eef1f6; --bg-2: #e2e7f0;
+  --hud-glow: rgb(59 130 246 / .55);
+  --scene-sky: radial-gradient(55% 45% at 12% 12%, rgb(30 41 59 / .22), transparent 70%), radial-gradient(45% 40% at 88% 18%, rgb(59 130 246 / .25), transparent 70%), radial-gradient(50% 40% at 60% 95%, rgb(15 23 42 / .16), transparent 70%);
+}
+:root[data-scene='asuna'] {
+  --primary: #e11d48; --primary-ink: #b0103a;
+  --sky: #f97316; --sky-ink: #b4470b; --lavender: #be123c;
+  --c-a: #fb7185; --c-b: #fde68a; --c-c: #f43f5e;
+  --bg: #fbf6f6; --bg-2: #f6eaea;
+  --hud-glow: rgb(225 29 72 / .45);
+  --scene-sky: radial-gradient(55% 45% at 15% 10%, rgb(251 113 133 / .24), transparent 70%), radial-gradient(45% 40% at 85% 15%, rgb(253 230 138 / .30), transparent 70%), radial-gradient(50% 40% at 70% 90%, rgb(255 255 255 / .6), transparent 70%);
+}
+:root[data-scene='alo'] {
+  --primary: #7c3aed; --primary-ink: #5b21b6;
+  --sky: #10b981; --sky-ink: #047857; --lavender: #a855f7;
+  --c-a: #a78bfa; --c-b: #34d399; --c-c: #f0abfc;
+  --bg: #f6f4fc; --bg-2: #ece8f8;
+  --hud-glow: rgb(167 139 250 / .55);
+  --scene-sky: radial-gradient(55% 45% at 15% 10%, rgb(167 139 250 / .30), transparent 70%), radial-gradient(45% 40% at 85% 15%, rgb(52 211 153 / .24), transparent 70%), radial-gradient(50% 40% at 70% 90%, rgb(240 171 252 / .22), transparent 70%);
+}
+:root[data-scene='ggo'] {
+  --primary: #c26a00; --primary-ink: #8a4a00;
+  --sky: #65a30d; --sky-ink: #3f6212; --lavender: #a16207;
+  --c-a: #f59e0b; --c-b: #84cc16; --c-c: #fbbf24;
+  --bg: #f7f4ec; --bg-2: #efe8d8;
+  --hud-glow: rgb(245 158 11 / .5);
+  --scene-sky: radial-gradient(55% 45% at 15% 10%, rgb(245 158 11 / .22), transparent 70%), radial-gradient(45% 40% at 85% 15%, rgb(132 204 22 / .18), transparent 70%), radial-gradient(60% 40% at 50% 100%, rgb(180 120 60 / .18), transparent 70%);
+}
+:root[data-scene='underworld'] {
+  --primary: #b7791f; --primary-ink: #7c5100;
+  --sky: #1d4ed8; --sky-ink: #1e3a8a; --lavender: #4338ca;
+  --c-a: #eab308; --c-b: #3b82f6; --c-c: #fde047;
+  --bg: #f5f5f1; --bg-2: #eceae0;
+  --hud-glow: rgb(234 179 8 / .5);
+  --scene-sky: radial-gradient(55% 45% at 15% 10%, rgb(234 179 8 / .24), transparent 70%), radial-gradient(45% 40% at 85% 15%, rgb(59 130 246 / .22), transparent 70%), radial-gradient(50% 40% at 70% 90%, rgb(253 224 71 / .18), transparent 70%);
+}
+
+/* ---------- 深色 ---------- */
+:root[data-theme='dark'] { --bg: #0b1020; --bg-2: #111832; --surface: rgb(17 24 48 / .74); --surface-solid: #131b36; --surface-2: rgb(30 41 75 / .55); --border: rgb(120 160 255 / .2); }
+:root[data-theme='dark'], :root[data-theme='dark'][data-scene='aincrad'] { --primary: #ffb547; --primary-ink: #ffc978; --sky: #5cc8ff; --sky-ink: #8fdaff; --lavender: #8fb3ff; }
+:root[data-theme='dark'][data-scene='kirito'] { --bg: #05070d; --bg-2: #0b0f1a; --surface: rgb(12 16 28 / .78); --surface-solid: #0d1220; --primary: #60a5fa; --primary-ink: #93c5fd; --sky: #38bdf8; --sky-ink: #7dd3fc; --lavender: #94a3b8; }
+:root[data-theme='dark'][data-scene='asuna'] { --bg: #140a0e; --bg-2: #1e0f15; --surface: rgb(36 16 24 / .74); --surface-solid: #241018; --border: rgb(255 140 160 / .2); --primary: #fb7185; --primary-ink: #fda4af; --sky: #fdba74; --sky-ink: #fed7aa; --lavender: #f9a8d4; }
+:root[data-theme='dark'][data-scene='alo'] { --bg: #0f0b1d; --bg-2: #171030; --surface: rgb(28 20 52 / .74); --surface-solid: #1c1434; --border: rgb(190 160 255 / .22); --primary: #c4b5fd; --primary-ink: #ddd6fe; --sky: #6ee7b7; --sky-ink: #a7f3d0; --lavender: #e9d5ff; }
+:root[data-theme='dark'][data-scene='ggo'] { --bg: #12100a; --bg-2: #1b170e; --surface: rgb(36 30 18 / .76); --surface-solid: #241e12; --border: rgb(250 200 120 / .2); --primary: #fbbf24; --primary-ink: #fcd34d; --sky: #a3e635; --sky-ink: #bef264; --lavender: #fde68a; }
+:root[data-theme='dark'][data-scene='underworld'] { --bg: #0b0d18; --bg-2: #121628; --surface: rgb(20 24 44 / .76); --surface-solid: #151a30; --border: rgb(250 220 120 / .2); --primary: #facc15; --primary-ink: #fde047; --sky: #93c5fd; --sky-ink: #bfdbfe; --lavender: #a5b4fc; }
+
+/* 所有场景共用：渐变由场景色生成 */
+:root {
+  --grad: linear-gradient(120deg, var(--c-a) 0%, var(--primary) 45%, var(--c-b) 100%);
+  --grad-text: linear-gradient(120deg, var(--primary-ink) 0%, var(--lavender) 55%, var(--sky-ink) 100%);
+  --grad-soft: linear-gradient(135deg, color-mix(in srgb, var(--c-a) 16%, transparent), color-mix(in srgb, var(--c-c) 12%, transparent) 50%, color-mix(in srgb, var(--c-b) 14%, transparent));
+  --accent-soft: color-mix(in srgb, var(--primary) 14%, transparent);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --hp: linear-gradient(90deg, #22c55e, #84cc16 60%, #facc15);
+  --sao-line: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+:root[data-theme='dark'] { --grad-text: linear-gradient(120deg, var(--primary-ink) 0%, var(--lavender) 55%, var(--sky-ink) 100%);
+  --grad-soft: linear-gradient(135deg, color-mix(in srgb, var(--c-a) 12%, transparent), color-mix(in srgb, var(--c-c) 9%, transparent) 50%, color-mix(in srgb, var(--c-b) 11%, transparent)); }
+
+/* ---------- 背景：天空光斑 + 六边形网格 + 远处浮游城剪影 ---------- */
+.bg-deco::before { background: var(--scene-sky); }
+.bg-deco::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%237890b8' stroke-opacity='.16' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+:root[data-theme='dark'] .bg-deco::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2393b4ff' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E"); }
+.bg-castle { position: fixed; right: -40px; bottom: 6vh; width: min(420px, 46vw); z-index: -2; pointer-events: none; opacity: .09; color: var(--lavender); animation: castle-float 14s ease-in-out infinite; }
+:root[data-theme='dark'] .bg-castle { opacity: .16; }
+@keyframes castle-float { 50% { transform: translateY(-14px); } }
+@media (max-width: 760px) { .bg-castle { display: none; } }
+
+/* ---------- 系统窗口：卡片 ---------- */
+.card { border-radius: var(--radius); border-top: 2px solid var(--sao-line); }
+.sao-window { position: relative; overflow: hidden; }
+.sao-window > .win-bar { display: flex; align-items: center; gap: 10px; margin: calc(-1 * clamp(16px, 3vw, 26px)) calc(-1 * clamp(16px, 3vw, 26px)) 14px; padding: 9px clamp(16px, 3vw, 26px); background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 16%, transparent), transparent); border-bottom: 1px solid var(--border); font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--primary-ink); }
+.sao-window > .win-bar::before { content: ''; width: 10px; height: 10px; transform: rotate(45deg); background: var(--primary); box-shadow: 0 0 10px var(--hud-glow); }
+.sao-window > .win-bar .win-x { margin-left: auto; display: inline-flex; gap: 6px; }
+.sao-window > .win-bar .win-x i { width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--primary) 40%, transparent); }
+
+/* 角标：系统窗口四角的折线 */
+.sao-corners { position: relative; }
+.sao-corners::after { content: ''; position: absolute; inset: 6px; pointer-events: none; border-radius: 8px;
+  background:
+    linear-gradient(var(--primary), var(--primary)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) right bottom / 2px 14px no-repeat;
+  opacity: .7; }
+
+/* ---------- 标题 ---------- */
+.section-head h2::before { width: 12px; height: 12px; border-radius: 2px; transform: rotate(45deg); background: var(--grad); box-shadow: 0 0 12px var(--hud-glow); }
+.widget-title::before { width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); }
+.prose h2::before { content: '◆ '; }
+.prose h3::before { content: '◇ '; }
+
+/* ---------- 按钮：SAO 圆形菜单键的光泽 ---------- */
+.btn { position: relative; overflow: hidden; border-radius: 10px; }
+.btn-primary { background: var(--grad); text-shadow: 0 1px 2px rgb(0 0 0 / .3); box-shadow: 0 10px 24px -10px var(--hud-glow), inset 0 1px 0 rgb(255 255 255 / .35); }
+.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s ease; pointer-events: none; }
+.btn:hover::after { transform: translateX(120%); }
+.icon-btn { border-radius: 50%; }
+.chip { border-radius: 6px; }
+
+/* ---------- 公告栏（后台可改） ---------- */
+.announce { position: relative; z-index: 3; }
+.announce .inner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 9px 14px; border-radius: 10px; font-size: .9rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--surface-solid) 82%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.announce .tag { flex: none; font-size: .72rem; font-weight: 800; letter-spacing: .16em; padding: 2px 8px; border-radius: 4px; color: var(--surface-solid); background: var(--primary-ink); }
+.announce a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.announce.warning .inner { border-left-color: #ef4444; } .announce.warning .tag { background: #b91c1c; color: #fff; }
+.announce.info .inner { border-left-color: var(--sky); } .announce.info .tag { background: var(--sky-ink); }
+.announce .txt { flex: 1; min-width: 12em; }
+.announce .close { margin-left: auto; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 1.1rem; line-height: 1; padding: 4px 6px; border-radius: 6px; }
+.announce .close:hover { color: var(--text); background: var(--surface-2); }
+.is-home .announce { position: absolute; left: 0; right: 0; top: var(--header-h); pointer-events: none; }
+.is-home .announce .inner { pointer-events: auto; }
+/* 文章页顶部是横幅 + 上移的正文卡片，公告会挡住面包屑：文章页不显示公告，专心阅读 */
+.has-banner:not(.is-home) .announce { display: none; }
+
+/* ---------- HP / EXP 条 ---------- */
+.hp-bar { position: relative; height: 10px; border-radius: 3px; background: rgb(0 0 0 / .18); overflow: hidden; border: 1px solid rgb(255 255 255 / .35); }
+.hp-bar > i { position: absolute; inset: 0 auto 0 0; width: var(--v, 100%); background: var(--hp); box-shadow: 0 0 10px rgb(132 204 22 / .6); }
+.exp-bar > i { background: linear-gradient(90deg, var(--sky), var(--c-c)); box-shadow: 0 0 10px var(--hud-glow); }
+
+/* ---------- 剑技点击特效 ---------- */
+.sword-fx { position: fixed; z-index: 9999; pointer-events: none; width: 0; height: 0; }
+.sword-fx i { position: absolute; left: -36px; top: -1.5px; width: 72px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #fff 40%, var(--fx, var(--primary)) 60%, transparent); box-shadow: 0 0 12px var(--fx, var(--primary)); animation: slash .42s ease-out forwards; }
+.sword-fx i:nth-child(1) { rotate: 35deg; }
+.sword-fx i:nth-child(2) { rotate: -35deg; animation-delay: .06s; --fx: var(--sky); }
+.sword-fx b { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary); animation: ring .45s ease-out forwards; }
+@keyframes slash { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: scaleX(1.15); opacity: 1; } 100% { transform: scaleX(1.3); opacity: 0; } }
+@keyframes ring { to { transform: scale(3); opacity: 0; } }
+
+/* ---------- 场景切换的「跃迁」过渡 ---------- */
+::view-transition-old(root) { animation: .35s ease both sao-out; }
+::view-transition-new(root) { animation: .45s ease both sao-in; }
+@keyframes sao-out { to { opacity: 0; filter: blur(4px) brightness(1.3); } }
+@keyframes sao-in { from { opacity: 0; clip-path: inset(48% 0 48% 0); filter: brightness(1.6); } to { opacity: 1; clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* ---------- 文章增强：标题锚点、灯箱、过期提醒 ---------- */
+.prose .h-anchor { margin-left: .4em; font-size: .8em; color: var(--muted); opacity: 0; text-decoration: none !important; transition: opacity .2s; }
+.prose h2:hover .h-anchor, .prose h3:hover .h-anchor, .prose .h-anchor:focus { opacity: 1; }
+.prose img { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgb(5 8 20 / .82); backdrop-filter: blur(6px); cursor: zoom-out; animation: lb-in .2s ease; }
+.lightbox img { max-width: min(96vw, 1400px); max-height: 88vh; border-radius: 10px; box-shadow: 0 30px 80px rgb(0 0 0 / .6); border: 1px solid rgb(255 255 255 / .2); }
+.lightbox p { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #e2e8f0; font-size: .9rem; margin: 0; }
+@keyframes lb-in { from { opacity: 0; } }
+.stale-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; font-size: .9rem; background: rgb(239 68 68 / .1); border: 1px dashed rgb(239 68 68 / .5); }
+
+@media print { .bg-castle, .announce, .sword-fx, .link-start { display: none !important; } }
+
+/* ---------- 场景图片：后台为每个场景上传的横幅 / 头像，只显示当前场景那一张 ---------- */
+.scene-art { display: none; }
+:root[data-scene='aincrad'] .scene-art[data-for='aincrad'],
+:root[data-scene='kirito'] .scene-art[data-for='kirito'],
+:root[data-scene='asuna'] .scene-art[data-for='asuna'],
+:root[data-scene='alo'] .scene-art[data-for='alo'],
+:root[data-scene='ggo'] .scene-art[data-for='ggo'],
+:root[data-scene='underworld'] .scene-art[data-for='underworld'] { display: block; }
+/* 当前场景有自己的头像时，隐藏默认头像 */
+:root[data-scene='aincrad'] .has-art-aincrad .default-art,
+:root[data-scene='kirito'] .has-art-kirito .default-art,
+:root[data-scene='asuna'] .has-art-asuna .default-art,
+:root[data-scene='alo'] .has-art-alo .default-art,
+:root[data-scene='ggo'] .has-art-ggo .default-art,
+:root[data-scene='underworld'] .has-art-underworld .default-art { display: none; }
+
+
+/* 场景横幅已设置时，藏起原来的默认横幅 */
+:root[data-scene='aincrad'] .banner.has-banner-aincrad .default-art,
+:root[data-scene='kirito'] .banner.has-banner-kirito .default-art,
+:root[data-scene='asuna'] .banner.has-banner-asuna .default-art,
+:root[data-scene='alo'] .banner.has-banner-alo .default-art,
+:root[data-scene='ggo'] .banner.has-banner-ggo .default-art,
+:root[data-scene='underworld'] .banner.has-banner-underworld .default-art { display: none !important; }

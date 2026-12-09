@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import digest from '../data/daily-digest.json';
+
+const items = [...digest.items].sort((a, b) => a.rank - b.rank);
+---
+<BaseLayout title={digest.headline} description={`生物信息科技圈今日 10 条 · ${digest.date}`}>
+  <div class="container narrow">
+    <header class="card card-pad hero">
+      <p class="kicker">📡 每天一期 · 只保留当天</p>
+      <h1 class="page-title"><span class="grad-text">{digest.headline}</span></h1>
+      <p class="page-sub">生物信息科技圈今日 10 条。日期 <time datetime={digest.date}>{digest.date}</time>（北京时间）。下一天会整页换成新的 10 条，不保留上一天。</p>
+    </header>
+
+    <ol class="list">
+      {items.map((item) => (
+        <li class="card card-pad item">
+          <div class="rank" aria-hidden="true">{String(item.rank).padStart(2, '0')}</div>
+          <div class="body">
+            <h2><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></h2>
+            <p>{item.summary}</p>
+            <p class="meta">
+              <span class="chip">{item.source}</span>
+              <time datetime={item.published}>{item.published}</time>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 900px; display: grid; gap: 16px; }
+  .hero { background-image: var(--grad-soft); }
+  .kicker { margin: 0 0 8px; color: var(--muted); font-size: .85rem; letter-spacing: .08em; }
+  .page-sub { margin-bottom: 0; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .item { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+  .rank {
+    font-size: 1.6rem; font-weight: 800; letter-spacing: .04em; line-height: 1;
+    background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-top: 4px;
+  }
+  .body h2 { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.4; }
+  .body h2 a { color: var(--text); text-decoration: none; }
+  .body h2 a:hover { color: var(--primary-ink); }
+  .body p { margin: 0 0 10px; color: var(--text-2); line-height: 1.7; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 !important; color: var(--muted); font-size: .86rem; }
+  @media (max-width: 560px) {
+    .item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

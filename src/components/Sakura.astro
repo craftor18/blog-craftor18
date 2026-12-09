@@ -1,5 +1,5 @@
 ---
-// 樱花飘落：轻量 Canvas 动画。
+// 数据碎片飘落（原樱花飘落，SAO 主题下改为菱形碎片）：轻量 Canvas 动画。
 // - 尊重 prefers-reduced-motion；页面隐藏时暂停；移动端减少数量
 // - 可通过看板娘面板开关（localStorage: sakura=off）
 ---
@@ -13,6 +13,12 @@
   let raf = 0;
   let w = 0, h = 0, dpr = 1;
   let running = false;
+  let colors: string[] = ['#ffb547', '#5cc8ff', '#ffffff'];
+  const readColors = () => {
+    const cs = getComputedStyle(document.documentElement);
+    colors = [cs.getPropertyValue('--primary').trim() || '#ffb547', cs.getPropertyValue('--sky').trim() || '#5cc8ff', '#ffffff'];
+  };
+  window.addEventListener('scenechange', () => setTimeout(readColors, 50));
 
   const enabled = () => {
     try { if (localStorage.getItem('sakura') === 'off') return false; } catch {}
@@ -29,17 +35,17 @@
     x: Math.random() * w, y: initial ? Math.random() * h : -20,
     s: 6 + Math.random() * 7, vx: -0.3 + Math.random() * 0.9, vy: 0.5 + Math.random() * 0.9,
     r: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.03,
-    f: Math.random() * Math.PI * 2, vf: 0.01 + Math.random() * 0.03, hue: 330 + Math.random() * 25,
+    f: Math.random() * Math.PI * 2, vf: 0.01 + Math.random() * 0.03, hue: Math.random() * 3,
   });
   const draw = (p: Petal) => {
     if (!ctx) return;
     ctx.save();
     ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.abs(Math.cos(p.f)) * 0.7 + 0.3);
+    // SAO 风格：菱形「数据碎片」，颜色跟随当前场景
     ctx.beginPath();
-    ctx.moveTo(0, -p.s);
-    ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.7, p.s * 0.6, 0, p.s);
-    ctx.bezierCurveTo(-p.s * 0.7, p.s * 0.6, -p.s * 0.9, -p.s * 0.6, 0, -p.s);
-    ctx.fillStyle = `hsla(${p.hue}, 90%, 82%, 0.85)`;
+    ctx.moveTo(0, -p.s); ctx.lineTo(p.s * 0.55, 0); ctx.lineTo(0, p.s); ctx.lineTo(-p.s * 0.55, 0); ctx.closePath();
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = colors[Math.floor(p.hue) % colors.length];
     ctx.fill();
     ctx.restore();
   };
@@ -57,6 +63,7 @@
     if (!canvas || running || !enabled()) return;
     ctx = canvas.getContext('2d');
     if (!ctx) return;
+    readColors();
     resize();
     const n = w < 640 ? 12 : w < 1200 ? 20 : 28;
     petals = Array.from({ length: n }, () => make(true));

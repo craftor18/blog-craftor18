@@ -1,0 +1,16 @@
+/* 后台编辑器预览：套用博客正文的主要排版（SAO 主题），让预览更接近发布后的样子 */
+:root { --primary: #e8890c; --primary-ink: #9a5200; --sky: #2b9fe0; --lavender: #4f7cff; --border: rgb(120 150 200 / .32); }
+body { font-family: 'HarmonyOS Sans SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; line-height: 1.8; color: #1e2638; font-size: 16px; }
+h1 { font-size: 1.9rem; line-height: 1.3; border-bottom: 3px solid var(--primary); padding-bottom: .3em; }
+h2 { font-size: 1.45rem; padding-bottom: .3em; border-bottom: 2px dashed var(--border); margin-top: 1.8em; }
+h2::before { content: '◆ '; color: var(--primary); }
+h3::before { content: '◇ '; color: var(--lavender); font-size: .8em; }
+a { color: var(--primary-ink); text-underline-offset: 3px; }
+blockquote { margin: 1em 0; padding: .8em 1.1em; border-left: 4px solid var(--lavender); border-radius: 0 10px 10px 0; background: rgb(143 179 255 / .12); color: #3b4660; }
+code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: .88em; padding: .12em .42em; border-radius: 6px; background: rgb(79 124 255 / .12); }
+pre { padding: 14px 16px; border-radius: 10px; background: #0f172a; color: #e2e8f0; overflow: auto; border-top: 2px solid var(--primary); }
+pre code { background: none; padding: 0; color: inherit; }
+table { border-collapse: collapse; } th, td { padding: .5em .9em; border: 1px solid var(--border); } thead th { background: rgb(255 181 71 / .14); }
+img { max-width: 100%; border-radius: 10px; }
+li::marker { color: var(--primary); }
+hr { border: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent); margin: 2em 0; }

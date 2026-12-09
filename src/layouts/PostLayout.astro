@@ -51,6 +51,12 @@ const related = all
           {d.hours != null && <span>⌛ 工时 {d.hours}h</span>}
           {d.mood && <span>心情 {d.mood}</span>}
         </div>
+        <div class="post-tools">
+          <button type="button" class="chip tool" data-copy-link>🔗 复制链接</button>
+          <button type="button" class="chip tool" data-share hidden>📤 分享</button>
+          <a class="chip tool" href={withBase('/random/')}>🌀 随机传送</a>
+        </div>
+        <p class="stale-note" data-stale={(d.updatedDate ?? d.pubDate).toISOString()} hidden></p>
         {d.sample && <p class="sample-note">🧪 这是一篇<strong>示例文章</strong>，用于演示博客排版与功能，内容仅供参考，正式使用时可在后台删除。</p>}
       </header>
 
@@ -122,6 +128,9 @@ const related = all
   .post-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .86rem; }
   .sample-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; font-size: .9rem; background: rgb(242 177 52 / .14); border: 1px dashed rgb(242 177 52 / .6); }
   .post-body { margin-bottom: 18px; }
+  .post-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tool { cursor: pointer; font: inherit; font-size: .8rem; }
+  .tool:hover { border-color: var(--primary); color: var(--primary-ink); text-decoration: none; }
   .post-foot { display: flex; flex-direction: column; gap: 18px; }
   .prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 600px) { .prevnext { grid-template-columns: 1fr; } }
@@ -135,6 +144,48 @@ const related = all
 </style>
 
 <script>
+  // 标题锚点：悬停显示 #，点击得到可分享的小节链接
+  document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]').forEach((h) => {
+    if (h.querySelector('.h-anchor')) return;
+    const a = document.createElement('a');
+    a.className = 'h-anchor'; a.href = `#${h.id}`; a.textContent = '#'; a.setAttribute('aria-label', `本节链接：${h.textContent}`);
+    h.appendChild(a);
+  });
+  // 图片灯箱：点击正文图片放大，点击或按 Esc 关闭
+  document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
+    if (img.closest('a')) return;
+    img.addEventListener('click', () => {
+      const box = document.createElement('div');
+      box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '图片预览');
+      const big = document.createElement('img'); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      box.appendChild(big);
+      if (img.alt) { const p = document.createElement('p'); p.textContent = img.alt; box.appendChild(p); }
+      const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+      const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+      box.addEventListener('click', close); document.addEventListener('keydown', onKey);
+      document.body.appendChild(box);
+    });
+  });
+  // 复制链接 / 系统分享
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  copyBtn?.addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    try { await navigator.clipboard.writeText(url); copyBtn.textContent = '✓ 已复制'; }
+    catch { prompt('复制这个链接：', url); }
+    setTimeout(() => { copyBtn.textContent = '🔗 复制链接'; }, 1800);
+  });
+  const shareBtn = document.querySelector<HTMLButtonElement>('[data-share]');
+  if (shareBtn && 'share' in navigator) {
+    shareBtn.hidden = false;
+    shareBtn.addEventListener('click', () => { navigator.share({ title: document.title, url: location.href.split('#')[0] }).catch(() => {}); });
+  }
+  // 过期提醒：最后更新超过一年时提示内容可能已过时
+  const stale = document.querySelector<HTMLElement>('[data-stale]');
+  if (stale) {
+    const days = Math.floor((Date.now() - Date.parse(stale.dataset.stale || '')) / 86400000);
+    if (days > 365) { stale.textContent = `⏳ 这篇文章最后更新于 ${days} 天前，其中的软件版本或命令可能已经变化，请注意核对。`; stale.hidden = false; }
+  }
+
   // 代码块增强：语言标签 + 复制按钮
   document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code').forEach((pre) => {
     if (pre.parentElement?.classList.contains('code-wrap')) return;

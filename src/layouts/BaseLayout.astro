@@ -1,10 +1,15 @@
 ---
 import '../styles/global.css';
+import '../styles/sao.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Sakura from '../components/Sakura.astro';
 import Mascot from '../components/Mascot.astro';
-import { SITE } from '../site.config';
+import Castle from '../components/Castle.astro';
+import Announcement from '../components/Announcement.astro';
+import LinkStart from '../components/LinkStart.astro';
+import SwordFx from '../components/SwordFx.astro';
+import { SITE, THEME, SCENES } from '../site.config';
 import { withBase } from '../utils/base';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/hero.jpg';
@@ -29,7 +34,7 @@ const og = await getImage({ src: heroImg, width: 1200, format: 'jpg', quality: 8
 const ogUrl = new URL(og.src, Astro.site);
 ---
 <!doctype html>
-<html lang={SITE.lang} data-theme="light">
+<html lang={SITE.lang} data-theme="light" data-scene={THEME.defaultScene}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -56,15 +61,17 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {tags.map((t) => <meta property="article:tag" content={t} />)}
-    <script is:inline>
+    <script is:inline define:vars={{ SCENE_KEYS: SCENES.map((x) => x.key) }}>
       // 尽早应用主题，避免闪烁（FOUC）
       (function () {
         try {
           var s = localStorage.getItem('theme');
           var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-          var a = localStorage.getItem('accent');
-          if (a && /^(lavender|sky|mint|peach)$/.test(a)) document.documentElement.dataset.accent = a;
+          // 场景（旧版「主题色」的选择会自动换成相近的场景）
+          var sc = localStorage.getItem('scene');
+          if (!sc) { var legacy = { sakura: 'asuna', lavender: 'alo', sky: 'aincrad', mint: 'alo', peach: 'ggo' }; sc = legacy[localStorage.getItem('accent') || ''] || ''; }
+          if (sc && SCENE_KEYS.indexOf(sc) >= 0) document.documentElement.dataset.scene = sc;
         } catch (e) {}
       })();
     </script>
@@ -73,13 +80,17 @@ const ogUrl = new URL(og.src, Astro.site);
   <body class:list={{ 'is-home': home, 'has-banner': overlay }}>
     <a class="skip-link" href="#main">跳到正文</a>
     <div class="bg-deco" aria-hidden="true"></div>
-    <Sakura />
+    <Castle class="bg-castle" />
+    {THEME.particles && <Sakura />}
+    <LinkStart />
     <Header overlay={overlay} />
+    <Announcement />
     <main id="main">
       <slot />
     </main>
     <Footer />
     <Mascot />
+    <SwordFx />
     <button class="to-top icon-btn" type="button" aria-label="回到顶部" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>

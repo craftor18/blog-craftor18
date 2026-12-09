@@ -1,0 +1,36 @@
+---
+// 首页「任务面板」：条目在后台「⚙️ 站点设置 → 首页任务面板」里编辑
+import { QUESTS } from '../site.config';
+import { withBase } from '../utils/base';
+import digest from '../data/daily-digest.json';
+const isExt = (l: string) => /^https?:\/\//i.test(l);
+---
+{QUESTS.length > 0 && (
+  <section class="quest card card-pad sao-window" aria-labelledby="quest-title">
+    <div class="win-bar"><span id="quest-title">Quest Board · 任务面板</span><span class="win-x" aria-hidden="true"><i></i><i></i></span></div>
+    <ul class="q-list">
+      {QUESTS.map((q, i) => (
+        <li style={`--i:${i}`}>
+          <a href={isExt(q.link) ? q.link : withBase(q.link)} {...(isExt(q.link) ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="q-ico" aria-hidden="true">{q.icon}</span>
+            <span class="q-txt"><strong>{q.title}</strong><small>{q.link === '/daily/' ? `${q.desc} · ${digest.date}` : q.desc}</small></span>
+            <span class="q-go" aria-hidden="true">接受 ▸</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .quest { margin: 22px 0 0; }
+  .q-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .q-list li { animation: q-in .5s ease both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes q-in { from { opacity: 0; transform: translateY(8px); } }
+  .q-list a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); text-decoration: none !important; transition: border-color .2s, transform .2s, box-shadow .2s; min-height: 62px; }
+  .q-list a:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 0 0 1px var(--primary), 0 10px 24px -14px var(--hud-glow); }
+  .q-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 1.2rem; background: var(--surface-solid); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent); }
+  .q-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.4; }
+  .q-txt strong { font-size: .95rem; }
+  .q-txt small { color: var(--muted); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .q-go { flex: none; font-size: .72rem; font-weight: 800; color: var(--primary-ink); letter-spacing: .06em; }
+</style>

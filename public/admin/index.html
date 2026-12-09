@@ -15,5 +15,27 @@
     <!-- 路径均为相对路径，因此根目录与子路径（GitHub Pages 项目站）部署都能工作。
          Sveltia CMS：Git-based 无服务器后台。脚本在构建前由 scripts/copy-cms.mjs 从 node_modules 复制到 admin/cms/（自托管，国内访问也稳定） -->
     <script src="cms/sveltia-cms.js"></script>
+    <script>
+      // 编辑器右侧预览套用博客正文样式（SAO 主题）；Sveltia 不支持时静默跳过
+      try { window.CMS && window.CMS.registerPreviewStyle(new URL('theme/preview.css', location.href).href); } catch (e) {}
+    </script>
+    <!-- 后台快捷坞：Markdown 导入工坊 / 回到博客。只是几个链接，不改 CMS 本身 -->
+    <nav class="zy-dock" aria-label="后台快捷入口">
+      <button type="button" class="zy-dock-toggle" aria-expanded="true" title="收起 / 展开快捷入口">⚔</button>
+      <a href="import/" class="zy-dock-main">📥 Markdown 导入工坊</a>
+      <a href="../" target="_blank" rel="noopener">🌐 查看博客</a>
+      <a href="../visitors/" target="_blank" rel="noopener">🗺 访客地图</a>
+    </nav>
+    <script>
+      (function () {
+        var dock = document.querySelector('.zy-dock');
+        var btn = dock && dock.querySelector('.zy-dock-toggle');
+        if (!btn) return;
+        var set = function (open) { dock.classList.toggle('closed', !open); btn.setAttribute('aria-expanded', String(open)); try { localStorage.setItem('zy-dock', open ? 'open' : 'closed'); } catch (e) {} };
+        var saved = null; try { saved = localStorage.getItem('zy-dock'); } catch (e) {}
+        set(saved !== 'closed');
+        btn.addEventListener('click', function () { set(dock.classList.contains('closed')); });
+      })();
+    </script>
   </body>
 </html>

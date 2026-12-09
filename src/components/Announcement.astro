@@ -1,0 +1,30 @@
+---
+import { ANNOUNCEMENT } from '../site.config';
+import { withBase } from '../utils/base';
+const a = ANNOUNCEMENT;
+const tag = a.level === 'warning' ? '警告' : a.level === 'quest' ? 'QUEST' : 'SYSTEM';
+const href = a.link ? withBase(a.link) : '';
+// 关闭后按公告内容记住（内容一改就会重新显示）
+let h = 0; for (const c of a.text + a.link) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const id = h.toString(36);
+---
+{a.enabled && (
+  <div class={`announce ${a.level}`} data-announce={id} role="region" aria-label="站点公告">
+    <div class="container"><div class="inner">
+      <span class="tag">{tag}</span>
+      <span class="txt">{a.text}{href && <> <a href={href}>{a.linkLabel} →</a></>}</span>
+      <button type="button" class="close" aria-label="关闭公告">×</button>
+    </div></div>
+  </div>
+)}
+<script>
+  const el = document.querySelector<HTMLElement>('[data-announce]');
+  if (el) {
+    const key = 'announce-closed';
+    try { if (localStorage.getItem(key) === el.dataset.announce) el.remove(); } catch {}
+    el.querySelector('.close')?.addEventListener('click', () => {
+      try { localStorage.setItem(key, el.dataset.announce || ''); } catch {}
+      el.remove();
+    });
+  }
+</script>

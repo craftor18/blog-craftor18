@@ -1,0 +1,208 @@
+{
+  "title": "ZYの生信笔记",
+  "titleEn": "ZY · Bioinfo Notes",
+  "subtitle": "生物信息学 · 学习笔记 · 工作日志",
+  "description": "一个生物信息学学习笔记与工作日志小站 —— 记录序列、代码与每天的一点点进步。",
+  "since": "2026-12-01",
+  "github": "https://github.com/craftor18",
+  "email": "",
+  "pageSize": 8,
+  "hero": {
+    "kicker": "BIOINFO · DAILY LOG",
+    "phrases": [
+      "今天从一条 read 开始 ✨",
+      "先把 FASTQ 质控做好，再往下走",
+      "BLAST · BWA · DESeq2 · Scanpy",
+      "把踩过的坑，写成留给未来的笔记 🗺️"
+    ],
+    "primaryLabel": "🧬 进入学习笔记",
+    "secondaryLabel": "📓 查看工作日志"
+  },
+  "announcement": {
+    "enabled": true,
+    "level": "quest",
+    "text": "新功能上线：访客地图、首页任务面板、场景切换，以及后台 Markdown 导入工坊。",
+    "link": "/visitors/",
+    "linkLabel": "前往访客地图"
+  },
+  "nav": {
+    "home": {
+      "label": "首页",
+      "show": true,
+      "more": false
+    },
+    "notes": {
+      "label": "学习笔记",
+      "show": true,
+      "more": false
+    },
+    "logs": {
+      "label": "工作日志",
+      "show": true,
+      "more": false
+    },
+    "daily": {
+      "label": "每日快报",
+      "show": true,
+      "more": false
+    },
+    "visitors": {
+      "label": "访客地图",
+      "show": true,
+      "more": false
+    },
+    "archive": {
+      "label": "归档",
+      "show": true,
+      "more": false
+    },
+    "categories": {
+      "label": "分类",
+      "show": true,
+      "more": true
+    },
+    "tags": {
+      "label": "标签",
+      "show": true,
+      "more": true
+    },
+    "guild": {
+      "label": "公会 · 友链留言",
+      "show": true,
+      "more": true
+    },
+    "random": {
+      "label": "随机传送",
+      "show": true,
+      "more": true
+    },
+    "about": {
+      "label": "关于",
+      "show": true,
+      "more": false
+    }
+  },
+  "quests": [
+    {
+      "icon": "📡",
+      "title": "今日情报",
+      "desc": "阅读今天的 10 条生信快报",
+      "link": "/daily/"
+    },
+    {
+      "icon": "🧬",
+      "title": "攻略笔记",
+      "desc": "复习一篇学习笔记",
+      "link": "/notes/"
+    },
+    {
+      "icon": "🌀",
+      "title": "随机传送",
+      "desc": "随机跳转到一篇文章",
+      "link": "/random/"
+    },
+    {
+      "icon": "🗺️",
+      "title": "访客地图",
+      "desc": "在世界地图上标出你的位置",
+      "link": "/visitors/"
+    },
+    {
+      "icon": "🛡️",
+      "title": "公会大厅",
+      "desc": "友链与留言板",
+      "link": "/guild/"
+    }
+  ],
+  "theme": {
+    "defaultScene": "aincrad",
+    "linkStart": true,
+    "swordFx": true,
+    "particles": true
+  },
+  "footer": {
+    "tagline": "记录生信学习与工作的每一天",
+    "powered": "Built with Astro · Hosted on Vercel",
+    "showLicense": true
+  },
+  "about": {
+    "intro": "你好呀～这里是一个用来记录**生物信息学学习**与**日常工作**的小站。每一篇笔记都是一层攻略记录，每一条日志都是一次任务结算。",
+    "skills": [
+      "Linux / WSL",
+      "Bash",
+      "Python",
+      "R",
+      "conda / micromamba",
+      "Snakemake / Nextflow",
+      "BWA / Bowtie2 / STAR",
+      "samtools / bcftools",
+      "GATK",
+      "DESeq2",
+      "Scanpy / Seurat"
+    ]
+  },
+  "visitorMap": {
+    "intro": "这张地图不会记录或上传你的位置。你的标记只根据浏览器时区在本机估算，仅你自己可见。",
+    "homeLabel": "博主所在时区（北京时间）",
+    "homeLat": 31.23,
+    "homeLon": 121.47,
+    "mapmyvisitorsId": ""
+  },
+  "guild": {
+    "intro": "欢迎来到公会大厅：这里是友链和留言板。想交换友链或留言，可以去 GitHub 发 Issue。",
+    "guestbookUrl": "https://github.com/craftor18/blog-craftor18/issues/new?title=%E7%95%99%E8%A8%80%EF%BC%9A&labels=guestbook",
+    "friends": [
+      {
+        "name": "Astro",
+        "url": "https://astro.build",
+        "desc": "本站使用的静态站点框架",
+        "icon": "🚀"
+      },
+      {
+        "name": "Sveltia CMS",
+        "url": "https://github.com/sveltia/sveltia-cms",
+        "desc": "本站后台",
+        "icon": "🛠️"
+      },
+      {
+        "name": "bioRxiv",
+        "url": "https://www.biorxiv.org/collection/bioinformatics",
+        "desc": "生物信息学预印本",
+        "icon": "📄"
+      }
+    ]
+  },
+  "scenes": {
+    "aincrad": {
+      "label": "",
+      "avatar": "/images/scenes/aincrad-avatar.jpg",
+      "banner": "/images/scenes/aincrad.jpg"
+    },
+    "kirito": {
+      "label": "",
+      "avatar": "/images/scenes/kirito-avatar.jpg",
+      "banner": "/images/scenes/kirito.jpg"
+    },
+    "asuna": {
+      "label": "",
+      "avatar": "/images/scenes/asuna-avatar.jpg",
+      "banner": "/images/scenes/asuna.jpg"
+    },
+    "alo": {
+      "label": "",
+      "avatar": "/images/scenes/alo-avatar.jpg",
+      "banner": "/images/scenes/alo.jpg"
+    },
+    "ggo": {
+      "label": "",
+      "avatar": "/images/scenes/ggo-avatar.jpg",
+      "banner": "/images/scenes/ggo.jpg"
+    },
+    "underworld": {
+      "label": "",
+      "avatar": "/images/scenes/underworld-avatar.jpg",
+      "banner": "/images/scenes/underworld.jpg"
+    }
+  },
+  "mascotImage": "/images/scenes/aincrad-avatar.jpg"
+}

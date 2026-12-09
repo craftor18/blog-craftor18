@@ -70,7 +70,7 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => !page.includes('/admin') }),
+    sitemap({ filter: (page) => !page.includes('/admin') && !page.includes('/random/') }),
   ],
   markdown: {
     // 使用 unified 处理器以便启用 remark-math / rehype-katex（数学公式）

@@ -1,0 +1,39 @@
+---
+// 原创 SVG：倒锥形、层层堆叠的「浮游城」剪影（不是官方设定图，只取「漂浮在空中的多层城堡」这个意象）
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+const N = 10;
+const layers = Array.from({ length: N }, (_, i) => {
+  const top = 40 + i * 21;
+  const wTop = 280 - i * 26;
+  const wBot = wTop - 26;
+  return { top, l: 160 - wTop / 2, r: 160 + wTop / 2, lb: 160 - wBot / 2, rb: 160 + wBot / 2, i };
+});
+---
+<svg class={cls} viewBox="0 0 320 300" fill="none" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs>
+    <linearGradient id="castle-g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity=".95" />
+      <stop offset="1" stop-color="currentColor" stop-opacity=".25" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#castle-g)">
+    {layers.map((L) => (
+      <path d={`M${L.l} ${L.top} H${L.r} L${L.rb} ${L.top + 17} H${L.lb} Z`} opacity={0.95 - L.i * 0.04} />
+    ))}
+    <path d="M40 40 L60 22 L80 40 Z M240 40 L260 22 L280 40 Z M140 40 L160 6 L180 40 Z M100 40 L112 26 L124 40 Z M196 40 L208 26 L220 40 Z" />
+    <path d="M150 250 L160 296 L170 250 Z" opacity=".5" />
+  </g>
+  <g stroke="var(--bg, #fff)" stroke-opacity=".55" stroke-width="1.2">
+    {layers.slice(0, 8).map((L) => {
+      const n = Math.max(2, Math.round((L.r - L.l) / 30));
+      return Array.from({ length: n }, (_, k) => {
+        const x = L.l + ((k + 1) * (L.r - L.l)) / (n + 1);
+        return <line x1={x} y1={L.top + 4} x2={x} y2={L.top + 13} />;
+      });
+    })}
+  </g>
+  <g stroke="currentColor" stroke-opacity=".35" stroke-width="1">
+    <ellipse cx="160" cy="140" rx="156" ry="14" stroke-dasharray="3 6" />
+  </g>
+</svg>

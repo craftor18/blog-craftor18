@@ -1,0 +1,22 @@
+---
+// 剑技点击特效：在点击位置出现两道交叉剑光（纯 CSS 动画，0.5 秒后移除）。
+// 输入框 / 文本区域里不触发；减少动态效果时不触发；看板娘面板里可关闭（localStorage: fx=off）。
+import { THEME } from '../site.config';
+---
+{THEME.swordFx && (
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('pointerdown', (e) => {
+      if (reduce.matches || e.button !== 0) return;
+      try { if (localStorage.getItem('fx') === 'off') return; } catch {}
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select, [contenteditable], .lightbox')) return;
+      const fx = document.createElement('span');
+      fx.className = 'sword-fx';
+      fx.style.left = `${e.clientX}px`; fx.style.top = `${e.clientY}px`;
+      fx.innerHTML = '<i></i><i></i><b></b>';
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 600);
+    }, { passive: true });
+  </script>
+)}

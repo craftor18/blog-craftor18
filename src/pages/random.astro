@@ -1,0 +1,31 @@
+---
+// 随机传送：构建时把所有文章网址写进页面，浏览器里随机挑一篇跳转。没开 JS 时显示列表。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, postUrl } from '../utils/posts';
+const posts = await getPosts();
+const urls = posts.map((p) => postUrl(p));
+---
+<BaseLayout title="随机传送" description="随机跳转到一篇文章" noindex>
+  <div class="container rnd">
+    <section class="card card-pad sao-window">
+      <div class="win-bar"><span>Teleport · 随机传送</span></div>
+      <h1 class="page-title"><span class="grad-text">传送中……</span></h1>
+      <p class="muted" id="rnd-msg">正在从 {posts.length} 篇文章里随机挑一篇。</p>
+      <div class="ring" aria-hidden="true"></div>
+      <noscript><ul>{posts.map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ul></noscript>
+    </section>
+  </div>
+</BaseLayout>
+<script define:vars={{ urls }}>
+  if (urls.length) {
+    var u = urls[Math.floor(Math.random() * urls.length)];
+    setTimeout(function () { location.replace(u); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+  } else {
+    document.getElementById('rnd-msg').textContent = '还没有文章可以传送。';
+  }
+</script>
+<style>
+  .rnd { max-width: 640px; text-align: center; }
+  .ring { width: 120px; height: 120px; margin: 18px auto; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--primary); border-right-color: var(--sky); animation: spin 0.9s linear infinite; box-shadow: 0 0 30px -6px var(--hud-glow); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

@@ -23,7 +23,7 @@ site_url: https://craftor18.top
 # 后台标题与登录页 Logo（Logo 内嵌为 data URI，根目录与 GitHub Pages 子路径都能显示）
 app_title: ZYの生信笔记 · 后台
 logo:
-  src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY3ZWI2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2IzODhmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZlYzZmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiNmZmY1ZmIiLz48cGF0aCBkPSJNMTAgM2MwIDggMTIgOCAxMiAxM3MtMTIgNS0xMiAxMyIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjMuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIyIDNjMCA4LTEyIDgtMTIgMTNzMTIgNSAxMiAxMyIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjMuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPgo="
+  src: "data:image/jpeg;base64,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"
   show_in_header: true
 
 media_folder: public/images/uploads
@@ -54,6 +54,7 @@ collections:
   - name: notes
     label: 🧬 学习笔记
     label_singular: 学习笔记
+    description: 导入的随笔、上传的 .md 和后台新建的文章都在这个列表里，都能直接编辑。要把整份 .md 文件解析成文章并预览后再发布，用右下角「📥 Markdown 导入工坊」（/admin/import/）。
     folder: src/content/notes
     # 递归列出子文件夹里的所有 .md（OneNote 导入的 suibi/<分区>/*.md、上传的 imported/*.md、后台新建的根目录文章）。
     # subfolders: false = 子文件夹里是普通的 .md 文章，不是「文件夹/index.md」；编辑时保留原路径与文件名，网址不变。
@@ -80,11 +81,12 @@ collections:
       - { label: 草稿（不发布）, name: draft, widget: boolean, default: false, required: false }
       - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
       - { label: 来源, name: source, widget: hidden, default: cms }
-      - { label: 正文, name: body, widget: markdown }
+      - { label: 正文, name: body, widget: markdown, modes: [rich_text, raw], hint: "可视化 / 源码两种模式可切换（编辑框右上角）。要把整份 .md 文件变成文章，用左侧「📥 Markdown 导入工坊」：上传 → 预览解析结果 → 发布。" }
 
   - name: logs
     label: 📓 工作日志
     label_singular: 工作日志
+    description: 导入的随笔、上传的 .md 和后台新建的文章都在这个列表里，都能直接编辑。要把整份 .md 文件解析成文章并预览后再发布，用右下角「📥 Markdown 导入工坊」（/admin/import/）。
     folder: src/content/logs
     # 递归列出子文件夹里的所有 .md（OneNote 导入的 suibi/<分区>/*.md、上传的 imported/*.md、后台新建的根目录文章）。
     # subfolders: false = 子文件夹里是普通的 .md 文章，不是「文件夹/index.md」；编辑时保留原路径与文件名，网址不变。
@@ -108,14 +110,14 @@ collections:
       - { label: 草稿（不发布）, name: draft, widget: boolean, default: false, required: false }
       - { label: 示例文章, name: sample, widget: boolean, default: false, required: false }
       - { label: 来源, name: source, widget: hidden, default: cms }
-      - { label: 正文, name: body, widget: markdown }
+      - { label: 正文, name: body, widget: markdown, modes: [rich_text, raw], hint: "可视化 / 源码两种模式可切换（编辑框右上角）。要把整份 .md 文件变成文章，用左侧「📥 Markdown 导入工坊」：上传 → 预览解析结果 → 发布。" }
 
-  # ⚙️ 站点设置：头像与个人资料。只有登录后台（有仓库写权限）的人才能改，保存后提交到 GitHub，自动重新构建。
+  # ⚙️ 站点设置：头像与个人资料 + 站点内容与外观。只有登录后台（有仓库写权限）的人才能改，保存后提交到 GitHub，自动重新构建。
   - name: settings
     label: ⚙️ 站点设置
     icon: settings
     editor: { preview: false }
-    description: 头像会显示在首页侧栏、文章作者栏和「关于」页。上传后点右上角「保存」即可，几分钟后博客自动更新。
+    description: 头像与资料、站点标题 / 公告 / 导航 / 任务面板 / 主题特效 / 页脚 / 关于页 / 访客地图 / 友链都在这里改。点右上角「保存」后提交到 GitHub，几分钟后博客自动更新。
     files:
       - name: profile
         label: 👤 头像与个人资料
@@ -144,3 +146,216 @@ collections:
             hint: 建议用正方形图片（会自动居中裁成正方形）。支持 JPG / PNG / WebP / AVIF / GIF / SVG，最大 10 MB；JPG/PNG 会在浏览器里先压成 WebP 再上传。留空则使用默认头像。
           - { label: 昵称, name: name, widget: string, default: ZY, hint: 显示在头像下方、文章作者栏和页脚版权处 }
           - { label: 一句话简介, name: bio, widget: text, required: false }
+
+      # 🎛️ 站点内容：标题、首页横幅、公告、导航、任务面板、主题特效、页脚、关于页、访客地图、友链留言
+      - name: site
+        label: 🎛️ 站点内容与外观
+        file: src/data/site.json
+        format: json
+        fields:
+          - { label: 站点标题, name: title, widget: string, hint: "如 ZYの生信笔记；含「の」时首页会单独给它上色" }
+          - { label: 英文副标题, name: titleEn, widget: string, required: false }
+          - { label: 首页副标题, name: subtitle, widget: string, required: false }
+          - { label: 站点简介, name: description, widget: text, required: false, hint: 搜索引擎和分享卡片里显示的描述 }
+          - { label: 建站日期, name: since, widget: string, required: false, pattern: ['^\d{4}-\d{2}-\d{2}$', '格式：YYYY-MM-DD'], hint: 侧栏「运行天数」和首页 HUD「攻略第 N 天」从这天算起 }
+          - { label: GitHub 主页, name: github, widget: string, required: false }
+          - { label: 联系邮箱, name: email, widget: string, required: false, hint: 填写后留言板会出现「发邮件」按钮；留空不显示 }
+          - { label: 每页文章数, name: pageSize, widget: number, value_type: int, min: 2, max: 50, default: 8, required: false }
+          - label: 首页横幅
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 顶部小字, name: kicker, widget: string, required: false }
+              - { label: 打字机轮播句子, name: phrases, widget: list, required: false, hint: 一行一句，首页横幅会轮流打出来 }
+              - { label: 主按钮文字（学习笔记）, name: primaryLabel, widget: string, required: false }
+              - { label: 次按钮文字（工作日志）, name: secondaryLabel, widget: string, required: false }
+          - label: 系统公告
+            name: announcement
+            widget: object
+            collapsed: true
+            hint: 显示在导航栏下方的一条公告，访客可以关掉；改了内容会重新显示
+            fields:
+              - { label: 显示公告, name: enabled, widget: boolean, default: false }
+              - label: 样式
+                name: level
+                widget: select
+                default: quest
+                options:
+                  - { label: "QUEST 任务（橙）", value: quest }
+                  - { label: "SYSTEM 通知（蓝）", value: info }
+                  - { label: "警告（红）", value: warning }
+              - { label: 公告内容, name: text, widget: text, required: false }
+              - { label: 链接（可选）, name: link, widget: string, required: false, hint: "站内写 /visitors/ 这样的路径，站外写完整网址" }
+              - { label: 链接文字, name: linkLabel, widget: string, required: false }
+          - label: 导航栏
+            name: nav
+            widget: object
+            collapsed: true
+            hint: 每一项可以改文字、隐藏，或收进「更多」下拉菜单。网址是固定的，原有页面都还在。
+            fields:
+              - { label: 首页, name: home, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 学习笔记, name: notes, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 工作日志, name: logs, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 每日快报, name: daily, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 访客地图, name: visitors, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 归档, name: archive, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+              - { label: 分类, name: categories, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: true }] }
+              - { label: 标签, name: tags, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: true }] }
+              - { label: 公会（友链留言）, name: guild, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: true }] }
+              - { label: 随机传送, name: random, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: true }] }
+              - { label: 关于, name: about, widget: object, collapsed: true, fields: [{ label: 文字, name: label, widget: string }, { label: 显示, name: show, widget: boolean, default: true }, { label: 收进「更多」, name: more, widget: boolean, default: false }] }
+          - label: 首页任务面板
+            name: quests
+            widget: list
+            collapsed: true
+            required: false
+            summary: "{{fields.icon}} {{fields.title}}"
+            fields:
+              - { label: 图标（Emoji）, name: icon, widget: string, required: false }
+              - { label: 任务名, name: title, widget: string }
+              - { label: 说明, name: desc, widget: string, required: false }
+              - { label: 链接, name: link, widget: string, hint: "站内如 /daily/，站外写完整网址" }
+          - label: 主题与特效
+            name: theme
+            widget: object
+            collapsed: true
+            hint: 访客也可以在右上角剑形按钮里自己切换场景，这里设置的是默认场景
+            fields:
+              - label: 默认场景
+                name: defaultScene
+                widget: select
+                default: aincrad
+                options:
+                  - { label: "晴空（橙 + 天蓝）", value: aincrad }
+                  - { label: "夜蓝（黑 + 蓝）", value: kirito }
+                  - { label: "暖红（白 + 红）", value: asuna }
+                  - { label: "林间（紫 + 绿）", value: alo }
+                  - { label: "旷野（沙 + 橄榄）", value: ggo }
+                  - { label: "暮金（金 + 蓝）", value: underworld }
+              - { label: 首次进入播放欢迎动画, name: linkStart, widget: boolean, default: true }
+              - { label: 点击剑技特效, name: swordFx, widget: boolean, default: true }
+              - { label: 背景数据粒子, name: particles, widget: boolean, default: true }
+          - label: 场景图片
+            name: scenes
+            widget: object
+            collapsed: true
+            hint: 每个场景可以上传自己的头像和首页横幅图，访客切换场景时会换成对应的图。请上传你有权使用的图片。
+            fields:
+              - label: 场景 1（默认）
+                name: aincrad
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+              - label: 场景 2
+                name: kirito
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+              - label: 场景 3
+                name: asuna
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+              - label: 场景 4
+                name: alo
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+              - label: 场景 5
+                name: ggo
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+              - label: 场景 6
+                name: underworld
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 显示名, name: label, widget: string, required: false, hint: 留空用默认名 }
+                  - { label: 头像（切换面板 + 左下角形象）, name: avatar, widget: image, required: false, choose_url: true }
+                  - { label: 首页横幅图, name: banner, widget: image, required: false, choose_url: true, hint: 建议横图 1600×900 以上；留空则用默认横幅 }
+          - { label: 左下角默认形象, name: mascotImage, widget: image, required: false, choose_url: true, hint: 当前场景没有头像时显示这张；留空用原来的形象 }
+          - label: 页脚
+            name: footer
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 页脚标语, name: tagline, widget: string, required: false }
+              - { label: 底部小字, name: powered, widget: string, required: false }
+              - { label: 显示 CC 许可声明, name: showLicense, widget: boolean, default: true }
+          - label: 关于页
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 自我介绍（Markdown）, name: intro, widget: markdown, required: false, modes: [raw, rich_text] }
+              - { label: 技能树, name: skills, widget: list, required: false }
+          - label: 访客地图
+            name: visitorMap
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 页面说明, name: intro, widget: text, required: false }
+              - { label: 博主标记文字, name: homeLabel, widget: string, required: false }
+              - { label: 博主标记纬度, name: homeLat, widget: number, value_type: float, min: -70, max: 80, required: false }
+              - { label: 博主标记经度, name: homeLon, widget: number, value_type: float, min: -180, max: 180, required: false }
+              - { label: MapMyVisitors 地图 ID（可选）, name: mapmyvisitorsId, widget: string, required: false, hint: "想要真实访客分布时，到 mapmyvisitors.com 免费注册，把嵌入代码里 d= 后面那串 ID 填这里（公开 ID，不是密钥）。留空 = 不加载任何第三方统计。" }
+          - label: 公会（友链与留言）
+            name: guild
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 页面说明, name: intro, widget: text, required: false }
+              - { label: 留言入口网址, name: guestbookUrl, widget: string, required: false, hint: 默认是本仓库 GitHub Issues 的新建页面；配置了 giscus 环境变量时页面内直接显示评论区 }
+              - label: 友链
+                name: friends
+                widget: list
+                required: false
+                summary: "{{fields.icon}} {{fields.name}}"
+                fields:
+                  - { label: 名称, name: name, widget: string }
+                  - { label: 网址, name: url, widget: string }
+                  - { label: 简介, name: desc, widget: string, required: false }
+                  - { label: 图标（Emoji）, name: icon, widget: string, required: false }
+
+  # 📡 每日生信快报：只有一份当天数据。保存会覆盖这一份，不新增往期文件。
+  - name: daily
+    label: 📡 每日生信快报
+    files:
+      - name: digest
+        label: 今日 10 条
+        file: src/data/daily-digest.json
+        format: json
+        fields:
+          - { label: 日期, name: date, widget: string, hint: YYYY-MM-DD，北京时间 }
+          - { label: 时区, name: timezone, widget: hidden, default: Asia/Shanghai }
+          - { label: 页面标题, name: headline, widget: string, default: 每日生信快报 }
+          - { label: 说明, name: note, widget: string, required: false }
+          - label: 今日条目
+            name: items
+            widget: list
+            min: 10
+            max: 10
+            fields:
+              - { label: 序号, name: rank, widget: number, value_type: int, min: 1, max: 10 }
+              - { label: 标题, name: title, widget: string }
+              - { label: 摘要, name: summary, widget: text }
+              - { label: 来源, name: source, widget: string }
+              - { label: 发表日期, name: published, widget: string }
+              - { label: 原文链接, name: url, widget: string }

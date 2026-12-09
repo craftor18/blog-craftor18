@@ -1,0 +1,38 @@
+# 每天北京时间 08:00（UTC 00:00）收集 10 条生物信息学条目，
+# 整份覆盖 src/data/daily-digest.json，不保留上一天。
+# 提交到 main 后，GitHub Pages 会重新发布；craftor18.top 仍由现有的 Vercel 同步处理。
+name: Daily bioinformatics digest
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Replace today's digest
+        run: node scripts/collect-daily-digest.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/daily-digest.json
+          if git diff --cached --quiet; then
+            echo '快报没有变化'
+            exit 0
+          fi
+          git commit -m 'content: 更新每日生信快报'
+          git push

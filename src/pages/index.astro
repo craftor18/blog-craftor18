@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Heatmap from '../components/Heatmap.astro';
+import QuestBoard from '../components/QuestBoard.astro';
 import { SECTIONS } from '../site.config';
 import { getPosts, postUrl, fmtDate } from '../utils/posts';
 const posts = await getPosts();
@@ -30,6 +31,8 @@ const logs = posts.filter((p) => p.section === 'logs');
         </a>
       ))}
     </section>
+
+    <QuestBoard />
 
     <div class="grid-2">
       <div class="main-col">

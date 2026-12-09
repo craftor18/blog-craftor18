@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar/default.jpg';
+import { SCENE_ART, MASCOT_IMAGE } from '../site.config';
+import { withBase } from '../utils/base';
+const arts = SCENE_ART.filter((s) => s.avatar);
 const tips = [
   '欢迎回来～今天也要好好比对序列哦！',
   '小提示：按 / 键可以快速打开搜索 ✨',
@@ -8,22 +11,28 @@ const tips = [
   'FASTQ 的 Phred+33：质量值 = ASCII − 33 哦',
   '写日志是对未来的自己最温柔的事 📓',
   '点右上角的月亮可以切换夜间模式 🌙',
+  '右上角可以切换首页场景。',
+  '首页的任务面板里有今天的情报，记得领取任务 📜',
   'conda 环境乱了？试试 micromamba，又快又省心～',
   'P 值不显著也没关系，先检查一下批次效应吧！',
 ];
 ---
-<aside class="mascot" aria-label="看板娘">
+<aside class="mascot" aria-label="导航精灵">
   <div class="bubble" role="status" aria-live="polite" hidden></div>
   <div class="panel" hidden>
     <button type="button" class="mini" data-act="tip">💬 换一句</button>
-    <button type="button" class="mini" data-act="sakura">🌸 樱花开关</button>
+    <button type="button" class="mini" data-act="sakura">✨ 粒子开关</button>
+    <button type="button" class="mini" data-act="fx">⚔️ 剑技特效</button>
     <button type="button" class="mini" data-act="hide">🙈 隐藏</button>
   </div>
-  <button type="button" class="face" aria-label="和看板娘互动" aria-expanded="false">
-    <Image src={avatar} alt="" width={84} height={84} densities={[1, 2]} loading="lazy" decoding="async" />
+  <button type="button" class:list={['face', ...arts.map((a) => `has-art-${a.key}`)]} aria-label="和导航精灵互动" aria-expanded="false">
+    {arts.map((a) => <img class="scene-art" data-for={a.key} src={withBase(a.avatar)} alt="" width="84" height="84" loading="lazy" decoding="async" />)}
+    {MASCOT_IMAGE
+      ? <img class="default-art" src={withBase(MASCOT_IMAGE)} alt="" width="84" height="84" loading="lazy" decoding="async" />
+      : <Image class="default-art" src={avatar} alt="" width={84} height={84} densities={[1, 2]} loading="lazy" decoding="async" />}
   </button>
 </aside>
-<button type="button" class="mascot-restore" aria-label="召唤看板娘" hidden>🌸</button>
+<button type="button" class="mascot-restore" aria-label="召唤导航精灵" hidden>✦</button>
 <script define:vars={{ tips }}>
   (function () {
     var root = document.querySelector('.mascot');
@@ -62,7 +71,12 @@ const tips = [
         var off = false;
         try { off = localStorage.getItem('sakura') === 'off'; localStorage.setItem('sakura', off ? 'on' : 'off'); } catch (e) {}
         window.dispatchEvent(new Event('sakura-toggle'));
-        say(off ? '樱花飘起来啦～🌸' : '樱花先休息一下～');
+        say(off ? '数据粒子飘起来啦～✨' : '粒子先休息一下～');
+      }
+      if (a === 'fx') {
+        var fxOff = false;
+        try { fxOff = localStorage.getItem('fx') === 'off'; localStorage.setItem('fx', fxOff ? 'on' : 'off'); } catch (e) {}
+        say(fxOff ? '剑技特效已开启，点一下试试！⚔️' : '剑技特效已关闭～');
       }
     });
     // 移动端：向下滚动时收起看板娘，避免遮挡正文；向上滚动或回到顶部时再出现
