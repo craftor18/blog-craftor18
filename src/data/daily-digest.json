@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "A calibrated Mash-distance window for prokaryotic genus delimitation across all type material",
-      "summary": "bioRxiv。摘要摘录：Prokaryotic genome-based taxonomy has a well-defined operational species boundary, 95 % average nucleotide identity (ANI) (the so-called gold standard), but no equivalent for the genus in the alignmentfree distances…",
+      "title": "Integrated single-nucleus atlas reveals sex- and APOE-ε4-dependent glial states in Alzheimer's disease",
+      "summary": "bioRxiv。摘要摘录：Sex and APOE4 are well-established Alzheimer's disease (AD) risk factors, but it remains unclear how, together, they shape glial states. Microglia and oligodendrocyte precursor cells (OPCs) each make up only 2-5% of…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.769323v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772054v1"
     },
     {
       "rank": 2,
-      "title": "MetaAlign: A multimodal foundation model for microbiome representation learning and host phenotype prediction",
-      "summary": "bioRxiv。摘要摘录：The gut microbiome is associated with host health and disease pathogenesis, providing a valuable basis for microbiome-based disease diagnosis and treatment response prediction. However, existing microbiome…",
+      "title": "UniPerturb: a unified end-to-end pipeline for reproducible analysis of consortium-scale single-cell CRISPR screen datasets",
+      "summary": "bioRxiv。摘要摘录：Single-cell CRISPR screens link genetic perturbations to transcriptome-wide responses and are widely used to map gene regulatory networks, interpret genetic variants and identify therapeutic targets. However,…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771530v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772420v1"
     },
     {
       "rank": 3,
-      "title": "Cell type Interaction Decomposition resolves bulk gene co-expression into cell type abundance and co-regulation",
-      "summary": "bioRxiv。摘要摘录：Gene co-expression in bulk RNA-seq is widely used to nominate pathways, regulators and ligand-receptor interactions, yet each bulk correlation mixes co-regulation within and between cell types with shifts in cell type…",
+      "title": "SpaceMarkers 2: Tissue based cell-cell communication inference from spatial transcriptomic data",
+      "summary": "bioRxiv。摘要摘录：Spatially resolved transcriptomics (ST) enables measurement of gene expression within native tissue context, creating opportunities to infer cell-cell communication. However, most communication methods were developed…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771454v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.766586v1"
     },
     {
       "rank": 4,
-      "title": "Consensus genetic map construction in connected multiparental populations",
-      "summary": "bioRxiv。摘要摘录：To dissect the genetic architecture of complex traits, many multiparental populations have been recently produced in crops such as maize, since they have high genetic diversity compared to traditional biparental…",
+      "title": "SEAMS: Compiling atomic interface chemistry for zero-shot biomolecular reasoning and agent workflows",
+      "summary": "bioRxiv。摘要摘录：Large language models (LLMs) are entering biomolecular research, yet reasoning over three-dimensional molecular interfaces remains constrained by how structure is represented. Raw atomic coordinates inflate context and…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.771198v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772006v1"
     },
     {
       "rank": 5,
-      "title": "UniCon-IGS: A Reproducible Snakemake Workflow for Universal (3-domain) Amplicon Analysis with Internal Genomic Standards",
-      "summary": "bioRxiv。摘要摘录：Obtaining quantitative measurements of microscopic plankton in marine systems is critical for understanding how they impact global biogeochemical cycles. PCR amplicon sequencing is commonly used to quantify marine…",
+      "title": "GRNBench: from raw counts to held-out evaluation of gene regulatory network inference in single-cell RNA-seq",
+      "summary": "bioRxiv。摘要摘录：Benchmarks of gene regulatory network inference from single-cell RNA sequencing differ in how they process the data, use reference interactions and summarize accuracy. GRNBench is an open-source framework that makes…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771461v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.771939v1"
     },
     {
       "rank": 6,
-      "title": "Network toxicology identifies candidate diagnostic genes and C5AR1-linked myeloid remodeling in aromatic amine-related NSCLC",
-      "summary": "bioRxiv。摘要摘录：Background Aromatic amines are established carcinogens, but their potential molecular associations with non-small cell lung cancer (NSCLC) remain poorly understood. Methods: Candidate targets of three aromatic amines…",
+      "title": "Beyond Binding: Defining and Benchmarking Site-Level Perturbation Response in miRNA Target-Site Predictors",
+      "summary": "bioRxiv。摘要摘录：MicroRNA (miRNA) target-site predictors are used to judge whether sequence variants in target sites weaken regulation, yet they are trained and evaluated only on whether a site is bound. We define the property this use…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771515v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772473v1"
     },
     {
       "rank": 7,
-      "title": "The genotype-shaped DNA methylation landscape of pheochromocytoma and paraganglioma: endpoint-dependent detectability of metastasis imprints in primary tumors and their amplification in metastatic tissue",
-      "summary": "bioRxiv。摘要摘录：Background. Pheochromocytomas and paragangliomas (PCPG) are neural-crest tumors in which 10-17% of patients develop metastases, yet no molecular tool predicts risk from the primary tumor. A companion transcriptomic…",
+      "title": "Genome-based prioritization of probiotic candidates with L2b-Probiotics",
+      "summary": "bioRxiv。摘要摘录：Identifying candidate probiotic strains from microbial genomes remains challenging: existing computational tools typically model genome sequences without learning which genes drive probiotic function, and their accuracy…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771416v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.771955v1"
     },
     {
       "rank": 8,
-      "title": "OR-GSEA: Curated family-level gene sets for human olfactory receptors",
-      "summary": "bioRxiv。摘要摘录：Olfactory receptors (ORs) represent the largest G-protein-coupled receptor family in humans, with growing relevance in ectopic tissue physiology and disease. ORs are divided into 18 families, where individual family…",
+      "title": "PixiGEMs -- From metagenomic reads to genome scale metabolic models",
+      "summary": "bioRxiv。摘要摘录：We present PixiGEMs (https://github.com/ParkinsonLab/PixiGEMs), a pipeline for the generation of genome scale metabolic models from metagenomic sequence data for use in constraints-based modelling. Starting with raw…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772166v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.771989v1"
     },
     {
       "rank": 9,
-      "title": "The juxtaposition index J maps where spatial expression domains meet, with a spectral test for every gene pair",
-      "summary": "bioRxiv。摘要摘录：Two spatially structured genes can have weak correlation whether their expression domains meet or lie far apart. Boundary J measures whether one gene rises where the other falls across the same tissue edges. Its signed…",
+      "title": "Calibre: calibrated inference of context-dependent cis-regulatory element-gene links from single-cell multiome data",
+      "summary": "bioRxiv。摘要摘录：Regulatory links between cis-regulatory elements (CREs) and their target genes can vary with biological context. Identifying these links and characterizing their variation are crucial for understanding gene regulation…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772129v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772095v1"
     },
     {
       "rank": 10,
-      "title": "HD_topQDA: High-dimensional topology-guided quadratic discriminant",
-      "summary": "bioRxiv。摘要摘录：Quadratic discriminant analysis accommodates differences in covariance between classes, but requires regularization when the number of predictors exceeds the sample size. We propose HD_topQDA, which uses a reference…",
+      "title": "Benchmarking scale, reference-population, and smoothness-frontier sensitivity in spatial cell-type colocalization",
+      "summary": "bioRxiv。摘要摘录：Motivation: Cell-type colocalization statistics are widely used in multiplexed imaging to infer immune engagement or exclusion, yet pipelines test different null hypotheses and handle tissue heterogeneity differently,…",
       "source": "bioRxiv",
-      "published": "2026-12-08",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772009v1"
+      "published": "2026-12-09",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.06.771780v1"
     }
   ]
 }
