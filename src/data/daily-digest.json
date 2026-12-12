@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "DrugZip: A multimodal task-agnostic drug representation",
-      "summary": "bioRxiv。摘要摘录：Small molecules are usually represented by their chemical structure, which overlooks their interactions in a broader biological context. The Chemical Checker (CC) addresses this by characterizing drugs across 25…",
+      "title": "Steering protein language models at single-residue resolution accelerates low-N protein engineering",
+      "summary": "bioRxiv。摘要摘录：The central challenge in protein engineering is navigating the immense space of possible amino acid sequences to identify rare, function-improving variants. While deep learning has accelerated this search, adapting…",
       "source": "bioRxiv",
-      "published": "2026-12-11",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772584v1"
+      "published": "2026-12-12",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773280v1"
     },
     {
       "rank": 2,
-      "title": "PerturbNMF: Scalable inference, analysis, and annotation of gene programs from Perturb-seq experiments",
-      "summary": "bioRxiv。摘要摘录：Recent advances in CRISPR-based approaches such as Perturb-seq have made it possible to systematically perturb candidate disease genes and identify gene programs -- transcriptional signatures downstream of perturbations…",
+      "title": "Single-cell perturbation and outcome prediction in CAR-T therapy with CAR-CellGemma",
+      "summary": "bioRxiv。摘要摘录：Chimeric antigen receptor T-cell (CAR-T) therapy induces durable remissions in hematologic malignancies and refractory autoimmune diseases, yet clinical efficacy remains constrained by T-cell exhaustion, variable…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772704v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772501v1"
     },
     {
       "rank": 3,
-      "title": "Mapping Extracellular Vesicle Communication Across Human Single-Cell Atlases with EVChat",
-      "summary": "bioRxiv。摘要摘录：Identifying the cellular targets of extracellular vesicles (EVs) is essential to understanding their effects in health and disease, yet general tools to predict signaling from measured EV proteomes are lacking. We…",
+      "title": "Interface mimicry enables proteome-scale interaction discovery and modeling beyond coevolution",
+      "summary": "bioRxiv。摘要摘录：Protein-protein interactions (PPIs) are governed by geometric and physicochemical complementarity at binding interfaces. Although PPI modeling has advanced significantly in recent years, it remains challenging when…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772438v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771118v1"
     },
     {
       "rank": 4,
-      "title": "Introducing Multi-Task Adaptations for Tabular Foundation Models to Predict HIV Resistance to Broadly Neutralizing Antibodies",
-      "summary": "bioRxiv。摘要摘录：Motivation: Broadly neutralizing antibodies (bNAbs) are promising agents for the treatment and prevention of HIV infection. Therefore, predicting whether a given bNAb neutralizes a particular viral strain is valuable…",
+      "title": "Benchmarking computational methods for spatial multi-omics integration",
+      "summary": "bioRxiv。摘要摘录：Spatial multi-omics enables the study of complex biological processes in the tissue spatial context. Although numerous computational methods for spatial multi-omics integration have been developed, a comprehensive…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772267v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772854v1"
     },
     {
       "rank": 5,
-      "title": "Ensemble graph attention networks for interpretable biomarker discovery in cancer transcriptomics",
-      "summary": "bioRxiv。摘要摘录：A persistent challenge in biomarker discovery is the irreproducibility of molecular signatures, driven partly by modeling approaches that treat molecular features as independent variables while ignoring the networked…",
+      "title": "Ballistic : Recovering spatial domain trajectories with Optimal Transport",
+      "summary": "bioRxiv。摘要摘录：Trajectory inference and spatial domain identification are two pillars of spatial transcriptomics analysis, yet they have so far been addressed separately. We present Ballistic, a framework connecting spatially informed…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772298v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772842v1"
     },
     {
       "rank": 6,
-      "title": "Automated k-mer-Based Curation and Expansion of Viral Reference Databases for Clinical Metagenomic Classification",
-      "summary": "bioRxiv。摘要摘录：Clinical metagenomic sequencing can detect viral pathogens without a target-specific assay, but the k-mer classifiers that make it practical at scale rely on reference databases to match reads against. Diagnostic…",
+      "title": "Perturbation-specific gene prioritization improves effect detection and representation learning for heterogeneous CRISPR screens",
+      "summary": "bioRxiv。摘要摘录：In single-cell CRISPR screens, perturbation effects range from broad transcriptional shifts to changes confined to a few genes. We develop pertscan, a statistical procedure that detects perturbations with transcriptomic…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.770922v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772780v1"
     },
     {
       "rank": 7,
-      "title": "SegTraQ: A toolbox to assess segmentation and transcript assignment quality in spatial transcriptomics data",
-      "summary": "bioRxiv。摘要摘录：Spatial transcriptomics is a versatile and rapidly evolving technology with broad applications from neuroscience and developmental biology to cancer research. However, users are challenged by a wide choice of plausible…",
+      "title": "GToTree v2: a user-friendlier workflow for phylogenomics",
+      "summary": "bioRxiv。摘要摘录：The quantity of microbial genomes available for analysis continues to increase rapidly, and placing these genomes into an evolutionary context (i.e., phylogenomics) is a common task for biologists. Introduced in 2019,…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772380v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772863v1"
     },
     {
       "rank": 8,
-      "title": "Borrowing Structure: Transplanting MSA-Encoded Structural Information in AlphaFold 3",
-      "summary": "bioRxiv。摘要摘录：Can AlphaFold 3 fold one protein using the evolutionary history of another? We previously showed that AlphaFold 3 reads from a multiple sequence alignment (MSA) a description of structure rather than evolutionary…",
+      "title": "How far do DNA barcode embeddings go as phylogenetic distances? Taxonomy-guided tree building from millions of insect COI barcodes",
+      "summary": "bioRxiv。摘要摘录：Phylogenetic diversity metrics need reference trees with meaningful branch lengths, but DNA barcode libraries now hold millions of sequences, far beyond what conventional phylogenetic inference can handle. We asked…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772126v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772833v1"
     },
     {
       "rank": 9,
-      "title": "time-ordVAE: improved temporal ordering of cells from single-cell gene expression time course data",
-      "summary": "bioRxiv。摘要摘录：Motivation:Temporal labels provide valuable supervision for cellular time inference from single-cell RNA-sequencing time courses. These labels are assigned at the sample rather than individual-cell level and may be…",
+      "title": "FragSift: Learning from Quantum-Scored Fragments Enables Efficient Molecular Screening",
+      "summary": "bioRxiv。摘要摘录：Screening large molecular libraries requires identifying promising compounds before applying expensive physical calculations. Machine-learning models can accelerate this selection, but often rely on limited experimental…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772290v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772846v1"
     },
     {
       "rank": 10,
-      "title": "HERO-ST: structure-conditioned spatial propagation for histology-based prediction of spatial gene expression",
-      "summary": "bioRxiv。摘要摘录：Spatial transcriptomics delivers detailed molecular measurements of tissue architecture, yet its throughput limits how much tissue can be assayed, motivating gene expression prediction directly from routine haematoxylin…",
+      "title": "Searching a Billion Molecules for a Dollar per Thousand Queries: BitBIRCH Clusters as a Similarity Search Index",
+      "summary": "bioRxiv。摘要摘录：Similarity searching is a fundamental task in cheminformatics, but the growing size of make-on-demand compound collections makes this an increasingly taxing problem. Just the storage of one billion 2048-bit fingerprints…",
       "source": "bioRxiv",
-      "published": "2026-12-10",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772224v1"
+      "published": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772400v1"
     }
   ]
 }
