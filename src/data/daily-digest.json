@@ -1,11 +1,75 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
+      "title": "Evidential Graph Neural Networks for Explainable and Uncertainty-Aware Thermostability Prediction",
+      "summary": "bioRxiv。摘要摘录：Predicting how mutations change protein stability is central to protein engineering and variant interpretation. Recent deep-learning predictors achieve high accuracy using pretrained embeddings, yet most neither…",
+      "source": "bioRxiv",
+      "published": "2026-12-14",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771351v1"
+    },
+    {
+      "rank": 2,
+      "title": "Protease Cleavage-Site Prediction: A Comparative Evaluation of Substrate-Level and Protease-Level Holdout",
+      "summary": "bioRxiv。摘要摘录：Benchmarks of protease cleavage-site predictors typically hold out substrate proteins and report areas under the ROC curve (AUC) approaching 0.9. No previous evaluation we are aware of has quantified generalisation to…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772399v1"
+    },
+    {
+      "rank": 3,
+      "title": "PyGAGE: A python package for generally applicable gene set enrichment",
+      "summary": "bioRxiv。摘要摘录：Motivation Gene set enrichment analysis (GSEA) is a fundamental computational analysis across multiple disciplines (e.g., genomics and multi-omics). It statistically tests whether a set of genes, a pathway, or whether a…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772017v1"
+    },
+    {
+      "rank": 4,
+      "title": "MetaboDynamics: A Bayesian Approach to Quantifying the Plasticity of Longitudinal Metabolite Abundances",
+      "summary": "bioRxiv。摘要摘录：Intracellular metabolome dynamics, while central to cellular adaptation, is difficult to analyze in high-throughput settings where repeated measurements from the same biological unit are unfeasible. Modern metabolomics…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.771662v1"
+    },
+    {
+      "rank": 5,
+      "title": "Devo: A spatiotemporal world model of cell state across development and disease",
+      "summary": "bioRxiv。摘要摘录：Cellular states change over time through the interplay of intracellular regulation, cell-cell interactions, and environmental cues. Predicting these changes requires models capable of simulating cellular trajectories…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1"
+    },
+    {
+      "rank": 6,
+      "title": "Orthogonal Memory Routing Preserves Long-range Regulatory Signals in DNA Sequence Models",
+      "summary": "bioRxiv。摘要摘录：Long sequence contexts benefit genomic models only if regulatory signals survive across intervening DNA. Yet in self-supervised recurrent models, pervasive background updates align along shared state directions,…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772424v1"
+    },
+    {
+      "rank": 7,
+      "title": "Inter-individual variation in gut microbiome obscures tumor-associated signal in colorectal cancer",
+      "summary": "bioRxiv。摘要摘录：Colorectal cancer (CRC) is a leading cause of cancer-related deaths worldwide. There is growing evidence linking CRC to the gut microbiome. We present here a novel analysis of a previously published CRC gut microbiome…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772434v1"
+    },
+    {
+      "rank": 8,
+      "title": "ROI Protein Browser: from tissue regions of interest to publication-ready spatial omics figures",
+      "summary": "bioRxiv。摘要摘录：Summary: Spatial omics studies measure regions of interest (ROIs), from compartments to single cells in a tissue. Visualizing these measurements back in their tissue context enables deeper interpretation. Available…",
+      "source": "bioRxiv",
+      "published": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773555v1"
+    },
+    {
+      "rank": 9,
       "title": "ViroCatch: sensitive enrichment of divergent human-infecting viruses via nanopore adaptive sampling",
       "summary": "bioRxiv。摘要摘录：Summary: Nanopore adaptive sampling can enrich target sequences during sequencing, but mapping-based approaches lose sensitivity for reads that diverge from indexed genomes and cannot detect viruses absent from the…",
       "source": "bioRxiv",
@@ -13,76 +77,12 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772541v1"
     },
     {
-      "rank": 2,
+      "rank": 10,
       "title": "eGPS 2.0: A VOICE-powered platform for evolutionary and multi-omics analysis",
       "summary": "bioRxiv。摘要摘录：Background: Bioinformatics workflows for evolutionary biology and multi-omics studies are often fragmented across graphical applications, command-line tools, and ad hoc scripts. This fragmentation increases the learning…",
       "source": "bioRxiv",
       "published": "2026-12-12",
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772407v1"
-    },
-    {
-      "rank": 3,
-      "title": "Alignment-aware spatial inference of differential expression across tissue sections with MAISE",
-      "summary": "bioRxiv。摘要摘录：Spatial transcriptomics can localize where gene expression differs between biological conditions, but such comparisons require registering tissue sections to a common frame. Since alignment error arises from an…",
-      "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772618v1"
-    },
-    {
-      "rank": 4,
-      "title": "ont-region-report: an auditable gene centered regional evidence report for Oxford Nanopore sequencing",
-      "summary": "bioRxiv。摘要摘录：Oxford Nanopore Technologies (ONT) data combine long range sequence context with direct modified base observations, enabling locus specific epigenetic analysis. A regional modification profile gains scientific meaning…",
-      "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772603v1"
-    },
-    {
-      "rank": 5,
-      "title": "Herbal medicine knowledge-guided representation learning identifies botanical modulators of PD-L1 blockade",
-      "summary": "bioRxiv。摘要摘录：Immune checkpoint blockade has transformed cancer treatment, yet durable responses remain limited by tumor heterogeneity and immune variability. Herbal medicines hold potential to work as immune-modulating adjuncts, but…",
-      "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772751v1"
-    },
-    {
-      "rank": 6,
-      "title": "Steering protein language models at single-residue resolution accelerates low-N protein engineering",
-      "summary": "bioRxiv。摘要摘录：The central challenge in protein engineering is navigating the immense space of possible amino acid sequences to identify rare, function-improving variants. While deep learning has accelerated this search, adapting…",
-      "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773280v1"
-    },
-    {
-      "rank": 7,
-      "title": "Single-cell perturbation and outcome prediction in CAR-T therapy with CAR-CellGemma",
-      "summary": "bioRxiv。摘要摘录：Chimeric antigen receptor T-cell (CAR-T) therapy induces durable remissions in hematologic malignancies and refractory autoimmune diseases, yet clinical efficacy remains constrained by T-cell exhaustion, variable…",
-      "source": "bioRxiv",
-      "published": "2026-12-11",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772501v1"
-    },
-    {
-      "rank": 8,
-      "title": "Interface mimicry enables proteome-scale interaction discovery and modeling beyond coevolution",
-      "summary": "bioRxiv。摘要摘录：Protein-protein interactions (PPIs) are governed by geometric and physicochemical complementarity at binding interfaces. Although PPI modeling has advanced significantly in recent years, it remains challenging when…",
-      "source": "bioRxiv",
-      "published": "2026-12-11",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771118v1"
-    },
-    {
-      "rank": 9,
-      "title": "Benchmarking computational methods for spatial multi-omics integration",
-      "summary": "bioRxiv。摘要摘录：Spatial multi-omics enables the study of complex biological processes in the tissue spatial context. Although numerous computational methods for spatial multi-omics integration have been developed, a comprehensive…",
-      "source": "bioRxiv",
-      "published": "2026-12-11",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772854v1"
-    },
-    {
-      "rank": 10,
-      "title": "Ballistic : Recovering spatial domain trajectories with Optimal Transport",
-      "summary": "bioRxiv。摘要摘录：Trajectory inference and spatial domain identification are two pillars of spatial transcriptomics analysis, yet they have so far been addressed separately. We present Ballistic, a framework connecting spatially informed…",
-      "source": "bioRxiv",
-      "published": "2026-12-11",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772842v1"
     }
   ]
 }
