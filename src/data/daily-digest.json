@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "Evidential Graph Neural Networks for Explainable and Uncertainty-Aware Thermostability Prediction",
-      "summary": "bioRxiv。摘要摘录：Predicting how mutations change protein stability is central to protein engineering and variant interpretation. Recent deep-learning predictors achieve high accuracy using pretrained embeddings, yet most neither…",
+      "title": "Deep Learning-Enabled Label-Free Quantification of Polyploid Cancer Cells",
+      "summary": "bioRxiv。摘要摘录：Polyploid giant cancer cells (PGCCs) represent a treatment-resistant cell state associated with breast cancer recurrence and therapeutic failure. However, conventional PGCC detection relies on fluorescence microscopy,…",
       "source": "bioRxiv",
-      "published": "2026-12-14",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771351v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.772595v1"
     },
     {
       "rank": 2,
-      "title": "Protease Cleavage-Site Prediction: A Comparative Evaluation of Substrate-Level and Protease-Level Holdout",
-      "summary": "bioRxiv。摘要摘录：Benchmarks of protease cleavage-site predictors typically hold out substrate proteins and report areas under the ROC curve (AUC) approaching 0.9. No previous evaluation we are aware of has quantified generalisation to…",
+      "title": "π-UltraProt: a multimodal foundation model with run-adaptive rescoring for proteomics mass spectrometry",
+      "summary": "bioRxiv。摘要摘录：Comprehensive, scalable interpretation of tandem mass spectra across diverse tissues, species and acquisition regimes is essential for characterizing proteome diversity and uncovering disease mechanisms. Although public…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772399v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773531v1"
     },
     {
       "rank": 3,
-      "title": "PyGAGE: A python package for generally applicable gene set enrichment",
-      "summary": "bioRxiv。摘要摘录：Motivation Gene set enrichment analysis (GSEA) is a fundamental computational analysis across multiple disciplines (e.g., genomics and multi-omics). It statistically tests whether a set of genes, a pathway, or whether a…",
+      "title": "Graph-based decomposition of natural products into candidate biosynthetic units",
+      "summary": "bioRxiv。摘要摘录：Natural products are often built from recurring biosynthetic units, yet the organisation of these building blocks is not readily apparent from molecular structure alone. Existing molecular representations capture…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772017v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772264v1"
     },
     {
       "rank": 4,
-      "title": "MetaboDynamics: A Bayesian Approach to Quantifying the Plasticity of Longitudinal Metabolite Abundances",
-      "summary": "bioRxiv。摘要摘录：Intracellular metabolome dynamics, while central to cellular adaptation, is difficult to analyze in high-throughput settings where repeated measurements from the same biological unit are unfeasible. Modern metabolomics…",
+      "title": "Acquisition-Robust Change Verification in Longitudinal Brain MRI Using Local Control-Ring Evidence",
+      "summary": "bioRxiv。摘要摘录：Background: Apparent interval changes on serial medical images often reflect acquisition differences rather than true biological progression, leaving local intensity shifts difficult to interpret even after spatial…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.771662v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773500v1"
     },
     {
       "rank": 5,
-      "title": "Devo: A spatiotemporal world model of cell state across development and disease",
-      "summary": "bioRxiv。摘要摘录：Cellular states change over time through the interplay of intracellular regulation, cell-cell interactions, and environmental cues. Predicting these changes requires models capable of simulating cellular trajectories…",
+      "title": "Sub-Angstrom Global and Partial Cryo-EM Fitting and Proteome-Scale Search via FlashVESPER",
+      "summary": "bioRxiv。摘要摘录：At 8 to 20 Angstrom resolution, de novo modeling from cryo electron microscopy (cryo EM) and in situ cryo electron tomography (cryo ET) maps breaks down. Structural interpretation instead relies on rigid-body fitting of…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773568v1"
     },
     {
       "rank": 6,
-      "title": "Orthogonal Memory Routing Preserves Long-range Regulatory Signals in DNA Sequence Models",
-      "summary": "bioRxiv。摘要摘录：Long sequence contexts benefit genomic models only if regulatory signals survive across intervening DNA. Yet in self-supervised recurrent models, pervasive background updates align along shared state directions,…",
+      "title": "empiROAR: a next-generation toolkit for biobank-scale genetic studies.",
+      "summary": "bioRxiv。摘要摘录：Large-scale biobanks offer unprecedented opportunities for genetic discovery and therapeutic target identification. However, as their size and diversity increase, so do computational costs. Biobank-scale genome-wide…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772424v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773385v1"
     },
     {
       "rank": 7,
-      "title": "Inter-individual variation in gut microbiome obscures tumor-associated signal in colorectal cancer",
-      "summary": "bioRxiv。摘要摘录：Colorectal cancer (CRC) is a leading cause of cancer-related deaths worldwide. There is growing evidence linking CRC to the gut microbiome. We present here a novel analysis of a previously published CRC gut microbiome…",
-      "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772434v1"
+      "title": "Impact of cryopreservation on transcriptome analysis of peripheral blood mononuclear cells",
+      "summary": "Nature 于 2026-12-15 发布。原文见链接。",
+      "source": "Nature",
+      "published": "2026-12-15",
+      "url": "https://www.nature.com/articles/s41598-026-83869-6"
     },
     {
       "rank": 8,
-      "title": "ROI Protein Browser: from tissue regions of interest to publication-ready spatial omics figures",
-      "summary": "bioRxiv。摘要摘录：Summary: Spatial omics studies measure regions of interest (ROIs), from compartments to single cells in a tissue. Visualizing these measurements back in their tissue context enables deeper interpretation. Available…",
+      "title": "Do Natural PETases Exist: A Spatial Investigation of Amino Acids in Natural PET-Hydrolyzing Enzymes",
+      "summary": "bioRxiv。摘要摘录：Increased interest in depolymerization of synthetic polymers under mild conditions has spurred the search for enzymes in nature. Today the most prominent group of enzymes with activity against polyethylene terephthalate…",
       "source": "bioRxiv",
-      "published": "2026-12-13",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773555v1"
+      "published": "2026-12-14",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773236v1"
     },
     {
       "rank": 9,
-      "title": "ViroCatch: sensitive enrichment of divergent human-infecting viruses via nanopore adaptive sampling",
-      "summary": "bioRxiv。摘要摘录：Summary: Nanopore adaptive sampling can enrich target sequences during sequencing, but mapping-based approaches lose sensitivity for reads that diverge from indexed genomes and cannot detect viruses absent from the…",
+      "title": "Reconciling AI and X-ray with FoldXPro, repair it first",
+      "summary": "bioRxiv。摘要摘录：Artificial intelligence has revolutionized protein structure prediction, generating models with accuracy approaching that of experimentally determined structures. Here, we show that these models are, paradoxically, too…",
       "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772541v1"
+      "published": "2026-12-14",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771872v1"
     },
     {
       "rank": 10,
-      "title": "eGPS 2.0: A VOICE-powered platform for evolutionary and multi-omics analysis",
-      "summary": "bioRxiv。摘要摘录：Background: Bioinformatics workflows for evolutionary biology and multi-omics studies are often fragmented across graphical applications, command-line tools, and ad hoc scripts. This fragmentation increases the learning…",
+      "title": "Cyc-GBE: Group-Balanced Heterogeneous Ensembling for Cyclic Peptide PAMPA Permeability Prediction",
+      "summary": "bioRxiv。摘要摘录：Introduction/Objective: Large chemical series can dominate training data for cyclic peptide permeability prediction. We developed Cyc-GBE to improve accuracy across structure groups in the parallel artificial membrane…",
       "source": "bioRxiv",
-      "published": "2026-12-12",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772407v1"
+      "published": "2026-12-14",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773509v1"
     }
   ]
 }
