@@ -6,83 +6,83 @@
   "items": [
     {
       "rank": 1,
-      "title": "Deep Learning-Enabled Label-Free Quantification of Polyploid Cancer Cells",
-      "summary": "bioRxiv。摘要摘录：Polyploid giant cancer cells (PGCCs) represent a treatment-resistant cell state associated with breast cancer recurrence and therapeutic failure. However, conventional PGCC detection relies on fluorescence microscopy,…",
+      "title": "Multi-parametric MRI encodes signals that predict spatial gene expression in the mouse brain",
+      "summary": "bioRxiv。摘要摘录：Spatial transcriptomics maps gene expression across intact tissue sections but requires destructive processing. Estimating these maps from magnetic resonance imaging (MRI) could provide non-invasive molecular…",
       "source": "bioRxiv",
-      "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.772595v1"
+      "published": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773995v1"
     },
     {
       "rank": 2,
-      "title": "π-UltraProt: a multimodal foundation model with run-adaptive rescoring for proteomics mass spectrometry",
-      "summary": "bioRxiv。摘要摘录：Comprehensive, scalable interpretation of tandem mass spectra across diverse tissues, species and acquisition regimes is essential for characterizing proteome diversity and uncovering disease mechanisms. Although public…",
+      "title": "Trapiche: Biome classification of metagenomic datasets using text and taxonomic profiles",
+      "summary": "bioRxiv。摘要摘录：Accurate biome annotation is essential to discover, integrate, and reuse metagenomic datasets, yet this metadata often remains incomplete or inconsistent in public repositories. Tools that infer biomes from microbial…",
       "source": "bioRxiv",
-      "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773531v1"
+      "published": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773876v1"
     },
     {
       "rank": 3,
-      "title": "Graph-based decomposition of natural products into candidate biosynthetic units",
-      "summary": "bioRxiv。摘要摘录：Natural products are often built from recurring biosynthetic units, yet the organisation of these building blocks is not readily apparent from molecular structure alone. Existing molecular representations capture…",
+      "title": "LORIS: learning from non-coding RNA reduces reading frame bias and improves splice-variant prediction",
+      "summary": "bioRxiv。摘要摘录：In protein-coding genes, codon usage creates a three-nucleotide periodicity in coding regions that is largely absent in introns. Many sequence-based splicing predictors are sensitive to this pattern, causing reading…",
       "source": "bioRxiv",
-      "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772264v1"
+      "published": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773968v1"
     },
     {
       "rank": 4,
-      "title": "Acquisition-Robust Change Verification in Longitudinal Brain MRI Using Local Control-Ring Evidence",
-      "summary": "bioRxiv。摘要摘录：Background: Apparent interval changes on serial medical images often reflect acquisition differences rather than true biological progression, leaving local intensity shifts difficult to interpret even after spatial…",
+      "title": "Protein language models do not share a universal latent space geometry",
+      "summary": "bioRxiv。摘要摘录：Protein language models (PLMs) embed proteins as points in high-dimensional latent spaces that serve as input to many protein prediction tasks. However, whether PLMs trained on sequence, structure or both converge on a…",
       "source": "bioRxiv",
-      "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773500v1"
+      "published": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773857v1"
     },
     {
       "rank": 5,
-      "title": "Sub-Angstrom Global and Partial Cryo-EM Fitting and Proteome-Scale Search via FlashVESPER",
-      "summary": "bioRxiv。摘要摘录：At 8 to 20 Angstrom resolution, de novo modeling from cryo electron microscopy (cryo EM) and in situ cryo electron tomography (cryo ET) maps breaks down. Structural interpretation instead relies on rigid-body fitting of…",
+      "title": "Fast and Accurate Peptidome-Wide Prediction of TCR Cross-Reactive HLA-Presented Peptides with SCoPETCR",
+      "summary": "bioRxiv。摘要摘录：T cell receptor (TCR) cross-reactivity presents a major safety challenge for engineered immunotherapies, yet identifying potential off-target peptides remains difficult. Here, we introduce SCoPETCR (Structure-Based…",
       "source": "bioRxiv",
       "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773568v1"
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773932v1"
     },
     {
       "rank": 6,
-      "title": "empiROAR: a next-generation toolkit for biobank-scale genetic studies.",
-      "summary": "bioRxiv。摘要摘录：Large-scale biobanks offer unprecedented opportunities for genetic discovery and therapeutic target identification. However, as their size and diversity increase, so do computational costs. Biobank-scale genome-wide…",
+      "title": "Deep Learning-Driven Multi-Omics Integration for Survival and Drug Response Prediction in Ovarian Cancer",
+      "summary": "bioRxiv。摘要摘录：The complex and heterogeneous molecular landscape of ovarian cancer (OC) continues to limit precise prognosis and personalized treatment selection for patients. Here, we propose an integrative multi-omics framework for…",
       "source": "bioRxiv",
       "published": "2026-12-15",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773385v1"
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772832v1"
     },
     {
       "rank": 7,
-      "title": "Impact of cryopreservation on transcriptome analysis of peripheral blood mononuclear cells",
-      "summary": "Nature 于 2026-12-15 发布。原文见链接。",
-      "source": "Nature",
+      "title": "Compartmentalized proteome constraints pinpoint the Crabtree effect in yeast",
+      "summary": "bioRxiv。摘要摘录：Compartmentalization of cellular functions into membrane-bound organelles is the defining feature of eukaryotic life. Cellular compartments allow incompatible reactions to proceed concurrently, sequester toxic…",
+      "source": "bioRxiv",
       "published": "2026-12-15",
-      "url": "https://www.nature.com/articles/s41598-026-83869-6"
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.771907v1"
     },
     {
       "rank": 8,
-      "title": "Do Natural PETases Exist: A Spatial Investigation of Amino Acids in Natural PET-Hydrolyzing Enzymes",
-      "summary": "bioRxiv。摘要摘录：Increased interest in depolymerization of synthetic polymers under mild conditions has spurred the search for enzymes in nature. Today the most prominent group of enzymes with activity against polyethylene terephthalate…",
+      "title": "FastSD: A wraparound sparse dynamic programming approach for centromere monomeric decomposition",
+      "summary": "bioRxiv。摘要摘录：Centromeric DNA has long been among the most challenging regions of the genome to analyze. Despite the sequence of these regions being important to mitosis and meiosis, centromeres tend to be highly repetitive and…",
       "source": "bioRxiv",
-      "published": "2026-12-14",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773236v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772726v1"
     },
     {
       "rank": 9,
-      "title": "Reconciling AI and X-ray with FoldXPro, repair it first",
-      "summary": "bioRxiv。摘要摘录：Artificial intelligence has revolutionized protein structure prediction, generating models with accuracy approaching that of experimentally determined structures. Here, we show that these models are, paradoxically, too…",
+      "title": "Atom-level attribution of protein mutation scores for folding and binding",
+      "summary": "bioRxiv。摘要摘录：Predicting how amino acid substitutions change folding or binding free energy helps identify protein variants with greater stability or higher affinity. A central challenge is learning how substitutions alter local…",
       "source": "bioRxiv",
-      "published": "2026-12-14",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771872v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772578v1"
     },
     {
       "rank": 10,
-      "title": "Cyc-GBE: Group-Balanced Heterogeneous Ensembling for Cyclic Peptide PAMPA Permeability Prediction",
-      "summary": "bioRxiv。摘要摘录：Introduction/Objective: Large chemical series can dominate training data for cyclic peptide permeability prediction. We developed Cyc-GBE to improve accuracy across structure groups in the parallel artificial membrane…",
+      "title": "DNA methylation landscape during tail regeneration in the garden slug Deroceras laeve",
+      "summary": "bioRxiv。摘要摘录：DNA methylation shapes cell identity during vertebrate development and regeneration, however its role in invertebrates is largely uncharacterized, particularly in Mollusca, a phylum with high regeneration capacity. We…",
       "source": "bioRxiv",
-      "published": "2026-12-14",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773509v1"
+      "published": "2026-12-15",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772690v1"
     }
   ]
 }
