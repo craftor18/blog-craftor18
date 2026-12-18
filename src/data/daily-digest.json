@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "Cross-dataset Consensus and Robustness of Tumour-againstNormal Gene Expression in Three Gynaecological Cancers.",
-      "summary": "bioRxiv。摘要摘录：Abstract Background: Many public gene expression studies of cervical, ovarian and endometrial cancer exist, but how many can answer the tumour-against-normal question, and how far they agree, is rarely reported for all…",
+      "title": "ProteoMaker: proteoform-centric in silico model of bottom-up proteomics data",
+      "summary": "bioRxiv。摘要摘录：Bottom-up mass-spectrometry (MS)-based proteomics identifies and quantifies proteins and their modified forms (proteoforms) in a high-throughput and hypothesis-free manner. It provides deep coverage, but peptide-level…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.773140v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774726v1"
     },
     {
       "rank": 2,
-      "title": "Metabolic Immune Signatures for Progression Risk Stratification in Small Cell Lung Cancer Following Chemoimmunotherapy",
-      "summary": "bioRxiv。摘要摘录：Metabolic heterogeneity in small cell lung cancer (SCLC) may accompany differences in immune recognition. Pathway scoring and consensus clustering of 75 bulk tumor transcriptomes identified two groups (n = 41 and n =…",
+      "title": "Interfacial contacts and scores in iterative pocket-directed peptide design with AstroPep",
+      "summary": "bioRxiv。摘要摘录：Generative models can propose peptide sequences and structures for a chosen pocket on a protein surface. The scores used to rank these designs often summarize interactions across the entire protein-peptide interface.…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.773133v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774492v1"
     },
     {
       "rank": 3,
-      "title": "Prediction of Tendinopathy in Patients with Obesity from Electronic Health Records Using a Bi-Positional Embedding Transformer Encoder",
-      "summary": "bioRxiv。摘要摘录：Deep learning models trained on electronic health records (EHRs) could help anticipate disease before it is diagnosed, but their reported performance depends on how cases and controls are selected, and what they learn…",
+      "title": "Cells are not sentences: rank-based tokenization in single-cell foundation models limits the capture of gene regulation",
+      "summary": "bioRxiv。摘要摘录：Single-cell foundation models (scFMs) learn representations of gene expression by treating cells as sequences of gene tokens, often ordered by expression rank. These models perform competitively in benchmarks of…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.773014v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774671v1"
     },
     {
       "rank": 4,
-      "title": "Auditing molecular transition boundaries on binned disease axes: a benchmark and an application to SEA-AD astrocytes",
-      "summary": "bioRxiv。摘要摘录：Background. A fixed 44-marker astrocyte panel in the SEA-AD middle temporal gyrus returns a molecular transition at CPS 0.207, which we reported as panel-specific. Boundaries of this kind are read routinely off binned…",
+      "title": "Protein language model enables metagenomic-scale reconstruction of viral structural evolution",
+      "summary": "bioRxiv。摘要摘录：Structural phylogenetics promises to resolve deeper evolutionary relationships across the vast, rapidly evolving virosphere, but viral proteins are underrepresented in existing sequence-to-structure inference models. We…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772996v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774483v1"
     },
     {
       "rank": 5,
-      "title": "Enz2Prop: Multitask prediction of enzyme kinetics through residue-atom attention",
-      "summary": "bioRxiv。摘要摘录：Choosing an enzyme for a metabolic pathway requires knowing how rapidly it can convert the intended substrate at the concentration available. An enzyme that turns over a substrate fastest at saturation can lose that…",
+      "title": "Single-cell meta-analysis reveals cell-type-specific transcriptional responses to cardiac injury in zebrafish",
+      "summary": "bioRxiv。摘要摘录：Zebrafish (Danio rerio) regenerate cardiac tissue after injury, yet single-cell findings remain fragmented across independent studies, injury models, and time points. To identify cell-type-resolved injury-response…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772712v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774702v1"
     },
     {
       "rank": 6,
-      "title": "Exploration and development of a solvation-aware paradigm for molecular docking with HydratedDock",
-      "summary": "bioRxiv。摘要摘录：Water molecules mediate protein-ligand recognition, yet most deep learning docking models predict ligand poses without jointly modeling surrounding hydration sites. Recent efforts to incorporate water into co-folding…",
+      "title": "SpaGMD: spatial generalized matrix decomposition denoising improves the reliability of spatially variable gene detection and spatial co-expression module identification",
+      "summary": "bioRxiv。摘要摘录：Spatially variable gene (SVG) detection methods often disagree. We hypothesize that spatially correlated noise is a major cause. Denoising, common in other analyses, rarely targets SVG detection. We propose SpaGMD, a…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772941v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774667v1"
     },
     {
       "rank": 7,
-      "title": "Spacelab: Scalable cloud native data visualization to enable sharing of large spatial transcriptomics data collections",
-      "summary": "bioRxiv。摘要摘录：Motivation: Large-scale studies of spatial transcriptomics and proteomics datasets are becoming more common, unlocking new insights into the organization of tissues in real spatial context. However, few spatial biology…",
+      "title": "Multivariable Risk Scores and Digital-Twin Cohorts for Animal Welfare",
+      "summary": "bioRxiv。摘要摘录：Humane endpoint decisions aim to minimize animal suffering while supporting robust preclinical science. However, methods for identifying early predictors of humane endpoints are rarely compared. We juxtaposed a…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772731v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774185v1"
     },
     {
       "rank": 8,
-      "title": "BananaSeg: training-free organelle segmentation in electron microscopy with a generative image model",
-      "summary": "bioRxiv。摘要摘录：Given organelle names and a sample description, a general-purpose generative image model segmented mitochondria, endoplasmic reticulum (ER) and nuclei in electron microscopy without training, comparably to networks…",
+      "title": "Genomint-GKG Fungus Edition: an integrative omics system built on a GFA Knowledge Graph to explore the diversity of whole annotated pangenomes",
+      "summary": "bioRxiv。摘要摘录：The construction of pangenome graphs has become a common practice, yet their use in biological research remains challenging. Each physical assembly is annotated with its own coordinates, and there is no standard format…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774033v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774339v1"
     },
     {
       "rank": 9,
-      "title": "Symmetry and evolvability: Insertion tolerance in the Rossmann fold evolution",
-      "summary": "bioRxiv。摘要摘录：Symmetry is a recurring feature of the protein universe, found both within protein domains and in multimeric protein complexes. While the benefits of maintaining internal symmetry within a protein domain have been…",
+      "title": "G-quadruplex-forming potential at repetitive and recombination-associated loci in Leishmania",
+      "summary": "bioRxiv。摘要摘录：Repetitive DNA contributes to the genomic plasticity of Leishmania, but the sequence features shaping its evolution remain poorly understood. Here, we integrated sequence prediction, published G4-seq and replication…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.773771v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774740v1"
     },
     {
       "rank": 10,
-      "title": "PhantEM: benchmark pairs for denoising volumetric electron microscopy",
-      "summary": "bioRxiv。摘要摘录：Image data acquired with volumetric electron microscopy methods like cryo-electron tomography (cryo-ET) or focused ion beam scanning electron microscopy (FIB-SEM) are noisy. In order to view or process (e.g., segment)…",
+      "title": "Bridging protein and nucleic-acid pockets for structure-based small-molecule design",
+      "summary": "bioRxiv。摘要摘录：Deep learning methods for structure-based ligand generation are less developed for nucleic acids than for proteins. The scarcity of nucleic-acid-ligand complex structures limits model training, and protein-specific…",
       "source": "bioRxiv",
-      "published": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774264v1"
+      "published": "2026-12-17",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774698v1"
     }
   ]
 }
