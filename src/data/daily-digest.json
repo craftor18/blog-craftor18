@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "ProteoMaker: proteoform-centric in silico model of bottom-up proteomics data",
-      "summary": "bioRxiv。摘要摘录：Bottom-up mass-spectrometry (MS)-based proteomics identifies and quantifies proteins and their modified forms (proteoforms) in a high-throughput and hypothesis-free manner. It provides deep coverage, but peptide-level…",
+      "title": "Characterization of Rare Germline Variants in Brazilian Cancer Cohorts Using AI-Based Analysis Tools",
+      "summary": "bioRxiv。摘要摘录：Genetic variant analysis and pathogenicity prediction are fundamental to precision medicine and oncology, guiding cancer diagnosis and treatment strategies. However, established databases and prediction tools often lack…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774726v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773425v1"
     },
     {
       "rank": 2,
-      "title": "Interfacial contacts and scores in iterative pocket-directed peptide design with AstroPep",
-      "summary": "bioRxiv。摘要摘录：Generative models can propose peptide sequences and structures for a chosen pocket on a protein surface. The scores used to rank these designs often summarize interactions across the entire protein-peptide interface.…",
+      "title": "Cell knowledge curation via agent swarms",
+      "summary": "bioRxiv。摘要摘录：Knowledge of how molecules interact within cells is scattered across the scientific literature. Molecular interaction networks aggregate this knowledge into coherent maps of how cells work. Analyses of omics data use…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774492v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773372v1"
     },
     {
       "rank": 3,
-      "title": "Cells are not sentences: rank-based tokenization in single-cell foundation models limits the capture of gene regulation",
-      "summary": "bioRxiv。摘要摘录：Single-cell foundation models (scFMs) learn representations of gene expression by treating cells as sequences of gene tokens, often ordered by expression rank. These models perform competitively in benchmarks of…",
+      "title": "Probabilistic inference of high-magnification single-cell images for liquid biopsy microscopy with generative conditional flow matching",
+      "summary": "bioRxiv。摘要摘录：High-throughput immunofluorescence imaging enables scalable analysis of rare circulating cells but lacks the spatial detail and operator-optimized acquisition of human-customized high-magnification imaging. We developed…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774671v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.775012v1"
     },
     {
       "rank": 4,
-      "title": "Protein language model enables metagenomic-scale reconstruction of viral structural evolution",
-      "summary": "bioRxiv。摘要摘录：Structural phylogenetics promises to resolve deeper evolutionary relationships across the vast, rapidly evolving virosphere, but viral proteins are underrepresented in existing sequence-to-structure inference models. We…",
+      "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
+      "summary": "bioRxiv。摘要摘录：Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774483v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1"
     },
     {
       "rank": 5,
-      "title": "Single-cell meta-analysis reveals cell-type-specific transcriptional responses to cardiac injury in zebrafish",
-      "summary": "bioRxiv。摘要摘录：Zebrafish (Danio rerio) regenerate cardiac tissue after injury, yet single-cell findings remain fragmented across independent studies, injury models, and time points. To identify cell-type-resolved injury-response…",
+      "title": "Reference genome based benchmark of functional annotation tools for prokaryotes and eukaryotes",
+      "summary": "bioRxiv。摘要摘录：Abstract Background Functional annotation is the cornerstone of bioinformatics, and several pipelines are available to annotate prokaryotic and eukaryotic genomes. Nevertheless, no benchmarking effort has specifically…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774702v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.772635v1"
     },
     {
       "rank": 6,
-      "title": "SpaGMD: spatial generalized matrix decomposition denoising improves the reliability of spatially variable gene detection and spatial co-expression module identification",
-      "summary": "bioRxiv。摘要摘录：Spatially variable gene (SVG) detection methods often disagree. We hypothesize that spatially correlated noise is a major cause. Denoising, common in other analyses, rarely targets SVG detection. We propose SpaGMD, a…",
+      "title": "AR-STR: Transformer-amortized DNA mixture analysis enables fast, large-scale mixture-to-mixture search",
+      "summary": "bioRxiv。摘要摘录：Weighing DNA evidence and linking cases rely on likelihood ratios (LRs), which for mixtures require inferring contributor profiles. Existing probabilistic genotyping systems fit each profile iteratively for every number…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774667v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775090v1"
     },
     {
       "rank": 7,
-      "title": "Multivariable Risk Scores and Digital-Twin Cohorts for Animal Welfare",
-      "summary": "bioRxiv。摘要摘录：Humane endpoint decisions aim to minimize animal suffering while supporting robust preclinical science. However, methods for identifying early predictors of humane endpoints are rarely compared. We juxtaposed a…",
+      "title": "Patient-specific prediction of glioblastoma recurrence networks with a variational graph autoencoder",
+      "summary": "bioRxiv。摘要摘录：Glioblastoma (GBM) protein-protein interaction networks undergo many biological changes in the transition from primary tumor to recurrence. Predicting the recurrence protein-protein interaction network from a patient's…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774185v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773291v1"
     },
     {
       "rank": 8,
-      "title": "Genomint-GKG Fungus Edition: an integrative omics system built on a GFA Knowledge Graph to explore the diversity of whole annotated pangenomes",
-      "summary": "bioRxiv。摘要摘录：The construction of pangenome graphs has become a common practice, yet their use in biological research remains challenging. Each physical assembly is annotated with its own coordinates, and there is no standard format…",
+      "title": "CoMMpass Explorer enables multiple myeloma patient cohort comparison using integrated clinical, genomic, and gene expression resources",
+      "summary": "bioRxiv。摘要摘录：Multiple myeloma (MM) is an adult blood cancer with a five-year overall survival rate of 63.7%. The Multiple Myeloma Research Foundation's CoMMpass study followed 1143 patients over 8 years, characterizing the clinical,…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774339v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774253v1"
     },
     {
       "rank": 9,
-      "title": "G-quadruplex-forming potential at repetitive and recombination-associated loci in Leishmania",
-      "summary": "bioRxiv。摘要摘录：Repetitive DNA contributes to the genomic plasticity of Leishmania, but the sequence features shaping its evolution remain poorly understood. Here, we integrated sequence prediction, published G4-seq and replication…",
+      "title": "ROOTS: Reasoning Over Ontological Triples for Summarization of Entity-based Curation Activity for the Comparative Toxicogenomics Database",
+      "summary": "bioRxiv。摘要摘录：Objective: To assist biomedical researchers and practitioners who rely on the Comparative Toxicogenomics Database (CTD) to explore specific chemicals, genes, phenotypes, and diseases for their individual use cases,…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774740v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.772282v1"
     },
     {
       "rank": 10,
-      "title": "Bridging protein and nucleic-acid pockets for structure-based small-molecule design",
-      "summary": "bioRxiv。摘要摘录：Deep learning methods for structure-based ligand generation are less developed for nucleic acids than for proteins. The scarcity of nucleic-acid-ligand complex structures limits model training, and protein-specific…",
+      "title": "CytoNucs: Hierarchical Instance Segmentation in 2D and 3D with StarDist-Guided Mask Refinement",
+      "summary": "bioRxiv。摘要摘录：Many objects in biomedical images form hierarchies: nuclei belong to cells, nucleoli to nuclei, and lesions to organs. Quantitative analysis requires both instance masks and the links between related objects. We present…",
       "source": "bioRxiv",
-      "published": "2026-12-17",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774698v1"
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.771006v1"
     }
   ]
 }
