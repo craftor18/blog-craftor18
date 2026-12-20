@@ -1,11 +1,43 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
+      "title": "Protein Complex Jigsaw: exact counting and evidence-based weighting of protein complex assembly pathways",
+      "summary": "bioRxiv。摘要摘录：Protein complexes can assemble by alternative pathways, and the evidence about the order conflicts. Results: Protein Complex Jigsaw (PCJ) separates what the evidence allows from what a weighting makes likely. From a…",
+      "source": "bioRxiv",
+      "published": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773791v1"
+    },
+    {
+      "rank": 2,
+      "title": "DeepGeneFinder: a fast, accurate gene caller for prokaryotes and metagenomes",
+      "summary": "bioRxiv。摘要摘录：Identifying protein-coding genes in DNA is a key step in analyzing prokaryotic genomes and metagenomes. As sequencing expands, accurate, high-throughput gene prediction becomes increasingly important. We present…",
+      "source": "bioRxiv",
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773494v1"
+    },
+    {
+      "rank": 3,
+      "title": "Rapid and robust pairwise genome alignment with high sensitivity",
+      "summary": "bioRxiv。摘要摘录：Pairwise whole-genome alignments are fundamental for comparative genomics, but generating sensitive, high-quality alignments at scale remains computationally demanding. Here, we present hspZ, a GPU engine for the…",
+      "source": "bioRxiv",
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773488v1"
+    },
+    {
+      "rank": 4,
+      "title": "IterFold-v0.8: Accurate Biomolecular Interaction Prediction for Protein Design and Virtual Cell Modeling",
+      "summary": "bioRxiv。摘要摘录：Protein design and the assembly of cellular machines both depend on the geometry of binding interfaces, yet predicting this geometry accurately from sequence remains challenging. Here we introduce IterFold-v0.8, a…",
+      "source": "bioRxiv",
+      "published": "2026-12-18",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.769985v1"
+    },
+    {
+      "rank": 5,
       "title": "Characterization of Rare Germline Variants in Brazilian Cancer Cohorts Using AI-Based Analysis Tools",
       "summary": "bioRxiv。摘要摘录：Genetic variant analysis and pathogenicity prediction are fundamental to precision medicine and oncology, guiding cancer diagnosis and treatment strategies. However, established databases and prediction tools often lack…",
       "source": "bioRxiv",
@@ -13,7 +45,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773425v1"
     },
     {
-      "rank": 2,
+      "rank": 6,
       "title": "Cell knowledge curation via agent swarms",
       "summary": "bioRxiv。摘要摘录：Knowledge of how molecules interact within cells is scattered across the scientific literature. Molecular interaction networks aggregate this knowledge into coherent maps of how cells work. Analyses of omics data use…",
       "source": "bioRxiv",
@@ -21,7 +53,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773372v1"
     },
     {
-      "rank": 3,
+      "rank": 7,
       "title": "Probabilistic inference of high-magnification single-cell images for liquid biopsy microscopy with generative conditional flow matching",
       "summary": "bioRxiv。摘要摘录：High-throughput immunofluorescence imaging enables scalable analysis of rare circulating cells but lacks the spatial detail and operator-optimized acquisition of human-customized high-magnification imaging. We developed…",
       "source": "bioRxiv",
@@ -29,7 +61,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.775012v1"
     },
     {
-      "rank": 4,
+      "rank": 8,
       "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
       "summary": "bioRxiv。摘要摘录：Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress…",
       "source": "bioRxiv",
@@ -37,7 +69,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1"
     },
     {
-      "rank": 5,
+      "rank": 9,
       "title": "Reference genome based benchmark of functional annotation tools for prokaryotes and eukaryotes",
       "summary": "bioRxiv。摘要摘录：Abstract Background Functional annotation is the cornerstone of bioinformatics, and several pipelines are available to annotate prokaryotic and eukaryotic genomes. Nevertheless, no benchmarking effort has specifically…",
       "source": "bioRxiv",
@@ -45,44 +77,12 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.772635v1"
     },
     {
-      "rank": 6,
+      "rank": 10,
       "title": "AR-STR: Transformer-amortized DNA mixture analysis enables fast, large-scale mixture-to-mixture search",
       "summary": "bioRxiv。摘要摘录：Weighing DNA evidence and linking cases rely on likelihood ratios (LRs), which for mixtures require inferring contributor profiles. Existing probabilistic genotyping systems fit each profile iteratively for every number…",
       "source": "bioRxiv",
       "published": "2026-12-18",
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775090v1"
-    },
-    {
-      "rank": 7,
-      "title": "Patient-specific prediction of glioblastoma recurrence networks with a variational graph autoencoder",
-      "summary": "bioRxiv。摘要摘录：Glioblastoma (GBM) protein-protein interaction networks undergo many biological changes in the transition from primary tumor to recurrence. Predicting the recurrence protein-protein interaction network from a patient's…",
-      "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773291v1"
-    },
-    {
-      "rank": 8,
-      "title": "CoMMpass Explorer enables multiple myeloma patient cohort comparison using integrated clinical, genomic, and gene expression resources",
-      "summary": "bioRxiv。摘要摘录：Multiple myeloma (MM) is an adult blood cancer with a five-year overall survival rate of 63.7%. The Multiple Myeloma Research Foundation's CoMMpass study followed 1143 patients over 8 years, characterizing the clinical,…",
-      "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774253v1"
-    },
-    {
-      "rank": 9,
-      "title": "ROOTS: Reasoning Over Ontological Triples for Summarization of Entity-based Curation Activity for the Comparative Toxicogenomics Database",
-      "summary": "bioRxiv。摘要摘录：Objective: To assist biomedical researchers and practitioners who rely on the Comparative Toxicogenomics Database (CTD) to explore specific chemicals, genes, phenotypes, and diseases for their individual use cases,…",
-      "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.772282v1"
-    },
-    {
-      "rank": 10,
-      "title": "CytoNucs: Hierarchical Instance Segmentation in 2D and 3D with StarDist-Guided Mask Refinement",
-      "summary": "bioRxiv。摘要摘录：Many objects in biomedical images form hierarchies: nuclei belong to cells, nucleoli to nuclei, and lesions to organs. Quantitative analysis requires both instance masks and the links between related objects. We present…",
-      "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.771006v1"
     }
   ]
 }
