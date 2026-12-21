@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "Protein Complex Jigsaw: exact counting and evidence-based weighting of protein complex assembly pathways",
-      "summary": "bioRxiv。摘要摘录：Protein complexes can assemble by alternative pathways, and the evidence about the order conflicts. Results: Protein Complex Jigsaw (PCJ) separates what the evidence allows from what a weighting makes likely. From a…",
+      "title": "Fine-tuning a nanopore variant caller for the haploid rice blast fungus Pyricularia oryzae: label quality decides indel accuracy",
+      "summary": "bioRxiv。摘要摘录：Background. Portable nanopore sequencing could bring genotyping of the rice blast fungus Pyricularia oryzae to the field, but variant callers such as Clair3 ship human or bacterial models; none exists for a haploid…",
       "source": "bioRxiv",
-      "published": "2026-12-19",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773791v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773510v1"
     },
     {
       "rank": 2,
-      "title": "DeepGeneFinder: a fast, accurate gene caller for prokaryotes and metagenomes",
-      "summary": "bioRxiv。摘要摘录：Identifying protein-coding genes in DNA is a key step in analyzing prokaryotic genomes and metagenomes. As sequencing expands, accurate, high-throughput gene prediction becomes increasingly important. We present…",
+      "title": "MADDIE: A human-supervised language model workflow aids analysis and biological interpretation of untargeted metabolomics experiments",
+      "summary": "bioRxiv。摘要摘录：Untargeted metabolomics can reveal rich biology, but the complexity of analysis, annotation, and interpretation keeps it out of reach for non-experts. We created a human-supervised large language model skill that…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773494v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773540v1"
     },
     {
       "rank": 3,
-      "title": "Rapid and robust pairwise genome alignment with high sensitivity",
-      "summary": "bioRxiv。摘要摘录：Pairwise whole-genome alignments are fundamental for comparative genomics, but generating sensitive, high-quality alignments at scale remains computationally demanding. Here, we present hspZ, a GPU engine for the…",
+      "title": "Integration of thermodynamic descriptors into quantitative structure-property relationship models for aqueous solubility prediction in drug discovery",
+      "summary": "bioRxiv。摘要摘录：Aqueous solubility is a critical physicochemical property in drug candidate selection and formulation development. This study evaluated quantitative structure-property relationship (QSPR) models and thermodynamic…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773488v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773172v1"
     },
     {
       "rank": 4,
-      "title": "IterFold-v0.8: Accurate Biomolecular Interaction Prediction for Protein Design and Virtual Cell Modeling",
-      "summary": "bioRxiv。摘要摘录：Protein design and the assembly of cellular machines both depend on the geometry of binding interfaces, yet predicting this geometry accurately from sequence remains challenging. Here we introduce IterFold-v0.8, a…",
+      "title": "A learnable generalization of pseudobulking for single-cell RNA-seq",
+      "summary": "bioRxiv。摘要摘录：Single-cell RNA sequencing (scRNA-seq) profiles describe the transcriptomic states of individual cells. Comparing these states reveals differences in transcriptional programs, which shows how cells behave, become…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.769985v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773755v1"
     },
     {
       "rank": 5,
-      "title": "Characterization of Rare Germline Variants in Brazilian Cancer Cohorts Using AI-Based Analysis Tools",
-      "summary": "bioRxiv。摘要摘录：Genetic variant analysis and pathogenicity prediction are fundamental to precision medicine and oncology, guiding cancer diagnosis and treatment strategies. However, established databases and prediction tools often lack…",
+      "title": "Pangenome-guided genotyping of structural variants from long reads with SVTP",
+      "summary": "bioRxiv。摘要摘录：Accurate structural variant (SV) genotyping is essential for using discovered variants in population and trait analyses. At repetitive and structurally complex loci, ambiguous or reference-biased sequencing evidence…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773425v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773774v1"
     },
     {
       "rank": 6,
-      "title": "Cell knowledge curation via agent swarms",
-      "summary": "bioRxiv。摘要摘录：Knowledge of how molecules interact within cells is scattered across the scientific literature. Molecular interaction networks aggregate this knowledge into coherent maps of how cells work. Analyses of omics data use…",
+      "title": "KSSDstrain links genome typing to lineage tracking through phylogenetic placement",
+      "summary": "bioRxiv。摘要摘录：KSSDstrain uses sequence sketches to place genomes on a reference tree. Each placement defines a type that can be grouped with others without reprocessing genomes. We built references for 330 bacterial species. Across…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773372v1"
+      "published": "2026-12-20",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.774067v1"
     },
     {
       "rank": 7,
-      "title": "Probabilistic inference of high-magnification single-cell images for liquid biopsy microscopy with generative conditional flow matching",
-      "summary": "bioRxiv。摘要摘录：High-throughput immunofluorescence imaging enables scalable analysis of rare circulating cells but lacks the spatial detail and operator-optimized acquisition of human-customized high-magnification imaging. We developed…",
+      "title": "Gene Regulatory Network Simulations and Benchmarking with GeneSPIDER2",
+      "summary": "bioRxiv。摘要摘录：Gene regulatory networks (GRNs) represent the complex interactions between genes and their regulatory elements, forming the foundation of cellular function and behavior. Accurate inference of GRNs from gene expression…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.775012v1"
+      "published": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773499v1"
     },
     {
       "rank": 8,
-      "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
-      "summary": "bioRxiv。摘要摘录：Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress…",
+      "title": "CORE-QTL: A Statistical Framework for Single-cell Co-expression QTL Mapping",
+      "summary": "bioRxiv。摘要摘录：Increasing evidence suggests that genetic variants identified through genome-wide association studies (GWAS) influence disease risk by altering gene networks in specific cell types. Single-cell RNA-seq (scRNA-seq)…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1"
+      "published": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775034v1"
     },
     {
       "rank": 9,
-      "title": "Reference genome based benchmark of functional annotation tools for prokaryotes and eukaryotes",
-      "summary": "bioRxiv。摘要摘录：Abstract Background Functional annotation is the cornerstone of bioinformatics, and several pipelines are available to annotate prokaryotic and eukaryotic genomes. Nevertheless, no benchmarking effort has specifically…",
+      "title": "Integrative transcriptomic and microRNA analysis of a conserved host ER stress module in Zika and dengue virus infection",
+      "summary": "bioRxiv。摘要摘录：Conserved host responses to Zika virus (ZIKV) and dengue virus (DENV) may inform host-target prioritization, yet cross-virus reproducibility and upstream regulation remain uncertain. We reanalyzed virus-inclusive…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.772635v1"
+      "published": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774074v1"
     },
     {
       "rank": 10,
-      "title": "AR-STR: Transformer-amortized DNA mixture analysis enables fast, large-scale mixture-to-mixture search",
-      "summary": "bioRxiv。摘要摘录：Weighing DNA evidence and linking cases rely on likelihood ratios (LRs), which for mixtures require inferring contributor profiles. Existing probabilistic genotyping systems fit each profile iteratively for every number…",
+      "title": "RFviewJS: an all-in-one library for RNA secondary structure interactive drawing with chemical probing and covariation annotations",
+      "summary": "bioRxiv。摘要摘录：RNA secondary structure visualization is essential for analyzing and communicating structural RNA biology. Existing tools are often limited in their capabilities, such as support for covariation data and large alignment…",
       "source": "bioRxiv",
-      "published": "2026-12-18",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775090v1"
+      "published": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.773945v1"
     }
   ]
 }
