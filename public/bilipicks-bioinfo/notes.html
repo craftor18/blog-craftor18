@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f5fa">
+<meta name="description" content="零基础生信三部曲 · 文字知识版：单细胞转录组、虚拟细胞、肿瘤突变签名 6 关讲义，每个公式都有逐符号白话拆解、生活类比和小数字手算例题。">
+<title>文字知识版 · 零基础生信三部曲</title>
+<script>try{if(localStorage.getItem('bilipicks_bioinfo_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f1f5fa; --surface:#fff; --soft:#e8eef6; --line:#d9e2ee;
+  --ink:#152033; --muted:#5b6880;
+  --accent:#0a76bd; --on-accent:#fff; --sun:#ffc531; --ok:#0f9457; --warn:#9a5b00;
+  --shadow:0 1px 2px rgba(21,32,51,.06),0 8px 24px rgba(21,32,51,.07);
+  --top-h:56px;
+  --font:ui-rounded,"SF Pro Rounded","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --c1:#0a76bd; --c2:#7c5cff; --c3:#e0701a; --c4:#0f9457;
+  --fig-bg:#fbfdff; --fig-ink:#152033; --fig-muted:#5b6880; --fig-line:#c9d5e5;
+}
+:root.dark{
+  color-scheme:dark;
+  --bg:#0e131b; --surface:#171f2b; --soft:#212b3a; --line:#2c3849;
+  --ink:#eef3f9; --muted:#9aa7ba;
+  --accent:#4eb5ef; --on-accent:#06243a; --ok:#35c986; --warn:#f0b24a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --c1:#4eb5ef; --c2:#a892ff; --c3:#f3a35a; --c4:#35c986;
+  --fig-bg:#121925; --fig-ink:#eef3f9; --fig-muted:#9aa7ba; --fig-line:#3a485c;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--top-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--font);-webkit-tap-highlight-color:transparent}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid color-mix(in oklab,var(--accent) 60%,transparent);outline-offset:2px;border-radius:8px}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:50;height:var(--top-h);display:flex;align-items:center;gap:12px;padding:0 20px;background:color-mix(in oklab,var(--surface) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:15px}
+.logo small{font-weight:700;color:var(--muted);font-size:13px}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{padding:7px 14px;border-radius:999px;color:var(--muted);font-weight:700;font-size:14.5px;white-space:nowrap}
+.top nav{gap:6px}
+.logo{flex:none}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:19px;flex:none}
+.icon-btn:hover{background:var(--soft);color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .1s linear}
+
+/* 布局 */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:24px 20px 80px}
+.toc{position:sticky;top:calc(var(--top-h) + 20px);align-self:start;max-height:calc(100dvh - var(--top-h) - 40px);overflow:auto;font-size:14px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 8px 10px}
+.toc a{display:block;padding:6px 10px;border-radius:9px;color:var(--muted);line-height:1.5}
+.toc a.lv{margin-top:10px;font-weight:800;color:var(--ink);font-size:14px}
+.toc a.sub{padding:4px 10px 4px 24px;font-size:13px;position:relative}
+.toc a.sub::before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:2px solid var(--line)}
+.toc a.sub.on::before{border-left-color:var(--accent)}
+.toc a:hover{color:var(--ink);background:var(--soft)}
+.toc a.on{color:var(--accent);background:color-mix(in oklab,var(--accent) 12%,var(--surface));font-weight:700}
+.mtoc{display:none}
+article{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 40px 44px;box-shadow:var(--shadow)}
+
+/* 正文 */
+.kicker{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+article > h1{font-size:32px;line-height:1.3;margin:6px 0 12px;font-weight:900}
+.lead{color:var(--muted);font-size:16.5px}
+.howto{margin:18px 0 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.howto div{padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.6}
+.howto b{display:block;margin-bottom:2px}
+section.level{margin-top:48px;padding-top:28px;border-top:2px dashed var(--line)}
+h2{font-size:26px;line-height:1.35;margin:0 0 10px;font-weight:900;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .no{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in oklab,var(--h,var(--accent)) 16%,var(--surface));color:color-mix(in oklab,var(--h,var(--accent)) 70%,var(--ink));white-space:nowrap}
+h3{font-size:20px;margin:34px 0 8px;font-weight:800;line-height:1.4}
+h4{font-size:17px;margin:22px 0 6px;font-weight:800}
+p{margin:10px 0}
+ul,ol{margin:8px 0 12px;padding-left:1.4em}
+li{margin:4px 0}
+strong{font-weight:800}
+code{font-family:var(--mono);font-size:.9em;padding:1px 6px;border-radius:6px;background:var(--soft)}
+.goal{padding:12px 16px;border-radius:14px;border-left:4px solid var(--h,var(--accent));background:color-mix(in oklab,var(--h,var(--accent)) 8%,var(--bg))}
+
+/* 公式 */
+.math-block{overflow-x:auto;overflow-y:hidden;margin:14px 0;padding:10px 14px;border-radius:14px;background:color-mix(in oklab,var(--soft) 60%,var(--surface));border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.math-block .katex-display{margin:4px 0}
+.katex{font-size:1.08em}
+.katex-display > .katex{white-space:nowrap}
+
+/* 白话拆解 */
+.explain{margin:14px 0 18px;padding:14px 18px;border-radius:16px;background:color-mix(in oklab,var(--ok) 7%,var(--surface));border:1px solid color-mix(in oklab,var(--ok) 30%,var(--line))}
+.explain .t{font-weight:900;color:var(--ok);margin-bottom:4px}
+.explain ul{margin:4px 0}
+.explain li b:first-child{color:var(--ink)}
+.toy{margin:14px 0 18px;padding:14px 18px;border-radius:16px;background:color-mix(in oklab,var(--sun) 10%,var(--surface));border:1px solid color-mix(in oklab,var(--sun) 45%,var(--line))}
+.toy .t{font-weight:900;color:var(--warn);margin-bottom:4px}
+.analogy{margin:12px 0;padding:10px 16px;border-radius:14px;background:color-mix(in oklab,var(--c2) 8%,var(--surface));border:1px dashed color-mix(in oklab,var(--c2) 45%,var(--line))}
+
+/* 表格 */
+.tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:800;white-space:nowrap}
+td:first-child{min-width:5.5em}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 9px}}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 图 */
+figure{margin:18px 0 20px;padding:14px;border-radius:16px;background:var(--fig-bg);border:1px solid var(--line)}
+figure svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto;font-family:var(--font)}
+figcaption{margin-top:8px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* 速查卡片 */
+.card{margin:26px 0 8px;padding:18px 20px;border-radius:18px;border:2px solid color-mix(in oklab,var(--h,var(--accent)) 35%,var(--line));background:color-mix(in oklab,var(--h,var(--accent)) 5%,var(--surface))}
+.card h3{margin:0 0 6px}
+.card details{margin:6px 0 10px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.card summary{cursor:pointer;font-weight:700}
+.card ol.quiz{margin-top:6px}
+.watch-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:800}
+.footer-note{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media(max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:14px 12px 60px;gap:12px}
+  .toc{display:none}
+  .mtoc{display:block;position:sticky;top:var(--top-h);z-index:30}
+  .mtoc details{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  .mtoc summary{cursor:pointer;padding:10px 14px;font-weight:800}
+  .mtoc .inner{max-height:60dvh;overflow:auto;padding:0 8px 10px}
+  .mtoc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted)}
+  .mtoc a.sub{padding-left:22px;font-size:14px}
+  article{padding:22px 16px 30px;border-radius:16px}
+  article > h1{font-size:26px}
+  h2{font-size:22px}
+  h3{font-size:18.5px}
+  .howto{grid-template-columns:1fr}
+  .top{padding:0 12px;gap:6px}
+  .top nav a{padding:6px 8px;font-size:13.5px}
+  .logo small{display:none}
+}
+@media(max-width:420px){.logo .logo-t{display:none}.top nav a{padding:6px 9px}}
+@media print{.top,.toc,.mtoc,.progress{display:none}.layout{display:block}article{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="回到视频版首页"><span class="mark">📖</span><span class="logo-t">BiliPicks</span><small>文字知识版</small></a>
+  <nav aria-label="版本切换">
+    <a href="./">🎬 视频版</a>
+    <a href="./math.html">📐 数学补课</a>
+    <a href="./tv.html">📺 电视版</a>
+    <a href="../">← 返回博客</a>
+  </nav>
+  <button type="button" class="icon-btn" id="btn-theme" aria-label="切换深色模式" title="切换深色 / 浅色"></button>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout">
+  <nav class="mtoc" aria-label="目录">
+    <details id="mtoc"><summary>📑 目录（点开跳转）</summary><div class="inner" id="mtoc-list"></div></details>
+  </nav>
+  <aside class="toc" aria-label="目录"><b>目录</b><div id="toc-list"></div></aside>
+
+  <article id="content">
+    <p class="kicker">零基础生信三部曲 · 单细胞 · 虚拟细胞 · 肿瘤突变签名</p>
+    <h1 id="intro">文字知识版：把公式翻译成大白话</h1>
+    <p class="lead">这一页是视频版的配套文字讲义，按同样的 6 关编排。算法部分是重点：每个核心公式都会逐个符号翻译成生活化的语言，配上直觉解释，很多地方还给一个 30 秒能手算核对的小数字例子。数学基础不好也没关系，看懂「输入是什么、算法想干什么、输出怎么读」就算过关。</p>
+    <div class="howto">
+      <div><b>🗣 白话拆解</b>绿色框：逐符号解释、为什么这么写、常见误区和一句话记忆。</div>
+      <div><b>🧮 小数字例题</b>黄色框：用很小的数字手算一遍公式，可以拿计算器核对。</div>
+      <div><b>🎨 示意图</b>蓝色、紫色框图：把流程和矩阵画出来，先看图再看公式。</div>
+    </div>
+    <p>想先看视频再读文字，或读完文字再去看视频都可以：每关最后都有回到<a href="./#path">视频版对应关卡</a>的入口。</p>
+
+    <!-- ======================= 第 1 关 ======================= -->
+    <section class="level" id="lv1" style="--h:var(--c1)">
+      <h2><span class="no">第 1 关</span>单细胞转录组 · 实验与原理</h2>
+      <p class="goal"><strong>本关目标：</strong>弄明白单细胞测序怎么把细胞一个个分开、给每个细胞和每条 RNA 贴上「标签」，以及最后得到的那张「基因 × 细胞」大表是怎么来的、怎么判断质量。</p>
+
+      <h3 id="lv1-1">1.1 Bulk 测序 vs 单细胞测序：果昔 vs 水果拼盘</h3>
+      <p><strong>转录组</strong>指一个细胞里所有正在被「抄写」出来的 RNA。RNA 是基因的「工作副本」：一个基因被抄写得越多，说明这个基因此刻越活跃（表达量越高）。测转录组，就是数一数每个基因有多少份 RNA。</p>
+      <p><strong>Bulk（整体）测序</strong>把成千上万个细胞打碎混在一起测，得到的是「平均值」。<strong>单细胞测序（scRNA-seq）</strong>先把细胞分开，再分别测每个细胞。</p>
+      <div class="analogy">🥤 <strong>类比：</strong>Bulk 像把一盘水果（苹果、香蕉、草莓）打成一杯果昔，只能尝出「平均味道」；单细胞像把水果一个个摆在盘子里，能看出每个水果各自是什么。肿瘤、免疫这类组织里细胞种类很多，平均值会把少数但关键的细胞「淹没」。</div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Bulk RNA-seq</th><th>单细胞 RNA-seq</th></tr></thead>
+        <tbody>
+          <tr><td>测的对象</td><td>很多细胞混在一起</td><td>每个细胞单独测</td></tr>
+          <tr><td>得到的结果</td><td>每个基因一个平均值</td><td>每个基因在每个细胞里的数值</td></tr>
+          <tr><td>能回答</td><td>两组样本整体有什么不同</td><td>有哪些细胞类型、各自比例、稀有细胞、细胞状态变化</td></tr>
+          <tr><td>代价</td><td>便宜、数据干净</td><td>更贵、数据更稀疏、噪声更大</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="lv1-2">1.2 10x Genomics 液滴微流控：GEMs、Cell Barcode、UMI、Poly-dT</h3>
+      <p>目前最常用的单细胞平台是 <strong>10x Genomics Chromium</strong>。它的核心思路是：用油把每个细胞包进一个小水滴里，让每个水滴变成一个「独立的小试管」。</p>
+      <figure>
+        <svg viewBox="0 0 860 330" role="img" aria-label="10x Genomics 液滴微流控示意图">
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fig-muted)"/></marker></defs>
+          <!-- inputs -->
+          <rect x="10" y="30" width="150" height="50" rx="12" fill="none" stroke="var(--c1)" stroke-width="2"/>
+          <text x="85" y="52" text-anchor="middle" font-size="15" fill="var(--fig-ink)">细胞悬液</text>
+          <text x="85" y="71" text-anchor="middle" font-size="12" fill="var(--fig-muted)">一个个分散的细胞</text>
+          <rect x="10" y="140" width="150" height="50" rx="12" fill="none" stroke="var(--c2)" stroke-width="2"/>
+          <text x="85" y="162" text-anchor="middle" font-size="15" fill="var(--fig-ink)">凝胶珠（Gel Bead）</text>
+          <text x="85" y="181" text-anchor="middle" font-size="12" fill="var(--fig-muted)">带条形码的引物</text>
+          <rect x="10" y="250" width="150" height="50" rx="12" fill="none" stroke="var(--c3)" stroke-width="2"/>
+          <text x="85" y="280" text-anchor="middle" font-size="15" fill="var(--fig-ink)">油</text>
+          <!-- junction -->
+          <path d="M160 55 H250 V150" fill="none" stroke="var(--fig-line)" stroke-width="10"/>
+          <path d="M160 165 H250" fill="none" stroke="var(--fig-line)" stroke-width="10"/>
+          <path d="M160 275 H250 V180" fill="none" stroke="var(--fig-line)" stroke-width="10"/>
+          <circle cx="250" cy="165" r="16" fill="var(--surface)" stroke="var(--fig-muted)" stroke-width="2"/>
+          <text x="250" y="215" text-anchor="middle" font-size="12" fill="var(--fig-muted)">十字交叉口</text>
+          <path d="M266 165 H320" stroke="var(--fig-line)" stroke-width="10"/>
+          <!-- droplets -->
+          <g>
+            <circle cx="360" cy="165" r="30" fill="color-mix(in oklab,var(--c1) 12%,transparent)" stroke="var(--c1)" stroke-width="2"/>
+            <circle cx="350" cy="158" r="7" fill="var(--c1)"/><circle cx="370" cy="172" r="6" fill="var(--c2)"/>
+            <circle cx="430" cy="165" r="30" fill="color-mix(in oklab,var(--c1) 12%,transparent)" stroke="var(--c1)" stroke-width="2"/>
+            <circle cx="430" cy="165" r="6" fill="var(--c2)"/>
+            <circle cx="500" cy="165" r="30" fill="color-mix(in oklab,var(--c1) 12%,transparent)" stroke="var(--c1)" stroke-width="2"/>
+            <circle cx="492" cy="160" r="7" fill="var(--c1)"/><circle cx="510" cy="172" r="6" fill="var(--c2)"/>
+            <circle cx="570" cy="165" r="30" fill="color-mix(in oklab,var(--c1) 12%,transparent)" stroke="var(--c1)" stroke-width="2"/>
+            <circle cx="565" cy="170" r="7" fill="var(--c1)"/><circle cx="578" cy="156" r="7" fill="var(--c1)"/>
+          </g>
+          <text x="360" y="222" text-anchor="middle" font-size="12" fill="var(--fig-muted)">1 细胞 + 1 珠</text>
+          <text x="430" y="222" text-anchor="middle" font-size="12" fill="var(--fig-muted)">只有珠（空滴）</text>
+          <text x="500" y="222" text-anchor="middle" font-size="12" fill="var(--fig-muted)">正常</text>
+          <text x="570" y="222" text-anchor="middle" font-size="12" fill="var(--c3)">2 个细胞 = 双胞</text>
+          <text x="465" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">GEMs：油包水的凝胶珠微滴</text>
+          <path d="M610 165 H660" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar1)"/>
+          <!-- bead zoom -->
+          <rect x="665" y="40" width="185" height="250" rx="14" fill="var(--surface)" stroke="var(--fig-line)"/>
+          <text x="757" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">珠子上的一条引物</text>
+          <rect x="680" y="85" width="40" height="22" rx="4" fill="var(--fig-muted)"/>
+          <rect x="720" y="85" width="50" height="22" rx="4" fill="var(--c1)"/>
+          <rect x="770" y="85" width="35" height="22" rx="4" fill="var(--c3)"/>
+          <rect x="805" y="85" width="32" height="22" rx="4" fill="var(--c4)"/>
+          <text x="700" y="128" text-anchor="middle" font-size="11" fill="var(--fig-muted)">接头</text>
+          <text x="745" y="128" text-anchor="middle" font-size="11" fill="var(--c1)">Cell Barcode</text>
+          <text x="787" y="146" text-anchor="middle" font-size="11" fill="var(--c3)">UMI</text>
+          <text x="821" y="128" text-anchor="middle" font-size="11" fill="var(--c4)">Poly-dT</text>
+          <text x="757" y="180" text-anchor="middle" font-size="12" fill="var(--fig-ink)">同一颗珠上所有引物</text>
+          <text x="757" y="198" text-anchor="middle" font-size="12" fill="var(--c1)">Cell Barcode 相同</text>
+          <text x="757" y="216" text-anchor="middle" font-size="12" fill="var(--c3)">每条引物 UMI 不同</text>
+          <text x="757" y="250" text-anchor="middle" font-size="12" fill="var(--fig-muted)">Poly-dT 抓住 mRNA 的 Poly-A 尾巴</text>
+          <text x="757" y="270" text-anchor="middle" font-size="12" fill="var(--fig-muted)">（像魔术贴一样粘住）</text>
+        </svg>
+        <figcaption>图 1 · 10x 液滴微流控：细胞、带条形码的凝胶珠和油在交叉口相遇，形成 GEMs 微滴</figcaption>
+      </figure>
+      <ul>
+        <li><strong>GEMs</strong>（Gel Beads-in-Emulsion，凝胶珠乳液微滴）：一个油包水的小液滴，理想情况下里面有 1 个细胞 + 1 颗凝胶珠。</li>
+        <li><strong>Cell Barcode（细胞条形码）</strong>：同一颗珠子上所有引物都带同一串 DNA 序列。测序后，只要看到相同的 Cell Barcode，就知道这些 RNA 来自同一个液滴（同一个细胞）。<em>作用：区分「哪条 RNA 来自哪个细胞」。</em></li>
+        <li><strong>UMI</strong>（Unique Molecular Identifier，唯一分子标识）：珠子上每一条引物的 UMI 都不同。每条原始 RNA 分子被捕获时会「领到」一个 UMI。后面为了测序要做 PCR 扩增，同一条 RNA 会被复制很多份，但它们的 UMI 相同，所以可以只算一次。<em>作用：去掉 PCR 复制造成的重复计数。</em></li>
+        <li><strong>Poly-dT</strong>：一串 T。大多数 mRNA 末端有一串 A（Poly-A 尾巴），T 和 A 配对，所以 Poly-dT 能把 mRNA 抓住，然后以它为起点反转录成 cDNA。</li>
+      </ul>
+      <div class="analogy">🏷️ <strong>类比：</strong>Cell Barcode 像「班级编号」：同一班的作业本盖同一个班号。UMI 像每个学生自己的「学号」：同一学生交了 5 份复印件，学号一样，统计时只算一份。</div>
+      <p>之后的流程：破乳 → 反转录 → PCR 扩增 → 建测序文库 → 上机测序 → 用 Cell Ranger 等软件把读段对应回「哪个细胞、哪个基因」，得到表达矩阵。</p>
+
+      <h3 id="lv1-3">1.3 双胞（Doublet）与泊松分布</h3>
+      <p>液滴里装进几个细胞，基本是随机的。描述「随机事件在固定空间里发生几次」的常用分布就是<strong>泊松分布</strong>：</p>
+      <div class="math-block">\[ P(k) = \frac{\lambda^{k}\, e^{-\lambda}}{k!} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(P(k)\)</b>：一个液滴里恰好装进 \(k\) 个细胞的概率。</li>
+          <li><b>\(\lambda\)</b>（lambda）：平均每个液滴装进几个细胞。它由上样的细胞浓度决定，浓度越高 \(\lambda\) 越大。</li>
+          <li><b>\(e\)</b>：自然常数，约等于 2.718。\(e^{-\lambda}\) 是一个随 \(\lambda\) 变大而变小的数。</li>
+          <li><b>\(k!\)</b>：「k 的阶乘」，\(k! = 1 \times 2 \times \cdots \times k\)，并规定 \(0! = 1\)。</li>
+          <li><b>为什么这么写：</b>泊松分布是描述「大量独立机会里，某件稀有事发生几次」的标准公式，液滴装细胞正好符合。</li>
+          <li><b>常见误区：</b>双胞率不是固定值。上样细胞越多，能测到的细胞越多，但两个细胞掉进同一液滴的机会也越大，所以要在「多测细胞」和「少出双胞」之间折中。</li>
+          <li><b>一句话记住：</b>细胞越挤，双胞越多。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：\(\lambda = 0.1\)</div>
+        <p>\(e^{-0.1} \approx 0.9048\)</p>
+        <ul>
+          <li>\(P(0) = \dfrac{0.1^{0} \times 0.9048}{0!} = 0.9048\)：约 90.5% 的液滴是空的（只有珠子）。</li>
+          <li>\(P(1) = \dfrac{0.1^{1} \times 0.9048}{1} = 0.0905\)：约 9.0% 装进 1 个细胞。</li>
+          <li>\(P(2) = \dfrac{0.1^{2} \times 0.9048}{2} = 0.0045\)：约 0.45% 装进 2 个细胞。</li>
+        </ul>
+        <p>在「至少装了细胞」的液滴里，装了 2 个及以上的比例约为 \(0.0045 / (1 - 0.9048) \approx 4.8\%\)。如果把 \(\lambda\) 提高到 0.5，这个比例会明显上升。分析时常用 DoubletFinder、Scrublet 等工具，通过「人工混合两个细胞的表达谱」来找出可疑的双胞。</p>
+      </div>
+
+      <h3 id="lv1-4">1.4 表达矩阵 \(X_{G \times N}\) 与三大质控指标</h3>
+      <p>测序整理完，得到一张大表，叫<strong>表达矩阵</strong>（常用 genes × cells 的方向存放；也有软件按 cells × genes 存放，看公式时先确认方向）：</p>
+      <div class="math-block">\[ X_{G \times N} = \begin{pmatrix} x_{11} & x_{12} & \cdots & x_{1N} \\ x_{21} & x_{22} & \cdots & x_{2N} \\ \vdots & \vdots & \ddots & \vdots \\ x_{G1} & x_{G2} & \cdots & x_{GN} \end{pmatrix} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(X\)</b>：整张表。</li>
+          <li><b>\(G\)</b>：基因数（行数），人类常有 2 万～3 万个基因（含非编码基因）。</li>
+          <li><b>\(N\)</b>：细胞数（列数），一次实验常有几千到几万个细胞。</li>
+          <li><b>\(x_{gj}\)</b>：第 \(g\) 个基因在第 \(j\) 个细胞里的计数，通常是去重后的 UMI 数，也就是这个基因在这个细胞里检测到多少条 RNA。</li>
+          <li><b>为什么要这样排：</b>一行看「一个基因在所有细胞里的表现」，一列看「一个细胞里所有基因的表现」。下游算法几乎都围绕这张表做变换。</li>
+          <li><b>常见误区：</b>这张表绝大部分格子是 0。有的是真的没表达，有的是 RNA 太少没被抓到（叫 dropout，见第 3 关）。</li>
+        </ul>
+      </div>
+      <p>在正式分析前，要先做<strong>质控（QC）</strong>，把空液滴、死细胞、双胞等低质量细胞去掉。最常用的三个指标：</p>
+      <div class="tbl"><table>
+        <thead><tr><th>指标</th><th>怎么算</th><th>白话含义</th><th>异常时通常说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>nCount_RNA</code></td><td>\(\text{nCount}_j = \sum_{g=1}^{G} x_{gj}\)</td><td>这个细胞一共检测到多少条 RNA（UMI 总数），也叫测序深度 / 文库大小</td><td>太低：可能是空液滴或细胞破裂；太高：可能是双胞</td></tr>
+          <tr><td><code>nFeature_RNA</code></td><td>数一数这一列里 \(x_{gj} > 0\) 的基因有几个</td><td>这个细胞检测到多少种基因</td><td>太少：细胞质量差；太多：可能是双胞</td></tr>
+          <tr><td><code>percent.mt</code></td><td>\(\text{percent.mt}_j = \dfrac{\sum_{g \in \text{线粒体基因}} x_{gj}}{\sum_{g=1}^{G} x_{gj}} \times 100\%\)</td><td>线粒体基因的 RNA 占这个细胞总 RNA 的百分比</td><td>偏高：细胞膜可能破了，细胞质 RNA 漏出去，剩下线粒体 RNA 比例升高，常提示细胞正在死亡</td></tr>
+        </tbody>
+      </table></div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：一个细胞的 5 个基因计数</div>
+        <p>某细胞：基因 A = 5，基因 B = 0，基因 C = 3，线粒体基因 MT-CO1 = 2，线粒体基因 MT-ND1 = 0。</p>
+        <ul>
+          <li><code>nCount_RNA</code> = 5 + 0 + 3 + 2 + 0 = <strong>10</strong></li>
+          <li><code>nFeature_RNA</code> = 非零的基因个数 = A、C、MT-CO1 共 <strong>3</strong></li>
+          <li><code>percent.mt</code> = (2 + 0) / 10 × 100% = <strong>20%</strong></li>
+        </ul>
+        <p>真实数据里阈值因组织而异（例如很多实验把线粒体比例高于 10%～20% 的细胞视为可疑），没有万能标准，要结合分布图判断。</p>
+      </div>
+
+      <div class="card">
+        <h3>📇 第 1 关速查卡片</h3>
+        <ul>
+          <li>Bulk = 果昔（平均值）；单细胞 = 水果拼盘（每个细胞单独看）。</li>
+          <li>GEMs = 一个液滴一个「小试管」；Cell Barcode 区分细胞；UMI 去掉 PCR 重复；Poly-dT 抓住 mRNA。</li>
+          <li>泊松分布 \(P(k)=\lambda^k e^{-\lambda}/k!\)：\(\lambda\) 越大，双胞越多。</li>
+          <li>表达矩阵：行是基因、列是细胞，大部分是 0。</li>
+          <li>三大质控：<code>nCount_RNA</code>（RNA 总量）、<code>nFeature_RNA</code>（基因种类数）、<code>percent.mt</code>（线粒体比例）。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>Cell Barcode 和 UMI 分别解决什么问题？</li>
+          <li>一个细胞线粒体比例特别高，通常提示什么？</li>
+          <li>某细胞计数为 4、6、0、2（其中最后一个是线粒体基因），求三个质控指标。</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. Cell Barcode 用来判断 RNA 来自哪个细胞；UMI 用来识别同一条原始 RNA 的 PCR 拷贝，避免重复计数。</p>
+          <p>2. 细胞膜可能破裂，细胞质 RNA 流失，提示细胞状态差或正在死亡。</p>
+          <p>3. nCount = 4 + 6 + 0 + 2 = 12；nFeature = 3；percent.mt = 2 / 12 × 100% ≈ 16.7%。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 1 关的精选视频</a>
+      </div>
+    </section>
+
+    <!-- ======================= 第 2 关 ======================= -->
+    <section class="level" id="lv2" style="--h:var(--c2)">
+      <h2><span class="no">第 2 关</span>单细胞转录组 · 算法与分析</h2>
+      <p class="goal"><strong>本关目标（重点关）：</strong>跟着 Seurat / Scanpy 的标准流程，一步步弄懂：标准化 → 挑高变基因 → PCA 降维 → 建邻居图 → 聚类 → UMAP 画图 → 找 Marker 基因 → 注释细胞类型。每一步都先讲「为什么要做」，再讲公式。</p>
+      <figure>
+        <svg viewBox="0 0 860 120" role="img" aria-label="单细胞分析流程">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fig-muted)"/></marker></defs>
+          <g font-size="13" text-anchor="middle" fill="var(--fig-ink)">
+            <rect x="6" y="35" width="96" height="50" rx="12" fill="none" stroke="var(--c1)" stroke-width="2"/><text x="54" y="57">原始计数</text><text x="54" y="74" font-size="11" fill="var(--fig-muted)">表达矩阵 X</text>
+            <rect x="126" y="35" width="96" height="50" rx="12" fill="none" stroke="var(--c1)" stroke-width="2"/><text x="174" y="57">质控过滤</text><text x="174" y="74" font-size="11" fill="var(--fig-muted)">去掉低质量细胞</text>
+            <rect x="246" y="35" width="96" height="50" rx="12" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="294" y="57">标准化</text><text x="294" y="74" font-size="11" fill="var(--fig-muted)">LogNormalize</text>
+            <rect x="366" y="35" width="96" height="50" rx="12" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="414" y="57">高变基因</text><text x="414" y="74" font-size="11" fill="var(--fig-muted)">挑出有信息的</text>
+            <rect x="486" y="35" width="96" height="50" rx="12" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="534" y="57">PCA</text><text x="534" y="74" font-size="11" fill="var(--fig-muted)">压到几十维</text>
+            <rect x="606" y="35" width="110" height="50" rx="12" fill="none" stroke="var(--c3)" stroke-width="2"/><text x="661" y="57">邻居图 + 聚类</text><text x="661" y="74" font-size="11" fill="var(--fig-muted)">Leiden / Louvain</text>
+            <rect x="740" y="35" width="114" height="50" rx="12" fill="none" stroke="var(--c3)" stroke-width="2"/><text x="797" y="57">UMAP + 注释</text><text x="797" y="74" font-size="11" fill="var(--fig-muted)">画图、认细胞</text>
+          </g>
+          <g stroke="var(--fig-muted)" stroke-width="2">
+            <path d="M102 60 H122" marker-end="url(#ar2)"/><path d="M222 60 H242" marker-end="url(#ar2)"/><path d="M342 60 H362" marker-end="url(#ar2)"/>
+            <path d="M462 60 H482" marker-end="url(#ar2)"/><path d="M582 60 H602" marker-end="url(#ar2)"/><path d="M716 60 H736" marker-end="url(#ar2)"/>
+          </g>
+        </svg>
+        <figcaption>图 2 · Seurat / Scanpy 的标准分析流程（名字不同，步骤基本一样）</figcaption>
+      </figure>
+
+      <h3 id="lv2-1">2.1 标准化：LogNormalize</h3>
+      <p>不同细胞被测到的 RNA 总量不一样：有的细胞测到 2 万条 UMI，有的只有 3 千条。直接比较原始计数，会把「测得深」误当成「表达高」。所以先把每个细胞的总数拉到同一个水平，再取对数压缩大数值。</p>
+      <div class="math-block">\[ x'_{ij} = \ln\left(1 + \frac{x_{ij}}{\sum_{g} x_{gj}} \cdot S\right) \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(x_{ij}\)</b>：基因 \(i\) 在细胞 \(j\) 里的原始计数。</li>
+          <li><b>\(\sum_{g} x_{gj}\)</b>：细胞 \(j\) 里所有基因计数加起来，也就是这个细胞的 RNA 总量（<code>nCount_RNA</code>）。</li>
+          <li><b>\(\dfrac{x_{ij}}{\sum_{g} x_{gj}}\)</b>：这个基因占这个细胞全部 RNA 的「比例」。除以总量后，测得深和测得浅的细胞就能放在一起比。</li>
+          <li><b>\(S\)</b>：缩放系数，Seurat 默认 10,000。把比例乘以 10,000，相当于问「如果这个细胞一共有 1 万条 RNA，这个基因会有几条」。Scanpy 里对应 <code>sc.pp.normalize_total</code>。</li>
+          <li><b>\(\ln(1 + \cdot)\)</b>：取自然对数。加 1 是为了让 0 还是 0（\(\ln 1 = 0\)），避免对 0 取对数。对数能把特别大的数压小，让少数超高表达基因不至于「一家独大」，也让数据更接近后续统计方法喜欢的形状。</li>
+          <li><b>常见误区：</b>标准化后的值不再是「条数」，而是一个便于比较的相对量。</li>
+          <li><b>一句话记住：</b>先算比例、再放大、最后取对数。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：两个细胞、两个基因</div>
+        <div class="tbl"><table>
+          <thead><tr><th>原始计数</th><th>细胞 1</th><th>细胞 2</th></tr></thead>
+          <tbody>
+            <tr><td>基因 A</td><td class="num">10</td><td class="num">20</td></tr>
+            <tr><td>基因 B</td><td class="num">30</td><td class="num">180</td></tr>
+            <tr><td>细胞总量</td><td class="num">40</td><td class="num">200</td></tr>
+          </tbody>
+        </table></div>
+        <p>取 \(S = 100\)（为了数字好算；实际常用 10,000，道理一样）：</p>
+        <ul>
+          <li>细胞 1 基因 A：\(\ln(1 + 10/40 \times 100) = \ln(1 + 25) = \ln 26 \approx 3.26\)</li>
+          <li>细胞 1 基因 B：\(\ln(1 + 30/40 \times 100) = \ln 76 \approx 4.33\)</li>
+          <li>细胞 2 基因 A：\(\ln(1 + 20/200 \times 100) = \ln 11 \approx 2.40\)</li>
+          <li>细胞 2 基因 B：\(\ln(1 + 180/200 \times 100) = \ln 91 \approx 4.51\)</li>
+        </ul>
+        <p>看基因 A：原始计数细胞 2（20）比细胞 1（10）高，但按比例算，细胞 1 的基因 A 占 25%，细胞 2 只占 10%，标准化后 3.26 &gt; 2.40。这说明标准化纠正了「测序深度不同」带来的错觉。</p>
+      </div>
+
+      <h3 id="lv2-2">2.2 高变基因（HVG）：只留下「有区分度」的基因</h3>
+      <p>两万多个基因里，很多在所有细胞里都差不多（比如维持细胞基本运转的管家基因），它们对区分细胞类型帮助不大。我们更关心在细胞之间<strong>变化大</strong>的基因，叫<strong>高变基因</strong>（Highly Variable Genes）。</p>
+      <p>麻烦在于：表达量高的基因，天然波动就大。所以不能只看方差大小，而要看「相对于它的平均表达水平，它的波动是否异常地大」。常用做法是看<strong>均值–方差关系</strong>：</p>
+      <div class="math-block">\[ \text{离散度}_i = \frac{\sigma_i^{2}}{\mu_i}, \qquad \text{标准化方差}_i = \frac{\sigma_i^{2}}{\hat{\sigma}^{2}(\mu_i)} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mu_i\)</b>：基因 \(i\) 在所有细胞里的平均表达。</li>
+          <li><b>\(\sigma_i^{2}\)</b>：基因 \(i\) 的方差，也就是各细胞的值和平均值之间差距的平方再平均，衡量「波动大小」。</li>
+          <li><b>离散度 \(\sigma_i^{2}/\mu_i\)</b>：方差除以均值。早期方法用它粗略抵消「表达越高波动越大」。</li>
+          <li><b>\(\hat{\sigma}^{2}(\mu_i)\)</b>：根据所有基因的「均值–方差」趋势，估计出「平均表达为 \(\mu_i\) 的基因，正常情况下方差应该是多少」（拟合出来的期望方差）。</li>
+          <li><b>标准化方差</b>：实际方差 ÷ 期望方差。大于 1 很多，说明这个基因比同水平的其他基因波动得更厉害，更可能携带生物学差异。</li>
+          <li><b>为什么这么写：</b>相当于给每个基因和「同班平均水平」比，而不是和全校比。</li>
+          <li><b>一句话记住：</b>挑的是「异常活跃地变化」的基因，通常取前 2,000 个左右。</li>
+        </ul>
+      </div>
+      <div class="analogy">🏫 <strong>类比：</strong>考试分数里，满分 100 分的科目分数波动天然比满分 10 分的大。要找「大家差距特别大的科目」，应该和同等满分的科目比，而不是直接比方差。</div>
+
+      <h3 id="lv2-3">2.3 PCA 主成分分析：找到数据「最铺得开」的方向</h3>
+      <p>挑完高变基因，每个细胞仍有约 2,000 个数字描述它，也就是 2,000 维。PCA 的目标是找到少数几个「最能体现细胞之间差异」的新方向（主成分），把每个细胞压缩成几十个数字（常用 30～50 个主成分）。</p>
+      <figure>
+        <svg viewBox="0 0 860 340" role="img" aria-label="PCA 几何直觉示意图">
+          <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c2)"/></marker></defs>
+          <!-- axes -->
+          <path d="M60 290 H420" stroke="var(--fig-line)" stroke-width="2"/><path d="M60 290 V30" stroke="var(--fig-line)" stroke-width="2"/>
+          <text x="415" y="312" text-anchor="end" font-size="13" fill="var(--fig-muted)">基因 1</text>
+          <text x="40" y="40" font-size="13" fill="var(--fig-muted)">基因 2</text>
+          <g fill="var(--c1)" opacity=".85">
+            <circle cx="110" cy="262" r="6"/><circle cx="135" cy="238" r="6"/><circle cx="150" cy="252" r="6"/><circle cx="165" cy="222" r="6"/>
+            <circle cx="185" cy="214" r="6"/><circle cx="200" cy="196" r="6"/><circle cx="215" cy="205" r="6"/><circle cx="232" cy="184" r="6"/>
+            <circle cx="250" cy="170" r="6"/><circle cx="262" cy="150" r="6"/><circle cx="285" cy="146" r="6"/><circle cx="300" cy="128" r="6"/>
+            <circle cx="318" cy="118" r="6"/><circle cx="335" cy="104" r="6"/><circle cx="352" cy="92" r="6"/><circle cx="225" cy="176" r="6"/>
+            <circle cx="175" cy="236" r="6"/><circle cx="275" cy="160" r="6"/>
+          </g>
+          <path d="M90 280 L380 62" stroke="var(--c2)" stroke-width="3.5" marker-end="url(#ar3)"/>
+          <path d="M196 196 L236 250" stroke="var(--c3)" stroke-width="3" marker-end="url(#ar3)"/>
+          <text x="330" y="55" font-size="14" font-weight="700" fill="var(--c2)">PC1：点铺得最开的方向</text>
+          <text x="240" y="270" font-size="13" font-weight="700" fill="var(--c3)">PC2：与 PC1 垂直，</text>
+          <text x="240" y="287" font-size="13" font-weight="700" fill="var(--c3)">剩下差异最大的方向</text>
+          <!-- projection -->
+          <rect x="480" y="30" width="360" height="280" rx="14" fill="var(--surface)" stroke="var(--fig-line)"/>
+          <text x="660" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">把每个点「投影」到 PC1 上</text>
+          <path d="M510 200 L810 110" stroke="var(--c2)" stroke-width="3"/>
+          <g fill="var(--c1)"><circle cx="560" cy="150" r="6"/><circle cx="640" cy="190" r="6"/><circle cx="740" cy="100" r="6"/></g>
+          <path d="M560 150 L575 183" stroke="var(--fig-muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <path d="M640 190 L630 164" stroke="var(--fig-muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <path d="M740 100 L752 127" stroke="var(--fig-muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <g fill="var(--c2)"><circle cx="575" cy="183" r="5"/><circle cx="630" cy="164" r="5"/><circle cx="752" cy="127" r="5"/></g>
+          <text x="660" y="240" text-anchor="middle" font-size="13" fill="var(--fig-muted)">虚线 = 垂直落到 PC1 上</text>
+          <text x="660" y="262" text-anchor="middle" font-size="13" fill="var(--fig-muted)">落点的位置就是这个细胞的 PC1 得分</text>
+          <text x="660" y="290" text-anchor="middle" font-size="13" fill="var(--fig-muted)">二维 → 一维，尽量保住差异</text>
+        </svg>
+        <figcaption>图 3 · PCA 的几何直觉：主成分是数据「铺得最开」的方向，投影就是从高维落到低维</figcaption>
+      </figure>
+
+      <h4>第一步：去中心化</h4>
+      <div class="math-block">\[ \tilde{x}_{ij} = x_{ij} - \bar{x}_i \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\bar{x}_i\)</b>：基因 \(i\) 在所有细胞里的平均值。</li>
+          <li><b>做什么：</b>每个基因都减去自己的平均值，让每个基因都以 0 为中心。这样 PCA 找的是「差异的方向」，不会被「整体数值偏大」带偏。</li>
+          <li><b>常配合标准化：</b>还会把每个基因缩放到方差为 1（Seurat 的 <code>ScaleData</code>），避免高表达基因仅因为数值大就主导结果。</li>
+        </ul>
+      </div>
+
+      <h4>第二步：协方差矩阵</h4>
+      <div class="math-block">\[ \Sigma = \frac{1}{n-1}\, X^{\top} X \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(X\)</b>：这里按「行 = 细胞，列 = 基因」排列、并且已经去中心化的矩阵，共 \(n\) 个细胞。</li>
+          <li><b>\(X^{\top}\)</b>：\(X\) 的转置，把行和列互换。</li>
+          <li><b>\(\Sigma\)</b>（Sigma）：协方差矩阵。第 \(a\) 行第 \(b\) 列的数，表示基因 \(a\) 和基因 \(b\) 是否「一起高、一起低」。对角线上是每个基因自己的方差。</li>
+          <li><b>\(\dfrac{1}{n-1}\)</b>：求平均时的修正（样本方差的习惯写法）。</li>
+          <li><b>为什么有用：</b>如果两个基因总是一起变化，它们其实在重复讲同一件事，PCA 会把它们合并到同一个主成分里。</li>
+        </ul>
+      </div>
+
+      <h4>第三步：找主成分（特征值 / SVD）</h4>
+      <div class="math-block">\[ \Sigma \mathbf{v}_k = \lambda_k \mathbf{v}_k, \qquad X = U \Sigma_{\text{svd}} V^{\top} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{v}_k\)</b>：第 \(k\) 个主成分的方向，是一组「每个基因占多少比重」的配方，叫特征向量。</li>
+          <li><b>\(\lambda_k\)</b>：沿这个方向数据的方差，叫特征值。\(\lambda\) 越大，这个方向越能体现细胞差异。</li>
+          <li><b>左边等式的意思：</b>主成分方向有个特点：数据沿这个方向被「拉伸」得最厉害，拉伸倍数就是 \(\lambda_k\)。</li>
+          <li><b>SVD（奇异值分解）</b>：另一种直接分解 \(X\) 的方法，结果和上面等价。\(V\) 的列就是主成分方向，\(\Sigma_{\text{svd}}\) 对角线上的奇异值和特征值满足 \(\lambda_k = s_k^{2}/(n-1)\)。实际软件多用 SVD，因为更快更稳。</li>
+          <li><b>常见误区：</b>这里的 \(\Sigma_{\text{svd}}\) 是 SVD 里的对角矩阵，和协方差矩阵 \(\Sigma\) 不是同一个东西，只是符号撞了。</li>
+        </ul>
+      </div>
+
+      <h4>方差解释率：这个主成分「讲清楚了」多少差异</h4>
+      <div class="math-block">\[ \text{解释率}_k = \frac{\lambda_k}{\sum_{j} \lambda_j} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>分子</b>：第 \(k\) 个主成分的方差。</li>
+          <li><b>分母</b>：所有主成分方差之和，也就是总差异。</li>
+          <li><b>怎么用：</b>按顺序把解释率加起来，看前多少个主成分已经包含了大部分差异。单细胞里常用「肘部图」（Elbow Plot）观察解释率从哪里开始变平，来决定保留多少个主成分。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：3 个细胞、2 个基因的 PCA</div>
+        <p>去中心化后的矩阵（行 = 细胞，列 = 基因）：\( X = \begin{pmatrix} -1 & -1 \\ 0 & 0 \\ 1 & 1 \end{pmatrix} \)，\(n = 3\)。</p>
+        <p>协方差矩阵：\( \Sigma = \frac{1}{2} X^{\top}X = \frac{1}{2}\begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \)。</p>
+        <p>特征值：\(\lambda_1 = 2\)，\(\lambda_2 = 0\)。PC1 方向是 \(\mathbf{v}_1 = (0.707,\ 0.707)\)，也就是「两个基因各占一半」的对角线方向。</p>
+        <p>解释率：\(\dfrac{2}{2 + 0} = 100\%\)。三个细胞本来就排在一条斜线上，一个主成分就足以描述全部差异。三个细胞的 PC1 得分分别约为 \(-1.41\)、\(0\)、\(1.41\)。</p>
+      </div>
+
+      <h3 id="lv2-4">2.4 t-SNE：把「邻居关系」搬到平面上</h3>
+      <p>PCA 是「线性」的：只能用直线方向压缩。细胞之间的关系常常是弯曲的。t-SNE 换了思路：<strong>不追求保留距离大小，而是尽量保留「谁和谁是邻居」</strong>，适合画图。</p>
+      <h4>高维空间里：谁是谁的邻居</h4>
+      <div class="math-block">\[ p_{j \mid i} = \frac{\exp\!\left(-\lVert \mathbf{x}_i - \mathbf{x}_j \rVert^{2} / 2\sigma_i^{2}\right)}{\sum_{k \neq i} \exp\!\left(-\lVert \mathbf{x}_i - \mathbf{x}_k \rVert^{2} / 2\sigma_i^{2}\right)}, \qquad p_{ij} = \frac{p_{j \mid i} + p_{i \mid j}}{2n} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\lVert \mathbf{x}_i - \mathbf{x}_j \rVert\)</b>：细胞 \(i\) 和细胞 \(j\) 在高维空间里的距离（通常在 PCA 空间里算）。</li>
+          <li><b>\(\exp(-\cdot)\)</b>：把距离变成「相似度」：距离越近，值越接近 1；距离越远，值越接近 0。</li>
+          <li><b>\(\sigma_i\)</b>：细胞 \(i\) 的「邻居范围」。密集区域 \(\sigma_i\) 小，稀疏区域 \(\sigma_i\) 大，让每个细胞关注的邻居数量差不多。这个邻居数量由参数 <strong>perplexity（困惑度）</strong>控制，常取 30 左右。</li>
+          <li><b>\(p_{j \mid i}\)</b>：站在细胞 \(i\) 的角度，随机挑一个邻居时挑中 \(j\) 的概率。</li>
+          <li><b>\(p_{ij}\)</b>：把双方的看法平均一下，变成对称的相似度；\(n\) 是细胞数。</li>
+          <li><b>一句话记住：</b>\(p_{ij}\) 是「在原来的高维空间里，\(i\) 和 \(j\) 有多像邻居」。</li>
+        </ul>
+      </div>
+      <h4>低维平面上：用长尾的 t 分布</h4>
+      <div class="math-block">\[ q_{ij} = \frac{\left(1 + \lVert \mathbf{y}_i - \mathbf{y}_j \rVert^{2}\right)^{-1}}{\sum_{k \neq l}\left(1 + \lVert \mathbf{y}_k - \mathbf{y}_l \rVert^{2}\right)^{-1}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{y}_i\)</b>：细胞 \(i\) 在二维图上的位置。</li>
+          <li><b>\(q_{ij}\)</b>：在二维图上，\(i\) 和 \(j\) 有多像邻居。</li>
+          <li><b>为什么用 \(1/(1+d^{2})\)</b>：这是 Student-t 分布的形状，尾巴很长。距离变大时，相似度下降得比较慢。</li>
+          <li><b>解决「拥挤问题」：</b>高维空间很宽敞，二维平面很挤。如果远处的点在平面上被迫挤在一起，长尾分布允许它们「稍微离远一点」也还能保持较低的相似度，于是不同的细胞群能在图上分开。</li>
+        </ul>
+      </div>
+      <h4>让两张「邻居表」尽量一致：KL 散度</h4>
+      <div class="math-block">\[ \mathrm{KL}(P \,\|\, Q) = \sum_{i \neq j} p_{ij} \,\ln \frac{p_{ij}}{q_{ij}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(P\)</b>：高维空间的邻居表；<b>\(Q\)</b>：二维图上的邻居表。</li>
+          <li><b>KL 散度</b>：衡量两张表差多少。完全一样时为 0，差得越多越大。</li>
+          <li><b>算法在做什么：</b>不断挪动二维图上的点，让 KL 散度越来越小，也就是让「原本是邻居的点在图上还是邻居」。</li>
+          <li><b>常见误区：</b>t-SNE 图上<strong>群与群之间的距离、群的大小</strong>不太可靠，主要看「哪些细胞聚在一起」。每次运行结果也可能略有不同。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：KL 散度</div>
+        <p>假设只有两对细胞：高维里 \(p = (0.6,\ 0.4)\)，图上 \(q = (0.5,\ 0.5)\)。</p>
+        <p>\(\mathrm{KL} = 0.6 \ln(0.6/0.5) + 0.4 \ln(0.4/0.5) = 0.6 \times 0.1823 + 0.4 \times (-0.2231) \approx 0.1094 - 0.0893 = 0.020\)。</p>
+        <p>如果图上的 \(q\) 也是 \((0.6, 0.4)\)，两项都是 \(\ln 1 = 0\)，KL = 0，说明两张邻居表完全一致。</p>
+      </div>
+
+      <h3 id="lv2-5">2.5 UMAP：用「引力」和「斥力」摆放细胞</h3>
+      <p>UMAP 和 t-SNE 目标相似，也是为了画图，但它先给每个细胞建立「局部」的邻居关系，再用类似弹簧的力把点摆到平面上。通常比 t-SNE 更快，也更能保留一些大范围的结构。</p>
+      <div class="math-block">\[ \mu_{i \mid j} = \exp\!\left(-\frac{\max\!\left(0,\ d(\mathbf{x}_i, \mathbf{x}_j) - \rho_i\right)}{\sigma_i}\right) \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(d(\mathbf{x}_i, \mathbf{x}_j)\)</b>：细胞 \(i\) 和 \(j\) 的距离。</li>
+          <li><b>\(\rho_i\)</b>：细胞 \(i\) 到它<strong>最近的那个邻居</strong>的距离。比这还近的范围里，相似度直接算 1。这样做是假设「数据在局部是均匀铺开的」，并且保证每个细胞至少和一个邻居牢牢相连，避免孤立点。</li>
+          <li><b>\(\sigma_i\)</b>：细胞 \(i\) 周围的「尺度」，由邻居数参数 <code>n_neighbors</code> 决定（常用 15）。</li>
+          <li><b>\(\mu_{i \mid j}\)</b>：从 \(i\) 看，\(j\) 和它相连的强度（0 到 1 之间），叫模糊相似度。「模糊」是因为连边不是简单的有或没有，而是有强弱。</li>
+        </ul>
+      </div>
+      <div class="math-block">\[ w_{ij} = \mu_{i \mid j} + \mu_{j \mid i} - \mu_{i \mid j}\,\mu_{j \mid i} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>为什么要合并：</b>\(i\) 觉得 \(j\) 是邻居，\(j\) 不一定同样觉得 \(i\) 是邻居（比如 \(i\) 在稀疏区、\(j\) 在密集区）。</li>
+          <li><b>怎么合并：</b>这是概率里「至少一方成立」的公式。只要有一方认为对方是邻居，连边就比较强。</li>
+          <li><b>结果：</b>\(w_{ij}\) 是一张对称的「邻居关系网」（模糊图）。</li>
+        </ul>
+      </div>
+      <div class="math-block">\[ \mathcal{L} = \sum_{i \neq j}\left[ w_{ij}\,\ln\frac{w_{ij}}{v_{ij}} + (1 - w_{ij})\,\ln\frac{1 - w_{ij}}{1 - v_{ij}} \right] \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(v_{ij}\)</b>：二维图上 \(i\) 和 \(j\) 的相似度，距离越近越大。</li>
+          <li><b>前一项（引力）：</b>如果高维里 \(w_{ij}\) 大（是邻居），但图上 \(v_{ij}\) 小（离得远），这一项就大，于是把两点拉近。</li>
+          <li><b>后一项（斥力）：</b>如果高维里不是邻居（\(w_{ij}\) 接近 0），但图上却靠得很近，这一项变大，于是把两点推开。</li>
+          <li><b>整体</b>叫交叉熵，算法不断调整位置让它变小。</li>
+          <li><b>一句话记住：</b>邻居拉近，非邻居推开。</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 860 330" role="img" aria-label="PCA 与 UMAP 直觉对比">
+          <rect x="10" y="20" width="410" height="290" rx="14" fill="var(--surface)" stroke="var(--fig-line)"/>
+          <rect x="440" y="20" width="410" height="290" rx="14" fill="var(--surface)" stroke="var(--fig-line)"/>
+          <text x="215" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">PCA：找直线方向投影</text>
+          <text x="645" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">UMAP：保留邻居关系再摊平</text>
+          <!-- PCA panel: curved structure projected -->
+          <g>
+            <circle cx="80" cy="220" r="6" fill="var(--c1)"/><circle cx="105" cy="170" r="6" fill="var(--c1)"/><circle cx="140" cy="130" r="6" fill="var(--c1)"/>
+            <circle cx="185" cy="110" r="6" fill="var(--c3)"/><circle cx="230" cy="112" r="6" fill="var(--c3)"/><circle cx="275" cy="135" r="6" fill="var(--c3)"/>
+            <circle cx="305" cy="175" r="6" fill="var(--c4)"/><circle cx="320" cy="225" r="6" fill="var(--c4)"/>
+          </g>
+          <path d="M55 270 H380" stroke="var(--c2)" stroke-width="3"/>
+          <g stroke="var(--fig-muted)" stroke-dasharray="4 3"><path d="M80 220 V270"/><path d="M105 170 V270"/><path d="M140 130 V270"/><path d="M185 110 V270"/><path d="M230 112 V270"/><path d="M275 135 V270"/><path d="M305 175 V270"/><path d="M320 225 V270"/></g>
+          <g><circle cx="80" cy="270" r="5" fill="var(--c1)"/><circle cx="105" cy="270" r="5" fill="var(--c1)"/><circle cx="140" cy="270" r="5" fill="var(--c1)"/><circle cx="185" cy="270" r="5" fill="var(--c3)"/><circle cx="230" cy="270" r="5" fill="var(--c3)"/><circle cx="275" cy="270" r="5" fill="var(--c3)"/><circle cx="305" cy="270" r="5" fill="var(--c4)"/><circle cx="320" cy="270" r="5" fill="var(--c4)"/></g>
+          <text x="215" y="298" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">弯曲的「发育轨迹」投影到直线上，顺序大体保留</text>
+          <!-- UMAP panel -->
+          <g stroke="var(--fig-line)" stroke-width="1.5">
+            <path d="M520 120 L560 95 L600 125 L560 150 Z"/><path d="M520 120 L560 150"/><path d="M690 110 L730 90 L760 130 L720 160 Z"/><path d="M690 110 L720 160"/>
+          </g>
+          <g><circle cx="520" cy="120" r="7" fill="var(--c1)"/><circle cx="560" cy="95" r="7" fill="var(--c1)"/><circle cx="600" cy="125" r="7" fill="var(--c1)"/><circle cx="560" cy="150" r="7" fill="var(--c1)"/></g>
+          <g><circle cx="690" cy="110" r="7" fill="var(--c3)"/><circle cx="730" cy="90" r="7" fill="var(--c3)"/><circle cx="760" cy="130" r="7" fill="var(--c3)"/><circle cx="720" cy="160" r="7" fill="var(--c3)"/></g>
+          <text x="645" y="200" text-anchor="middle" font-size="20" fill="var(--fig-muted)">↓</text>
+          <g><circle cx="540" cy="245" r="7" fill="var(--c1)"/><circle cx="565" cy="225" r="7" fill="var(--c1)"/><circle cx="590" cy="250" r="7" fill="var(--c1)"/><circle cx="560" cy="265" r="7" fill="var(--c1)"/></g>
+          <g><circle cx="710" cy="240" r="7" fill="var(--c3)"/><circle cx="740" cy="225" r="7" fill="var(--c3)"/><circle cx="755" cy="255" r="7" fill="var(--c3)"/><circle cx="720" cy="265" r="7" fill="var(--c3)"/></g>
+          <text x="645" y="298" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">同一群的邻居被拉在一起，不同群被推开</text>
+        </svg>
+        <figcaption>图 4 · PCA 与 UMAP 的直觉对比：PCA 保留整体方向和距离，UMAP 更关注局部邻居</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>PCA</th><th>t-SNE</th><th>UMAP</th></tr></thead>
+        <tbody>
+          <tr><td>核心思想</td><td>找方差最大的直线方向，做投影</td><td>保留「谁是谁的邻居」的概率</td><td>建立局部邻居网，用引力 / 斥力摆放</td></tr>
+          <tr><td>线性？</td><td>线性</td><td>非线性</td><td>非线性</td></tr>
+          <tr><td>主要用途</td><td>降噪、压缩，给聚类和画图当输入</td><td>二维可视化</td><td>二维可视化（也常用于其他下游）</td></tr>
+          <tr><td>距离可解释吗</td><td>可以：轴上的距离有意义</td><td>群间距离、群大小不太可靠</td><td>比 t-SNE 稍好，但仍要谨慎</td></tr>
+          <tr><td>速度</td><td>快</td><td>较慢</td><td>较快</td></tr>
+          <tr><td>关键参数</td><td>保留多少个主成分</td><td>perplexity（困惑度）</td><td>n_neighbors、min_dist</td></tr>
+          <tr><td>结果稳定性</td><td>确定</td><td>随机初始化，每次略不同</td><td>随机初始化，每次略不同</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>常见误区：</strong>不要在 UMAP / t-SNE 图上直接判断「两类细胞离得远所以差异大」，也不要在图上的坐标上做统计检验。聚类是在 PCA 空间的邻居图上做的，UMAP 只是把结果画出来。</p>
+
+      <h3 id="lv2-6">2.6 图聚类：kNN + Louvain / Leiden</h3>
+      <p>聚类就是把相似的细胞分成一组。单细胞常用的做法是：先给每个细胞找 \(k\) 个最近的邻居（kNN），连成一张「邻居关系网」，再在这张网上找「内部连接紧密、彼此之间连接稀疏」的社群。</p>
+      <div class="math-block">\[ Q = \frac{1}{2m} \sum_{i,j} \left[ A_{ij} - \gamma \frac{k_i k_j}{2m} \right] \delta(c_i, c_j) \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(A_{ij}\)</b>：细胞 \(i\) 和 \(j\) 之间有没有连边（有为 1，没有为 0；也可以是边的权重）。</li>
+          <li><b>\(k_i\)</b>：细胞 \(i\) 的连边数（度），也就是它有几个邻居。</li>
+          <li><b>\(m\)</b>：整张网的连边总数。</li>
+          <li><b>\(\dfrac{k_i k_j}{2m}\)</b>：如果把所有连边随机打乱重连，\(i\) 和 \(j\) 之间「碰巧」有连边的期望值。</li>
+          <li><b>\(A_{ij} - \gamma \frac{k_i k_j}{2m}\)</b>：实际连边 减去 随机情况下的期望。为正，说明它们的连接比随机更紧密。</li>
+          <li><b>\(\delta(c_i, c_j)\)</b>：只有当 \(i\) 和 \(j\) 被分在同一组时才等于 1，否则为 0。所以只统计同一组内部的连边。</li>
+          <li><b>\(Q\)</b>：模块度，衡量「分组分得好不好」：组内连边比随机预期多得多，\(Q\) 就高。</li>
+          <li><b>\(\gamma\)</b>：分辨率。\(\gamma\) 越大，越鼓励小组，分出来的群越多；越小，群越少。</li>
+          <li><b>Louvain 与 Leiden：</b>都是不断尝试挪动细胞、合并小组来提高 \(Q\) 的算法。Leiden 是 Louvain 的改进版，能避免出现「内部断开」的群，现在更常用。</li>
+          <li><b>一句话记住：</b>模块度 = 组内实际连接比随机多多少。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：两两相连的 4 个细胞</div>
+        <p>4 个细胞，两两之间都有连边，共 \(m = 6\) 条边，每个细胞 \(k_i = 3\)。把它们全放在同一组，\(\gamma = 1\)。</p>
+        <p>每一对的 \(\dfrac{k_i k_j}{2m} = \dfrac{3 \times 3}{12} = 0.75\)。有序对 \((i,j)\) 共 \(4 \times 4 = 16\) 个（含 \(i = j\) 的 4 个自身项），自身项 \(A_{ii} = 0\)。</p>
+        <p>\(Q = \dfrac{1}{12}\left[\,12 \times (1 - 0.75) + 4 \times (0 - 0.75)\,\right] = \dfrac{3 - 3}{12} = 0\)。</p>
+        <p>结果为 0：所有人都互相连着，分成一组和不分组没有区别，符合直觉。</p>
+      </div>
+
+      <h3 id="lv2-7">2.7 差异表达、Marker 基因与细胞注释</h3>
+      <p>聚类只给出「第 0 群、第 1 群」这样的编号，还不知道每一群是什么细胞。做法是找出每一群里<strong>特别高表达</strong>的基因（Marker 基因），再对照已知的细胞类型标记去「认人」。</p>
+      <div class="math-block">\[ \log_2 \mathrm{FC} = \log_2 \frac{\bar{x}_{\text{群内}} + \varepsilon}{\bar{x}_{\text{其他细胞}} + \varepsilon} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>FC</b>：Fold Change，倍数变化，即「这一群的平均值 ÷ 其他细胞的平均值」。</li>
+          <li><b>\(\log_2\)</b>：以 2 为底的对数。\(\log_2 \mathrm{FC} = 1\) 表示高 2 倍，\(= 2\) 表示高 4 倍，\(= -1\) 表示只有一半。</li>
+          <li><b>\(\varepsilon\)</b>：很小的数（伪计数），防止除以 0 或对 0 取对数。</li>
+          <li><b>为什么取对数：</b>让「高 2 倍」和「低 2 倍」对称地写成 \(+1\) 和 \(-1\)，便于比较。</li>
+        </ul>
+      </div>
+      <p><strong>Wilcoxon 秩和检验</strong>用来判断差异是不是「真的」，而不只是偶然。它不直接比较数值，而是把两组细胞的表达值放在一起从小到大排队，看某一组是否整体排在前面。排位差异越大，\(p\) 值越小，越说明差异不像巧合。</p>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：log₂FC 与排名</div>
+        <p>某基因在群内平均值 8，在其他细胞平均值 2：\(\log_2(8/2) = \log_2 4 = 2\)，即高 4 倍。</p>
+        <p>Wilcoxon 小例子：群内 3 个细胞表达 5、6、7，其他 3 个细胞表达 1、2、3。从小到大排名：1, 2, 3, 5, 6, 7 → 名次 1～6。群内名次和 = 4 + 5 + 6 = 15，是 3 个名次能取到的最大值，说明群内整体明显更高。</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>常见 Marker 基因（举例）</th><th>常提示的细胞类型</th></tr></thead>
+        <tbody>
+          <tr><td><code>CD3D</code>、<code>CD3E</code></td><td>T 细胞</td></tr>
+          <tr><td><code>MS4A1</code>（CD20）、<code>CD79A</code></td><td>B 细胞</td></tr>
+          <tr><td><code>LYZ</code>、<code>CD68</code></td><td>髓系细胞 / 巨噬细胞</td></tr>
+          <tr><td><code>EPCAM</code>、<code>KRT8</code></td><td>上皮细胞</td></tr>
+          <tr><td><code>COL1A1</code>、<code>DCN</code></td><td>成纤维细胞</td></tr>
+        </tbody>
+      </table></div>
+      <p>注释可以人工对照 Marker 完成，也可以用 SingleR、CellTypist 等工具自动比对参考数据。人工检查仍然很重要。</p>
+      <p><strong>拟时序（Pseudotime）一句话理解：</strong>如果细胞正在从一种状态逐渐变成另一种状态（比如干细胞分化），它们在低维空间里会排成一条连续的「轨迹」。拟时序分析（如 Monocle）就是给每个细胞在这条轨迹上安排一个「进度条位置」，用来研究哪些基因随着进程升高或降低。它是根据相似度推断的顺序，不等于真实时间。</p>
+
+      <div class="card">
+        <h3>📇 第 2 关速查卡片</h3>
+        <ul>
+          <li>LogNormalize：比例 → 乘 \(S\) → \(\ln(1+\cdot)\)，消除测序深度差异并压缩大数。</li>
+          <li>HVG：挑「比同水平基因波动更异常」的基因。</li>
+          <li>PCA：找数据铺得最开的方向；解释率 \(= \lambda_k / \sum_j \lambda_j\)。</li>
+          <li>t-SNE：保留邻居概率，低维用长尾 t 分布，最小化 KL 散度。</li>
+          <li>UMAP：局部模糊相似度 + 邻居拉近、非邻居推开。</li>
+          <li>Leiden / Louvain：最大化模块度 \(Q\)；\(\gamma\) 越大群越多。</li>
+          <li>注释：Marker 基因 + \(\log_2\mathrm{FC}\) + Wilcoxon 检验。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>为什么标准化要先除以细胞的总计数？</li>
+          <li>UMAP 图上两群细胞离得很远，能说明它们差异很大吗？</li>
+          <li>\(\log_2 \mathrm{FC} = -1\) 表示什么？</li>
+          <li>聚类的分辨率 \(\gamma\) 调大，分出的群会变多还是变少？</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. 不同细胞测到的 RNA 总量不同，除以总量变成比例后才能公平比较。</p>
+          <p>2. 不能。UMAP / t-SNE 主要保留局部邻居关系，群间距离和群大小不一定可靠。</p>
+          <p>3. 该基因在这一群中的平均表达约为对照组的一半。</p>
+          <p>4. 变多。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 2 关的精选视频</a>
+      </div>
+    </section>
+
+    <!-- ======================= 第 3 关 ======================= -->
+    <section class="level" id="lv3" style="--h:var(--c3)">
+      <h2><span class="no">第 3 关</span>虚拟细胞 · 实验与数据底座</h2>
+      <p class="goal"><strong>本关目标：</strong>理解 AI 虚拟细胞为什么需要「扰动实验」数据，Perturb-seq 是怎么同时读出「敲了哪个基因」和「细胞变成什么样」的，以及大规模单细胞图谱在其中扮演什么角色。</p>
+
+      <h3 id="lv3-1">3.1 静态观测（相关性）vs 主动扰动（因果性）</h3>
+      <p>普通单细胞图谱记录的是细胞「本来的样子」，能告诉我们哪些基因经常一起升高或降低，这是<strong>相关性</strong>。但「一起变化」不等于「一个导致另一个」。</p>
+      <p><strong>扰动实验</strong>是主动改变某个基因（敲除、抑制或激活），再观察细胞发生了什么变化。因为改变是我们主动施加的，所以更能推断<strong>因果关系</strong>：这个基因会影响哪些基因、哪些细胞状态。</p>
+      <div class="analogy">🍦 <strong>类比：</strong>观察到「冰淇淋销量高的日子溺水人数也多」，两者相关，但不是冰淇淋导致溺水，而是夏天这个共同原因。想知道冰淇淋本身有没有影响，就要做「控制其他条件、只改变冰淇淋」的实验。基因扰动就是这种「只改变一个因素」的实验。</div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>静态观测（图谱）</th><th>主动扰动（Perturb-seq 等）</th></tr></thead>
+        <tbody>
+          <tr><td>问题</td><td>细胞现在是什么样？</td><td>如果改变某个基因，细胞会怎样？</td></tr>
+          <tr><td>结论类型</td><td>相关性</td><td>更接近因果</td></tr>
+          <tr><td>对虚拟细胞的作用</td><td>学习「细胞有哪些状态」</td><td>学习「状态如何被改变」，用于预测扰动效果</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="lv3-2">3.2 CRISPR、CRISPRi / CRISPRa 与 Perturb-seq 双读出</h3>
+      <p><strong>CRISPR</strong> 是一套基因编辑工具：用一段向导 RNA（sgRNA）把「剪刀」带到基因组的特定位置。不同变体做的事不同：</p>
+      <ul>
+        <li><strong>CRISPR 敲除</strong>：直接切断 DNA，常导致基因失活。</li>
+        <li><strong>CRISPRi</strong>（interference，抑制）：用失去切割能力的 Cas9（dCas9）带上抑制因子，趴在基因开头，降低它的表达，但不切断 DNA。</li>
+        <li><strong>CRISPRa</strong>（activation，激活）：dCas9 带上激活因子，提高基因的表达。</li>
+      </ul>
+      <p><strong>Perturb-seq</strong> 把「CRISPR 扰动」和「单细胞 RNA 测序」结合起来。关键是：每个细胞收到哪种 sgRNA，也会被测序读出来。于是每个细胞有<strong>两个读出</strong>：</p>
+      <figure>
+        <svg viewBox="0 0 860 300" role="img" aria-label="Perturb-seq 双读出示意图">
+          <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fig-muted)"/></marker></defs>
+          <rect x="20" y="110" width="170" height="80" rx="14" fill="none" stroke="var(--c3)" stroke-width="2"/>
+          <text x="105" y="142" text-anchor="middle" font-size="15" fill="var(--fig-ink)">混合 sgRNA 文库</text>
+          <text x="105" y="165" text-anchor="middle" font-size="12" fill="var(--fig-muted)">每种 sgRNA 针对一个基因</text>
+          <path d="M190 150 H240" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar4)"/>
+          <rect x="245" y="100" width="170" height="100" rx="14" fill="none" stroke="var(--c1)" stroke-width="2"/>
+          <text x="330" y="132" text-anchor="middle" font-size="15" fill="var(--fig-ink)">细胞池</text>
+          <circle cx="290" cy="165" r="14" fill="color-mix(in oklab,var(--c1) 25%,transparent)" stroke="var(--c1)"/><text x="290" y="170" text-anchor="middle" font-size="11" fill="var(--fig-ink)">A</text>
+          <circle cx="330" cy="165" r="14" fill="color-mix(in oklab,var(--c2) 25%,transparent)" stroke="var(--c2)"/><text x="330" y="170" text-anchor="middle" font-size="11" fill="var(--fig-ink)">B</text>
+          <circle cx="370" cy="165" r="14" fill="color-mix(in oklab,var(--c4) 25%,transparent)" stroke="var(--c4)"/><text x="370" y="170" text-anchor="middle" font-size="11" fill="var(--fig-ink)">C</text>
+          <path d="M415 150 H465" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar4)"/>
+          <rect x="470" y="110" width="150" height="80" rx="14" fill="none" stroke="var(--c1)" stroke-width="2"/>
+          <text x="545" y="142" text-anchor="middle" font-size="15" fill="var(--fig-ink)">单细胞测序</text>
+          <text x="545" y="165" text-anchor="middle" font-size="12" fill="var(--fig-muted)">液滴里分开每个细胞</text>
+          <path d="M620 135 L680 80" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar4)"/>
+          <path d="M620 165 L680 220" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar4)"/>
+          <rect x="685" y="40" width="160" height="70" rx="14" fill="color-mix(in oklab,var(--c3) 12%,transparent)" stroke="var(--c3)" stroke-width="2"/>
+          <text x="765" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">读出 ① sgRNA</text>
+          <text x="765" y="92" text-anchor="middle" font-size="12" fill="var(--fig-muted)">这个细胞被敲了哪个基因</text>
+          <rect x="685" y="190" width="160" height="70" rx="14" fill="color-mix(in oklab,var(--c2) 12%,transparent)" stroke="var(--c2)" stroke-width="2"/>
+          <text x="765" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">读出 ② 转录组</text>
+          <text x="765" y="242" text-anchor="middle" font-size="12" fill="var(--fig-muted)">这个细胞所有基因的表达</text>
+        </svg>
+        <figcaption>图 5 · Perturb-seq：一个细胞同时读出「受到了什么扰动」和「转录组如何变化」</figcaption>
+      </figure>
+      <ol>
+        <li>准备一个 sgRNA 文库，包含针对很多不同基因的 sgRNA。</li>
+        <li>把文库导入一大群细胞，每个细胞通常只收到一种 sgRNA，于是不同细胞被扰动了不同的基因。另留一部分细胞作为<strong>对照</strong>（不靶向任何基因的 sgRNA）。</li>
+        <li>做单细胞测序，同时捕获每个细胞的 sgRNA 和全部 mRNA。</li>
+        <li>按 sgRNA 把细胞分组，比较「被敲掉基因 A 的细胞」和「对照细胞」的转录组差异。</li>
+      </ol>
+      <p>这样一次实验就能得到成百上千种扰动下的细胞反应，为训练「预测扰动效果」的模型提供数据。</p>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：扰动前后的变化</div>
+        <p>某基因在对照细胞中平均表达 4（标准化后），在敲低基因 A 的细胞中平均表达 1。变化量 \(\Delta = 1 - 4 = -3\)，说明敲低 A 后这个基因明显下降，A 可能是它的「上游激活者」。第 4 关会把这种「变化向量」作为模型要预测的目标。</p>
+      </div>
+
+      <h3 id="lv3-3">3.3 多模态扰动、单细胞图谱与 Dropout 稀疏性</h3>
+      <h4>多模态扰动</h4>
+      <p>转录组只是细胞状态的一个侧面。新的方法尝试同时读出更多信息，比如染色质开放性、蛋白质，甚至空间位置。<strong>Perturb-Multi</strong> 这类方法把基因扰动与空间、多模态读出结合，在完整组织中观察扰动的影响，让训练数据更接近真实组织环境。</p>
+      <h4>大规模单细胞图谱</h4>
+      <p>人类细胞图谱（Human Cell Atlas）、CZ CELLxGENE 等项目汇集了来自许多组织、疾病和实验的数千万甚至上亿个单细胞数据。它们像大语言模型的「海量文本」一样，是单细胞基础模型预训练的语料库，让模型先学会「正常细胞和各种细胞类型长什么样」。</p>
+      <h4>Dropout 与稀疏性</h4>
+      <p>单细胞数据里大量的 0，一部分是基因真的没表达，一部分是技术原因没检测到（<strong>dropout</strong>）。</p>
+      <div class="math-block">\[ \text{稀疏度} = \frac{\text{矩阵中 0 的个数}}{G \times N} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>分子</b>：表达矩阵里等于 0 的格子数。</li>
+          <li><b>分母</b>：格子总数 = 基因数 × 细胞数。</li>
+          <li><b>常见情况：</b>单细胞数据的稀疏度常常超过 80%～90%。</li>
+          <li><b>为什么重要：</b>模型必须学会区分「真 0」和「没测到」，并且能从大量缺失中提取规律。这也是单细胞基础模型设计时要特别处理的问题。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题</div>
+        <p>一个 4 基因 × 3 细胞的小矩阵共 12 个格子，其中 9 个是 0，稀疏度 = 9 / 12 = 75%。</p>
+      </div>
+
+      <div class="card">
+        <h3>📇 第 3 关速查卡片</h3>
+        <ul>
+          <li>静态图谱 → 相关性；主动扰动 → 更接近因果。</li>
+          <li>CRISPRi 降低表达，CRISPRa 提高表达。</li>
+          <li>Perturb-seq 双读出：sgRNA（敲了谁）+ 转录组（变成什么样）。</li>
+          <li>大规模图谱 = 单细胞基础模型的「语料库」；扰动数据 = 学习「改变」的教材。</li>
+          <li>Dropout：很多 0 是没测到，不是真没表达。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>为什么训练能预测扰动效果的模型，需要扰动数据而不只是图谱？</li>
+          <li>Perturb-seq 的两个读出分别是什么？</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. 图谱主要反映相关性；扰动数据记录了主动改变基因后的结果，更接近因果关系。</p>
+          <p>2. 每个细胞接收到的 sgRNA（代表被扰动的基因）和该细胞的全转录组表达。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 3 关的精选视频</a>
+      </div>
+    </section>
+
+    <!-- ======================= 第 4 关 ======================= -->
+    <section class="level" id="lv4" style="--h:var(--c4)">
+      <h2><span class="no">第 4 关</span>虚拟细胞 · 算法与基础模型</h2>
+      <p class="goal"><strong>本关目标（重点关）：</strong>理解 AI 虚拟细胞（AIVC）想做什么，单细胞基础模型（Geneformer、scGPT、scFoundation）怎样把一个细胞变成「一句话」，Transformer 的注意力公式在做什么，以及怎样评价扰动预测的好坏。</p>
+
+      <h3 id="lv4-1">4.1 AI 虚拟细胞（AIVC）的状态转移框架</h3>
+      <p><strong>AI 虚拟细胞</strong>是用人工智能在电脑里模拟细胞的模型。理想情况下，给它一个细胞当前的状态和一个扰动，它能预测细胞之后会变成什么样，从而在做湿实验之前先筛选可能有效的靶点或药物。</p>
+      <div class="math-block">\[ \hat{\mathbf{x}}_{t+1} = f_{\theta}\!\left(\mathbf{x}_t,\ \mathbf{p}\right) \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{x}_t\)</b>：细胞当前的状态，通常用它的基因表达向量表示（每个基因一个数）。</li>
+          <li><b>\(\mathbf{p}\)</b>：施加的扰动，比如「敲低基因 A」或「加入某种药物」。</li>
+          <li><b>\(f_{\theta}\)</b>：模型本身，是一个很大的函数；\(\theta\) 是模型里所有可调的参数（权重），通过训练数据学出来。</li>
+          <li><b>\(\hat{\mathbf{x}}_{t+1}\)</b>：模型预测的扰动后状态。帽子 \(\hat{\ }\) 表示「预测值」，区别于真实测量值。</li>
+          <li><b>一句话记住：</b>输入「现在的细胞 + 做什么改变」，输出「改变后的细胞」。</li>
+        </ul>
+      </div>
+
+      <h3 id="lv4-2">4.2 细胞 Token 化：把细胞变成「一句话」</h3>
+      <p>大语言模型处理文字时，先把句子拆成一个个 token（词或字）。单细胞基础模型借鉴了这个思路，把一个细胞的基因表达「翻译」成一串 token，这样就能用 Transformer 来处理。</p>
+      <figure>
+        <svg viewBox="0 0 860 330" role="img" aria-label="细胞到句子的流程">
+          <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fig-muted)"/></marker></defs>
+          <text x="110" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">一个细胞的表达</text>
+          <g font-size="13" fill="var(--fig-ink)">
+            <rect x="30" y="45" width="160" height="200" rx="10" fill="var(--surface)" stroke="var(--fig-line)"/>
+            <text x="70" y="75">基因</text><text x="150" y="75">表达量</text>
+            <path d="M40 85 H180" stroke="var(--fig-line)"/>
+            <text x="70" y="110">基因 A</text><text x="150" y="110">3</text>
+            <text x="70" y="140">基因 B</text><text x="150" y="140">0</text>
+            <text x="70" y="170">基因 C</text><text x="150" y="170">12</text>
+            <text x="70" y="200">基因 D</text><text x="150" y="200">7</text>
+            <text x="70" y="230">基因 E</text><text x="150" y="230">1</text>
+          </g>
+          <path d="M195 145 H245" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar5)"/>
+          <text x="400" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">Geneformer：按表达高低排序</text>
+          <g font-size="14" text-anchor="middle" fill="var(--fig-ink)">
+            <rect x="255" y="115" width="60" height="50" rx="10" fill="color-mix(in oklab,var(--c3) 20%,transparent)" stroke="var(--c3)"/><text x="285" y="146">基因 C</text>
+            <rect x="325" y="115" width="60" height="50" rx="10" fill="color-mix(in oklab,var(--c2) 18%,transparent)" stroke="var(--c2)"/><text x="355" y="146">基因 D</text>
+            <rect x="395" y="115" width="60" height="50" rx="10" fill="color-mix(in oklab,var(--c1) 18%,transparent)" stroke="var(--c1)"/><text x="425" y="146">基因 A</text>
+            <rect x="465" y="115" width="60" height="50" rx="10" fill="color-mix(in oklab,var(--c4) 18%,transparent)" stroke="var(--c4)"/><text x="495" y="146">基因 E</text>
+          </g>
+          <text x="390" y="190" text-anchor="middle" font-size="12" fill="var(--fig-muted)">12 &gt; 7 &gt; 3 &gt; 1，基因 B = 0 不放进来</text>
+          <text x="390" y="210" text-anchor="middle" font-size="12" fill="var(--fig-muted)">排序前先按基因在语料中的普遍程度做归一化</text>
+          <path d="M530 145 H580" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="585" y="70" width="250" height="150" rx="14" fill="none" stroke="var(--c4)" stroke-width="2"/>
+          <text x="710" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Transformer</text>
+          <text x="710" y="132" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">自注意力：每个基因</text>
+          <text x="710" y="152" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">「关注」其他相关基因</text>
+          <text x="710" y="185" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">预训练：猜被遮住的基因</text>
+          <path d="M710 220 V255" stroke="var(--fig-muted)" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="560" y="260" width="290" height="55" rx="14" fill="color-mix(in oklab,var(--c4) 10%,transparent)" stroke="var(--c4)"/>
+          <text x="705" y="283" text-anchor="middle" font-size="13.5" fill="var(--fig-ink)">下游：细胞类型注释、虚拟敲除、</text>
+          <text x="705" y="303" text-anchor="middle" font-size="13.5" fill="var(--fig-ink)">扰动后状态预测</text>
+        </svg>
+        <figcaption>图 6 · Geneformer 把细胞变成「基因句子」：表达相对越高的基因排得越靠前</figcaption>
+      </figure>
+
+      <h4>Geneformer：秩值编码（Rank-Value Encoding）</h4>
+      <p>Geneformer 不直接使用表达数值，而是先把每个基因的表达除以它在整个训练语料中的「普遍程度」（这样到处都很高的管家基因不会总排在前面），然后把基因<strong>从高到低排序</strong>，得到一串基因名。排序靠前的基因，就是这个细胞里相对更有代表性的基因。</p>
+      <div class="analogy">📋 <strong>类比：</strong>描述一个人的兴趣，不说「篮球 8 分、音乐 5 分」，而是按喜欢程度列出「篮球 &gt; 音乐 &gt; 画画」。顺序本身就携带了信息，而且不太受「打分宽严」影响。</div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：秩值编码</div>
+        <p>某细胞：基因 A = 6，基因 B = 2，基因 C = 3。它们在语料中的普遍程度分别为 3、2、0.5（示意数字）。</p>
+        <p>归一化后：A = 6 / 3 = 2；B = 2 / 2 = 1；C = 3 / 0.5 = 6。排序：<strong>基因 C → 基因 A → 基因 B</strong>。</p>
+        <p>虽然 C 的原始表达（3）低于 A（6），但 C 平时很少表达，在这个细胞里出现就更「特别」，所以排在前面。</p>
+      </div>
+
+      <h4>scGPT / scFoundation：表达分箱嵌入</h4>
+      <p>scGPT、scFoundation 等模型保留了表达量信息，做法是把连续的表达值划分成若干「档位」（bin），再把基因身份和表达档位的向量加起来：</p>
+      <div class="math-block">\[ \mathbf{h}_g = \mathbf{E}_{\text{gene}}(g) + \mathbf{E}_{\text{expr}}\!\left(\mathrm{bin}(x_g)\right) \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(x_g\)</b>：基因 \(g\) 在这个细胞里的表达值。</li>
+          <li><b>\(\mathrm{bin}(x_g)\)</b>：把表达值归到第几档。比如 0 单独一档，其余按高低分成若干档，类似「低、中、高」。</li>
+          <li><b>\(\mathbf{E}_{\text{gene}}(g)\)</b>：基因 \(g\) 的身份向量，告诉模型「这是哪个基因」。</li>
+          <li><b>\(\mathbf{E}_{\text{expr}}(\cdot)\)</b>：表达档位的向量，告诉模型「表达水平大概多高」。</li>
+          <li><b>\(\mathbf{h}_g\)</b>：两者相加，得到这个基因在这个细胞里的最终表示，作为 Transformer 的输入。</li>
+          <li><b>为什么分箱：</b>不同实验的测序深度不同，具体数值会漂移，分成档位更稳健。</li>
+        </ul>
+      </div>
+
+      <h3 id="lv4-3">4.3 Transformer 自注意力</h3>
+      <p>Transformer 的核心是<strong>自注意力</strong>：序列里的每个元素都会「看一看」其他元素，决定应该从谁那里获取多少信息。</p>
+      <div class="math-block">\[ \operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right) V \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(Q\)</b>（Query，查询）：每个基因发出的「我想找什么样的相关基因」。</li>
+          <li><b>\(K\)</b>（Key，键）：每个基因挂出的「我是什么样的基因」标签。</li>
+          <li><b>\(V\)</b>（Value，值）：每个基因真正携带、可以传递给别人的信息。</li>
+          <li><b>\(QK^{\top}\)</b>：让每个基因的查询和所有基因的键两两比较，得到「谁和谁更匹配」的分数表。</li>
+          <li><b>\(\sqrt{d_k}\)</b>：\(d_k\) 是键向量的长度。除以它是为了防止分数过大，导致 softmax 输出过于极端、训练不稳定。</li>
+          <li><b>softmax</b>：把一行分数变成一组加起来等于 1 的「注意力权重」，分数越高权重越大。</li>
+          <li><b>乘以 \(V\)</b>：按权重把其他基因的信息加权汇总。</li>
+          <li><b>和基因调控的对应：</b>可以把注意力理解成模型学到的「基因之间相互影响的强弱」，有点像一张基因调控网络，但它是为了完成预测任务学出来的，不能直接等同于真实的调控关系。</li>
+          <li><b>一句话记住：</b>查询对键打分 → 变成权重 → 按权重汇总信息。</li>
+        </ul>
+      </div>
+      <div class="analogy">📚 <strong>类比：</strong>在图书馆找资料：你心里的需求是 Query，每本书书脊上的标题是 Key，书里的内容是 Value。你把需求和每本书的标题对比，越相关的书看得越仔细（权重大），最后综合读到的内容。</div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：一个基因的注意力</div>
+        <p>假设基因 A 对三个基因（包括自己）的打分（已除以 \(\sqrt{d_k}\)）为 2、1、0。</p>
+        <p>softmax：\(e^2 \approx 7.389\)，\(e^1 \approx 2.718\)，\(e^0 = 1\)，总和 ≈ 11.107。</p>
+        <p>权重 ≈ 7.389 / 11.107 ≈ <strong>0.665</strong>，2.718 / 11.107 ≈ <strong>0.245</strong>，1 / 11.107 ≈ <strong>0.090</strong>，三者相加为 1。</p>
+        <p>如果三个基因的值 \(V\) 分别是 10、4、0，那么基因 A 汇总后的信息 ≈ 0.665 × 10 + 0.245 × 4 + 0.090 × 0 ≈ 6.65 + 0.98 = <strong>7.63</strong>。</p>
+      </div>
+
+      <h3 id="lv4-4">4.4 预训练目标：掩码基因预测</h3>
+      <p>基础模型先在海量未标注的单细胞数据上做<strong>自监督预训练</strong>：随机遮住一部分基因，让模型根据其他基因把它们猜回来。就像语文课上的「完形填空」。</p>
+      <div class="math-block">\[ \mathcal{L}_{\text{CE}} = -\sum_{c} y_c \,\ln \hat{y}_c, \qquad \mathcal{L}_{\text{MSE}} = \frac{1}{M}\sum_{m=1}^{M}\left(\hat{x}_m - x_m\right)^{2} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>交叉熵 \(\mathcal{L}_{\text{CE}}\)</b>：用于「猜是哪个基因 / 哪个档位」这类选择题。\(y_c\) 是正确答案（正确选项为 1，其余为 0），\(\hat{y}_c\) 是模型给选项 \(c\) 的概率。模型给正确选项的概率越高，损失越小。</li>
+          <li><b>均方误差 \(\mathcal{L}_{\text{MSE}}\)</b>：用于「猜表达数值」。把每个被遮住位置的预测值 \(\hat{x}_m\) 和真实值 \(x_m\) 的差平方，再取平均。\(M\) 是被遮住的位置数。</li>
+          <li><b>为什么平方：</b>让正负误差都变成正数，并且放大大误差。</li>
+          <li><b>不同模型的选择：</b>Geneformer 预测被遮住位置的基因身份（分类，交叉熵）；一些保留表达值的模型会预测表达量或档位（可用均方误差或交叉熵）。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题</div>
+        <p>交叉熵：模型给正确基因的概率是 0.8，损失 = \(-\ln 0.8 \approx 0.223\)；如果只给了 0.2，损失 = \(-\ln 0.2 \approx 1.609\)。猜得越准，损失越小。</p>
+        <p>均方误差：真实表达 3、5，预测 2、6，MSE = \(\dfrac{(2-3)^2 + (6-5)^2}{2} = \dfrac{1+1}{2} = 1\)。</p>
+      </div>
+
+      <h3 id="lv4-5">4.5 扰动预测与评估</h3>
+      <p>预训练后，模型可以针对扰动任务继续微调。评估时，常比较「扰动后相对对照的变化」：</p>
+      <div class="math-block">\[ \Delta \mathbf{x} = \mathbf{x}_{\text{pert}} - \mathbf{x}_{\text{ctrl}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{x}_{\text{pert}}\)</b>：扰动后细胞的平均表达向量。</li>
+          <li><b>\(\mathbf{x}_{\text{ctrl}}\)</b>：对照细胞的平均表达向量。</li>
+          <li><b>\(\Delta \mathbf{x}\)</b>：每个基因因为扰动升高或降低了多少。预测得好，意味着预测的变化方向和幅度都接近真实变化。</li>
+        </ul>
+      </div>
+      <div class="math-block">\[ r = \frac{\sum_{g}\left(\Delta x_g - \overline{\Delta x}\right)\left(\Delta \hat{x}_g - \overline{\Delta \hat{x}}\right)}{\sqrt{\sum_{g}\left(\Delta x_g - \overline{\Delta x}\right)^{2}}\ \sqrt{\sum_{g}\left(\Delta \hat{x}_g - \overline{\Delta \hat{x}}\right)^{2}}}, \qquad R^{2} = 1 - \frac{\sum_{g}\left(\Delta x_g - \Delta \hat{x}_g\right)^{2}}{\sum_{g}\left(\Delta x_g - \overline{\Delta x}\right)^{2}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>Pearson 相关系数 \(r\)</b>：衡量预测变化和真实变化是否「同步升降」。\(r = 1\) 完全同步，\(0\) 没有线性关系，\(-1\) 完全相反。它只看趋势是否一致，不太在乎整体偏差多少。</li>
+          <li><b>\(\overline{\Delta x}\)</b>：真实变化在所有基因上的平均值。</li>
+          <li><b>\(R^{2}\)</b>（决定系数）：衡量预测值和真实值本身有多接近。分子是预测误差的平方和，分母是「直接用平均值当预测」时的误差平方和。\(R^{2} = 1\) 表示完全预测准确，\(R^{2} = 0\) 表示和直接猜平均值一样好，负数表示还不如猜平均值。</li>
+          <li><b>常见误区：</b>\(r\) 高不代表 \(R^{2}\) 高。比如预测值总是真实值的一半，趋势完全一致（\(r = 1\)），但数值偏差很大。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：3 个基因的评估</div>
+        <p>真实变化 \(\Delta x = (2,\ 0,\ -2)\)，平均值 0；预测变化 \(\Delta \hat{x} = (1,\ 0,\ -1)\)，平均值 0。</p>
+        <p>\(r = \dfrac{2\cdot1 + 0 + (-2)\cdot(-1)}{\sqrt{4+0+4}\ \sqrt{1+0+1}} = \dfrac{4}{\sqrt{8}\cdot\sqrt{2}} = \dfrac{4}{4} = 1\)。</p>
+        <p>\(R^{2} = 1 - \dfrac{(2-1)^2 + 0 + (-2+1)^2}{8} = 1 - \dfrac{2}{8} = 0.75\)。</p>
+        <p>趋势完全一致，但幅度只有真实的一半，所以 \(R^{2}\) 不到 1。</p>
+      </div>
+      <h4>当前局限性</h4>
+      <ul>
+        <li>多项基准研究发现，一些单细胞基础模型在扰动预测上，并不总是明显优于简单的<strong>线性基线</strong>（例如用线性回归或「训练集中扰动效应的平均」来预测）。</li>
+        <li>扰动数据覆盖的细胞类型、基因和实验条件仍然有限，模型换到新细胞类型或新实验时表现可能下降。</li>
+        <li>注意力权重不等于真实的因果关系，解释时要谨慎。</li>
+        <li>因此，评价新模型时一定要和简单基线比较，并在没见过的数据上测试。</li>
+      </ul>
+
+      <div class="card">
+        <h3>📇 第 4 关速查卡片</h3>
+        <ul>
+          <li>AIVC：\(\hat{\mathbf{x}}_{t+1} = f_\theta(\mathbf{x}_t, \mathbf{p})\)，输入细胞和扰动，输出扰动后的细胞。</li>
+          <li>Geneformer：按归一化表达排序，顺序就是「句子」。</li>
+          <li>scGPT / scFoundation：基因身份向量 + 表达档位向量。</li>
+          <li>注意力：查询对键打分 → softmax 成权重 → 加权汇总值。</li>
+          <li>预训练：遮住一部分基因，让模型猜回来。</li>
+          <li>评估：看 \(\Delta x\) 的 Pearson \(r\) 和 \(R^{2}\)，并和线性基线比较。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>Geneformer 为什么用排序而不是原始表达值？</li>
+          <li>注意力公式里除以 \(\sqrt{d_k}\) 是为了什么？</li>
+          <li>\(r = 1\) 是否意味着预测完全准确？</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. 排序对测序深度等数值波动更稳健，突出每个细胞里相对有代表性的基因。</p>
+          <p>2. 防止分数过大，使 softmax 过于极端、训练不稳定。</p>
+          <p>3. 不一定。\(r\) 只说明趋势一致，幅度可能有偏差，需要结合 \(R^{2}\) 等指标。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 4 关的精选视频</a>
+      </div>
+    </section>
+
+    <!-- ======================= 第 5 关 ======================= -->
+    <section class="level" id="lv5" style="--h:var(--c1)">
+      <h2><span class="no">第 5 关</span>肿瘤突变签名 · 实验与生物学基础</h2>
+      <p class="goal"><strong>本关目标：</strong>理解 DNA 为什么会损伤、细胞如何修复，肿瘤的体细胞突变怎么被测出来，以及「突变签名」所依赖的 96 维突变谱是怎么数出来的。</p>
+
+      <h3 id="lv5-1">5.1 DNA 损伤与修复</h3>
+      <p>DNA 每天都会受到各种损伤。细胞有多套修复系统，大多数损伤能被修好；如果损伤没修好，或者修复本身出错，就可能变成永久的<strong>突变</strong>。不同的损伤来源和修复缺陷，会留下不同类型、不同「上下文」的突变，这些偏好就是突变签名的来源。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>损伤来源</th><th>例子</th><th>常见后果</th></tr></thead>
+        <tbody>
+          <tr><td>紫外线</td><td>阳光中的 UV</td><td>相邻嘧啶形成二聚体，常见 C&gt;T 突变（皮肤癌相关）</td></tr>
+          <tr><td>烟草烟雾</td><td>多种致癌化学物</td><td>DNA 加合物，常见 C&gt;A 突变（肺癌相关）</td></tr>
+          <tr><td>内源过程</td><td>胞嘧啶自发脱氨、DNA 复制错误、APOBEC 酶活性</td><td>CpG 位点 C&gt;T、特定序列上的 C&gt;T / C&gt;G 等</td></tr>
+          <tr><td>其他</td><td>活性氧、化疗药物、辐射</td><td>碱基损伤、单链或双链断裂</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>修复通路</th><th>主要负责</th><th>缺陷时可能的后果</th></tr></thead>
+        <tbody>
+          <tr><td>错配修复 MMR</td><td>纠正复制时配错的碱基和小的插入缺失</td><td>微卫星不稳定，插入缺失增多</td></tr>
+          <tr><td>碱基切除修复 BER</td><td>修复单个受损或错误的碱基</td><td>相关碱基损伤积累</td></tr>
+          <tr><td>核苷酸切除修复 NER</td><td>修复紫外线等造成的较大损伤</td><td>紫外线损伤难以修复（如着色性干皮病）</td></tr>
+          <tr><td>同源重组 HR</td><td>精确修复 DNA 双链断裂</td><td>同源重组缺陷（HRD），基因组不稳定；这类肿瘤可能对 PARP 抑制剂敏感</td></tr>
+        </tbody>
+      </table></div>
+      <div class="analogy">📝 <strong>类比：</strong>DNA 像一本书，损伤像书页被水浸、被涂改。修复系统像不同的校对员，各管一类错误。某个校对员请假了，那一类错误就会越积越多，留下有规律的「笔迹」，这就是签名。</div>
+
+      <h3 id="lv5-2">5.2 Tumor-Normal 配对测序：找出体细胞突变</h3>
+      <p><strong>胚系变异</strong>是从父母那里遗传来的，身体几乎所有细胞都有。<strong>体细胞突变</strong>是出生后某个细胞后天获得的，只存在于由它分裂出来的细胞中，肿瘤里的突变大多属于这一类。</p>
+      <p>为了区分两者，肿瘤研究常做<strong>配对测序</strong>：同时测肿瘤样本和同一病人的正常样本（如血液）。在肿瘤里出现、正常样本里没有的变异，才更可能是体细胞突变。</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>WGS 全基因组测序</th><th>WES 全外显子测序</th></tr></thead>
+        <tbody>
+          <tr><td>测序范围</td><td>整个基因组</td><td>主要是编码蛋白质的外显子（约占基因组 1%～2%）</td></tr>
+          <tr><td>优点</td><td>能看到非编码区突变、结构变异、更多突变数</td><td>便宜，聚焦蛋白编码区</td></tr>
+          <tr><td>对突变签名</td><td>突变数量多，签名分析更稳定</td><td>突变数较少，结果需谨慎解读</td></tr>
+        </tbody>
+      </table></div>
+      <h4>常见分析流程</h4>
+      <ol>
+        <li><strong>测序</strong>：得到大量短读段（FASTQ 文件）。</li>
+        <li><strong>比对（BWA）</strong>：把读段对齐到人类参考基因组上，得到 BAM 文件。</li>
+        <li><strong>预处理（GATK 等）</strong>：标记重复读段、校正碱基质量等。</li>
+        <li><strong>体细胞突变检测（Mutect2）</strong>：比较肿瘤和正常样本，找出只在肿瘤中出现的单碱基突变（SNV）和小片段插入缺失（Indel），并过滤掉测序错误和胚系变异。</li>
+        <li><strong>整理</strong>：输出 VCF 或 MAF 格式的突变列表，供下游签名分析使用。</li>
+      </ol>
+
+      <h3 id="lv5-3">5.3 SBS-96 三碱基上下文：96 是怎么来的</h3>
+      <p>单碱基替换（SBS）按突变前后的碱基，可分为 6 种类型。习惯上以嘧啶（C 或 T）为参照来写：</p>
+      <p style="text-align:center"><strong>C&gt;A，C&gt;G，C&gt;T，T&gt;A，T&gt;C，T&gt;G</strong></p>
+      <p>如果突变发生在 A 或 G 上，就改写成互补链上的写法。例如 G&gt;A 等价于互补链上的 C&gt;T。</p>
+      <p>再看突变位点<strong>前后各一个碱基</strong>，前后各有 4 种可能（A、C、G、T），所以：</p>
+      <div class="math-block">\[ 6 \times 4 \times 4 = 96 \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>6</b>：替换类型的种类数。</li>
+          <li><b>第一个 4</b>：突变位点前一个碱基的可能种类。</li>
+          <li><b>第二个 4</b>：突变位点后一个碱基的可能种类。</li>
+          <li><b>96</b>：所有「前一个碱基 + 突变类型 + 后一个碱基」的组合数，例如 A[C&gt;T]G。</li>
+          <li><b>为什么看上下文：</b>很多致突变过程对前后碱基有偏好，加上上下文后，不同病因更容易区分。</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 860 250" role="img" aria-label="SBS-96 突变谱示意图">
+          <text x="430" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">SBS-96 突变谱：6 种替换类型 × 16 种前后碱基组合</text>
+          <g>
+            <rect x="40" y="45" width="120" height="22" rx="4" fill="#2a9df4"/><text x="100" y="61" text-anchor="middle" font-size="12" fill="#fff">C&gt;A</text>
+            <rect x="170" y="45" width="120" height="22" rx="4" fill="#222"/><text x="230" y="61" text-anchor="middle" font-size="12" fill="#fff">C&gt;G</text>
+            <rect x="300" y="45" width="120" height="22" rx="4" fill="#e53935"/><text x="360" y="61" text-anchor="middle" font-size="12" fill="#fff">C&gt;T</text>
+            <rect x="430" y="45" width="120" height="22" rx="4" fill="#bdbdbd"/><text x="490" y="61" text-anchor="middle" font-size="12" fill="#222">T&gt;A</text>
+            <rect x="560" y="45" width="120" height="22" rx="4" fill="#43a047"/><text x="620" y="61" text-anchor="middle" font-size="12" fill="#fff">T&gt;C</text>
+            <rect x="690" y="45" width="120" height="22" rx="4" fill="#f48fb1"/><text x="750" y="61" text-anchor="middle" font-size="12" fill="#222">T&gt;G</text>
+          </g>
+          <g fill="var(--c1)">
+            <rect x="45" y="150" width="5" height="30"/><rect x="53" y="140" width="5" height="40"/><rect x="61" y="160" width="5" height="20"/><rect x="69" y="120" width="5" height="60"/>
+            <rect x="77" y="155" width="5" height="25"/><rect x="85" y="135" width="5" height="45"/><rect x="93" y="165" width="5" height="15"/><rect x="101" y="145" width="5" height="35"/>
+            <rect x="109" y="150" width="5" height="30"/><rect x="117" y="125" width="5" height="55"/><rect x="125" y="160" width="5" height="20"/><rect x="133" y="140" width="5" height="40"/>
+            <rect x="141" y="158" width="5" height="22"/><rect x="149" y="148" width="5" height="32"/>
+          </g>
+          <g fill="#888">
+            <rect x="175" y="165" width="5" height="15"/><rect x="183" y="158" width="5" height="22"/><rect x="191" y="170" width="5" height="10"/><rect x="199" y="150" width="5" height="30"/>
+            <rect x="207" y="162" width="5" height="18"/><rect x="215" y="155" width="5" height="25"/><rect x="223" y="168" width="5" height="12"/><rect x="231" y="160" width="5" height="20"/>
+            <rect x="239" y="164" width="5" height="16"/><rect x="247" y="152" width="5" height="28"/><rect x="255" y="170" width="5" height="10"/><rect x="263" y="160" width="5" height="20"/>
+          </g>
+          <g fill="#e53935">
+            <rect x="305" y="120" width="5" height="60"/><rect x="313" y="100" width="5" height="80"/><rect x="321" y="130" width="5" height="50"/><rect x="329" y="90" width="5" height="90"/>
+            <rect x="337" y="140" width="5" height="40"/><rect x="345" y="110" width="5" height="70"/><rect x="353" y="150" width="5" height="30"/><rect x="361" y="125" width="5" height="55"/>
+            <rect x="369" y="135" width="5" height="45"/><rect x="377" y="105" width="5" height="75"/><rect x="385" y="145" width="5" height="35"/><rect x="393" y="115" width="5" height="65"/>
+            <rect x="401" y="150" width="5" height="30"/><rect x="409" y="130" width="5" height="50"/>
+          </g>
+          <g fill="#aaa">
+            <rect x="435" y="168" width="5" height="12"/><rect x="443" y="160" width="5" height="20"/><rect x="451" y="172" width="5" height="8"/><rect x="459" y="165" width="5" height="15"/>
+            <rect x="467" y="158" width="5" height="22"/><rect x="475" y="170" width="5" height="10"/><rect x="483" y="162" width="5" height="18"/><rect x="491" y="168" width="5" height="12"/>
+          </g>
+          <g fill="#43a047">
+            <rect x="565" y="155" width="5" height="25"/><rect x="573" y="145" width="5" height="35"/><rect x="581" y="160" width="5" height="20"/><rect x="589" y="150" width="5" height="30"/>
+            <rect x="597" y="140" width="5" height="40"/><rect x="605" y="158" width="5" height="22"/><rect x="613" y="150" width="5" height="30"/><rect x="621" y="165" width="5" height="15"/>
+            <rect x="629" y="148" width="5" height="32"/><rect x="637" y="160" width="5" height="20"/>
+          </g>
+          <g fill="#f48fb1">
+            <rect x="695" y="165" width="5" height="15"/><rect x="703" y="158" width="5" height="22"/><rect x="711" y="170" width="5" height="10"/><rect x="719" y="160" width="5" height="20"/>
+            <rect x="727" y="168" width="5" height="12"/><rect x="735" y="155" width="5" height="25"/><rect x="743" y="165" width="5" height="15"/><rect x="751" y="162" width="5" height="18"/>
+          </g>
+          <path d="M35 180 H820" stroke="var(--fig-line)" stroke-width="2"/>
+          <text x="430" y="205" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">每根柱子 = 一种三碱基组合中发生的突变个数（示意）</text>
+          <text x="430" y="228" text-anchor="middle" font-size="12.5" fill="var(--fig-muted)">例：ACG 中间的 C 变成 T，且突变位点在链上读作 C，就计入 A[C&gt;T]G 这一类</text>
+        </svg>
+        <figcaption>图 7 · SBS-96 突变谱（示意图，柱高不代表真实数据）：把一个样本的所有单碱基替换按 96 类计数</figcaption>
+      </figure>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：给突变分类</div>
+        <ul>
+          <li>序列 A<u>C</u>G，中间的 C 变成 T → 记为 A[C&gt;T]G。</li>
+          <li>序列 C<u>G</u>T，中间的 G 变成 A → 突变在 G 上，改写互补链：两边碱基互补并反向，得到 A<u>C</u>G 中 C&gt;T → 记为 A[C&gt;T]G。</li>
+        </ul>
+        <p>把一个肿瘤样本里所有单碱基替换都这样归类并计数，就得到一个长度为 96 的向量 \(\mathbf{v}\)。多个样本的向量并排，就组成第 6 关的矩阵 \(V\)。</p>
+      </div>
+      <p>除了 SBS，COSMIC 还定义了双碱基替换（DBS）和小片段插入缺失（ID）等签名类型，思路类似：先按类别计数，再分解。</p>
+
+      <div class="card">
+        <h3>📇 第 5 关速查卡片</h3>
+        <ul>
+          <li>损伤来源：紫外线、烟草、内源脱氨、APOBEC、复制错误等。</li>
+          <li>修复通路：MMR、BER、NER、HR，缺陷会留下特定突变模式。</li>
+          <li>配对测序：肿瘤 vs 同一病人正常样本，区分体细胞突变与胚系变异。</li>
+          <li>流程：测序 → BWA 比对 → GATK 预处理 → Mutect2 检测 → VCF/MAF。</li>
+          <li>SBS-96：6 种替换 × 前一碱基 4 种 × 后一碱基 4 种 = 96。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>为什么要同时测正常样本？</li>
+          <li>序列 T<u>G</u>A 中 G 变成 T，应归入哪种替换类型？</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. 用来排除遗传来的胚系变异，找出肿瘤特有的体细胞突变。</p>
+          <p>2. G&gt;T 改写到互补链为 C&gt;A；两边碱基互补反向后，T_A 变成 T_A，所以记为 T[C&gt;A]A。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 5 关的精选视频</a>
+      </div>
+    </section>
+
+    <!-- ======================= 第 6 关 ======================= -->
+    <section class="level" id="lv6" style="--h:var(--c2)">
+      <h2><span class="no">第 6 关</span>肿瘤突变签名 · 算法与临床解读</h2>
+      <p class="goal"><strong>本关目标（重点关）：</strong>用「果汁配方」的直觉理解非负矩阵分解（NMF），弄懂它的目标函数和如何选择签名个数 \(K\)，学会把单个样本拟合到 COSMIC 签名，并用余弦相似度做匹配，最后对照经典临床签名。</p>
+
+      <h3 id="lv6-1">6.1 非负矩阵分解（NMF）：只能加、不能减的配方</h3>
+      <p>每个肿瘤的突变谱，通常是多种致突变过程共同作用的结果。NMF 的任务就是：从很多样本的突变谱里，自动找出这些「基本过程」（签名），以及每个样本里各个过程各贡献了多少。</p>
+      <div class="math-block">\[ V_{96 \times N} \approx W_{96 \times K}\, H_{K \times N}, \qquad W \ge 0,\ H \ge 0 \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(V\)</b>：观测到的突变谱矩阵。96 行对应 96 种三碱基突变类别，\(N\) 列对应 \(N\) 个样本。每个格子是该样本在该类别中的突变个数。</li>
+          <li><b>\(W\)</b>：签名矩阵。\(K\) 列，每一列是一个签名，也就是一种致突变过程在 96 类中的「偏好分布」。</li>
+          <li><b>\(H\)</b>：暴露（exposure）矩阵。\(K\) 行 \(N\) 列，表示每个样本里每个签名贡献了多少突变。</li>
+          <li><b>\(K\)</b>：签名个数，需要事先选择或通过比较确定。</li>
+          <li><b>\(W \ge 0,\ H \ge 0\)</b>：所有数都不能是负数。突变个数不能是负的，贡献量也不能是负的。</li>
+          <li><b>\(\approx\)</b>：分解是近似的，允许有一定误差。</li>
+          <li><b>为什么「非负」重要：</b>不允许减法，意味着每个样本只能由若干签名「叠加」而成，结果更容易解释成「几种过程各贡献多少」。</li>
+        </ul>
+      </div>
+      <div class="analogy">🍹 <strong>类比：果汁配方。</strong>桌上有很多杯混合果汁（样本），每杯的成分比例不同。NMF 就像在不知道配方的情况下，反推出「原来有几种基础果汁（签名）」，以及「每杯里每种基础果汁倒了多少（暴露）」。因为果汁只能往里加、不能倒出来，所以配方里的量都不是负数。</div>
+      <figure>
+        <svg viewBox="0 0 860 300" role="img" aria-label="NMF 矩阵分解示意图">
+          <text x="150" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">V：样本突变谱</text>
+          <text x="455" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">W：签名</text>
+          <text x="720" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">H：每个样本的贡献</text>
+          <!-- V -->
+          <g stroke="var(--fig-line)">
+            <rect x="60" y="50" width="180" height="220" fill="var(--surface)"/>
+            <path d="M120 50 V270 M180 50 V270 M60 105 H240 M60 160 H240 M60 215 H240"/>
+          </g>
+          <g font-size="14" text-anchor="middle" fill="var(--fig-ink)">
+            <text x="90" y="83">6</text><text x="150" y="83">2</text><text x="210" y="83">4</text>
+            <text x="90" y="138">4</text><text x="150" y="138">3</text><text x="210" y="138">5</text>
+            <text x="90" y="193">3</text><text x="150" y="193">6</text><text x="210" y="193">9</text>
+            <text x="90" y="248">2</text><text x="150" y="248">4</text><text x="210" y="248">6</text>
+          </g>
+          <text x="150" y="290" text-anchor="middle" font-size="12" fill="var(--fig-muted)">行 = 突变类别，列 = 样本</text>
+          <text x="285" y="168" text-anchor="middle" font-size="26" fill="var(--fig-ink)">≈</text>
+          <!-- W -->
+          <g stroke="var(--fig-line)">
+            <rect x="380" y="50" width="150" height="220" fill="var(--surface)"/>
+            <path d="M455 50 V270 M380 105 H530 M380 160 H530 M380 215 H530"/>
+          </g>
+          <rect x="380" y="50" width="75" height="220" fill="color-mix(in oklab,var(--c1) 14%,transparent)"/>
+          <rect x="455" y="50" width="75" height="220" fill="color-mix(in oklab,var(--c3) 16%,transparent)"/>
+          <g font-size="14" text-anchor="middle" fill="var(--fig-ink)">
+            <text x="417" y="83">2</text><text x="492" y="83">0</text>
+            <text x="417" y="138">1</text><text x="492" y="138">1</text>
+            <text x="417" y="193">0</text><text x="492" y="193">3</text>
+            <text x="417" y="248">0</text><text x="492" y="248">2</text>
+          </g>
+          <text x="417" y="290" text-anchor="middle" font-size="12" fill="var(--c1)">签名 1</text>
+          <text x="492" y="290" text-anchor="middle" font-size="12" fill="var(--c3)">签名 2</text>
+          <text x="555" y="168" text-anchor="middle" font-size="26" fill="var(--fig-ink)">×</text>
+          <!-- H -->
+          <g stroke="var(--fig-line)">
+            <rect x="610" y="95" width="220" height="110" fill="var(--surface)"/>
+            <path d="M683 95 V205 M757 95 V205 M610 150 H830"/>
+          </g>
+          <rect x="610" y="95" width="220" height="55" fill="color-mix(in oklab,var(--c1) 14%,transparent)"/>
+          <rect x="610" y="150" width="220" height="55" fill="color-mix(in oklab,var(--c3) 16%,transparent)"/>
+          <g font-size="14" text-anchor="middle" fill="var(--fig-ink)">
+            <text x="646" y="128">3</text><text x="720" y="128">1</text><text x="793" y="128">2</text>
+            <text x="646" y="183">1</text><text x="720" y="183">2</text><text x="793" y="183">3</text>
+          </g>
+          <text x="600" y="128" text-anchor="end" font-size="12" fill="var(--c1)">签名 1</text>
+          <text x="600" y="183" text-anchor="end" font-size="12" fill="var(--c3)">签名 2</text>
+          <text x="720" y="230" text-anchor="middle" font-size="12" fill="var(--fig-muted)">列 = 样本，行 = 签名</text>
+        </svg>
+        <figcaption>图 8 · NMF：把「样本 × 突变类别」的大表拆成「签名」和「每个样本中各签名的贡献」（数字与下面例题对应）</figcaption>
+      </figure>
+      <div class="toy">
+        <div class="t">🧮 小数字例题：手算一次矩阵乘法，验证 \(V = WH\)</div>
+        <p>为了好算，用 4 种突变类别、3 个样本、2 个签名（真实分析是 96 类）。</p>
+        <p>\( W = \begin{pmatrix} 2 & 0 \\ 1 & 1 \\ 0 & 3 \\ 0 & 2 \end{pmatrix},\quad H = \begin{pmatrix} 3 & 1 & 2 \\ 1 & 2 & 3 \end{pmatrix} \)</p>
+        <p>矩阵乘法规则：结果第 \(i\) 行第 \(j\) 列 = \(W\) 的第 \(i\) 行 与 \(H\) 的第 \(j\) 列「对应相乘再相加」。</p>
+        <ul>
+          <li>样本 1、类别 1：\(2 \times 3 + 0 \times 1 = 6\)</li>
+          <li>样本 1、类别 2：\(1 \times 3 + 1 \times 1 = 4\)</li>
+          <li>样本 1、类别 3：\(0 \times 3 + 3 \times 1 = 3\)</li>
+          <li>样本 1、类别 4：\(0 \times 3 + 2 \times 1 = 2\)</li>
+          <li>样本 2：\(2\cdot1 + 0\cdot2 = 2\)；\(1\cdot1 + 1\cdot2 = 3\)；\(0\cdot1 + 3\cdot2 = 6\)；\(0\cdot1 + 2\cdot2 = 4\)</li>
+          <li>样本 3：\(2\cdot2 + 0\cdot3 = 4\)；\(1\cdot2 + 1\cdot3 = 5\)；\(0\cdot2 + 3\cdot3 = 9\)；\(0\cdot2 + 2\cdot3 = 6\)</li>
+        </ul>
+        <p>所以 \( WH = \begin{pmatrix} 6 & 2 & 4 \\ 4 & 3 & 5 \\ 3 & 6 & 9 \\ 2 & 4 & 6 \end{pmatrix} \)。</p>
+        <p><strong>怎么读：</strong>样本 1 = 3 份签名 1 + 1 份签名 2。签名 1 主要贡献第 1、2 类突变，签名 2 主要贡献第 3、4 类突变。真实的 NMF 就是反过来：已知 \(V\)，寻找合适的 \(W\) 和 \(H\)。</p>
+      </div>
+
+      <h3 id="lv6-2">6.2 两大目标函数与乘法更新</h3>
+      <p>「合适」的意思是让 \(WH\) 尽量接近 \(V\)。衡量差距有两种常用方式：</p>
+      <div class="math-block">\[ \left\lVert V - WH \right\rVert_{F}^{2} = \sum_{i,j}\left(V_{ij} - (WH)_{ij}\right)^{2} \]</div>
+      <div class="math-block">\[ D_{\mathrm{KL}}(V \,\|\, WH) = \sum_{i,j}\left[ V_{ij}\,\ln\frac{V_{ij}}{(WH)_{ij}} - V_{ij} + (WH)_{ij} \right] \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>Frobenius 范数平方</b>：把每个格子的「真实值 − 重构值」平方后全部加起来。差得越多，值越大。它隐含假设误差大致是对称的、方差相近的。</li>
+          <li><b>广义 KL 散度</b>：另一种衡量差距的方法，适合计数数据。突变计数常被看作服从泊松分布，而这个目标函数正好对应「泊松计数」的统计假设。</li>
+          <li><b>\(\lVert \cdot \rVert_F\)</b>：把矩阵里所有元素当作一个长向量，求长度。</li>
+          <li><b>怎么选：</b>突变签名分析中常用 KL 散度或泊松模型（如 SigProfilerExtractor 默认使用泊松模型）；两者都要求结果非负。</li>
+        </ul>
+      </div>
+      <h4>乘法更新法则（直觉）</h4>
+      <div class="math-block">\[ H \leftarrow H \odot \frac{W^{\top} V}{W^{\top} W H}, \qquad W \leftarrow W \odot \frac{V H^{\top}}{W H H^{\top}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\odot\)</b> 和分数线：都是「对应位置」逐个相乘、逐个相除，不是普通的矩阵乘除。</li>
+          <li><b>做法：</b>先随机给 \(W\)、\(H\) 填上非负数，然后轮流更新：固定一个，调整另一个。</li>
+          <li><b>直觉：</b>每一项都会乘上一个「修正系数」。如果当前重构偏小，系数大于 1，就把这个数调大；偏大，系数小于 1，就调小；刚好吻合时系数为 1，不再变化。</li>
+          <li><b>为什么用乘法：</b>原来是非负数，乘上正的系数后仍然非负，天然满足「不能是负数」的要求。</li>
+        </ul>
+      </div>
+
+      <h3 id="lv6-3">6.3 如何选择签名个数 \(K\)</h3>
+      <ul>
+        <li><strong>重构误差：</strong>\(K\) 越大，\(WH\) 越能贴近 \(V\)，误差越小。但 \(K\) 太大就会把噪声也当成签名（过拟合）。</li>
+        <li><strong>稳定性：</strong>NMF 从随机初始值出发，重复运行很多次。如果某个 \(K\) 每次都得到相似的签名，说明结果稳定。</li>
+        <li><strong>轮廓系数（Silhouette）：</strong>把多次运行得到的签名放在一起，看同一个签名在不同运行中是否聚成紧密的一团，并且与其他签名区分开。接近 1 表示稳定且分离良好。</li>
+        <li><strong>综合判断：</strong>常选择「重构误差较低，同时稳定性较高」的 \(K\)，并结合生物学解释是否合理。</li>
+      </ul>
+
+      <h3 id="lv6-4">6.4 单样本签名拟合：deconstructSigs 与 NNLS</h3>
+      <p>如果已经有了一套参考签名（如 COSMIC），就可以不再从头分解，而是直接问：<strong>这个样本的突变谱，可以由哪些已知签名、各按多少比例组成？</strong>这叫签名拟合或 refitting。</p>
+      <div class="math-block">\[ \min_{\mathbf{h} \ge 0}\ \left\lVert \mathbf{v} - W_{\text{COSMIC}}\,\mathbf{h} \right\rVert_{2}^{2} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{v}\)</b>：一个样本的 96 维突变谱。</li>
+          <li><b>\(W_{\text{COSMIC}}\)</b>：COSMIC 参考签名组成的矩阵，每一列是一个已知签名。</li>
+          <li><b>\(\mathbf{h}\)</b>：要求解的「配方」，即每个参考签名贡献多少。</li>
+          <li><b>\(\mathbf{h} \ge 0\)</b>：贡献不能为负。</li>
+          <li><b>\(\min\)</b>：寻找让重构误差最小的 \(\mathbf{h}\)。</li>
+          <li><b>NNLS</b>：Non-Negative Least Squares，非负最小二乘，就是解这类问题的方法。deconstructSigs 会在此基础上逐步去掉贡献很小的签名，让结果更简洁。</li>
+          <li><b>注意：</b>样本突变数太少时，拟合结果不稳定。</li>
+        </ul>
+      </div>
+
+      <h3 id="lv6-5">6.5 余弦相似度：把签名和 COSMIC 对上号</h3>
+      <p>NMF 找到的签名是「新发现的模式」，需要和 COSMIC 中已知病因的签名比较，看看像哪一个。</p>
+      <div class="math-block">\[ \cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert} = \frac{\sum_{i} a_i b_i}{\sqrt{\sum_{i} a_i^{2}}\ \sqrt{\sum_{i} b_i^{2}}} \]</div>
+      <div class="explain">
+        <div class="t">🗣 白话拆解</div>
+        <ul>
+          <li><b>\(\mathbf{a}\cdot\mathbf{b}\)</b>：点积，对应位置相乘再相加。</li>
+          <li><b>\(\lVert \mathbf{a} \rVert\)</b>：向量 \(\mathbf{a}\) 的长度。</li>
+          <li><b>含义：</b>比较两个向量的「方向」是否一致，而不在乎长度（总数多少）。结果在 0 到 1 之间（非负数据），越接近 1 越相似。</li>
+          <li><b>经验：</b>余弦相似度较高（例如 0.8～0.9 以上）常被认为比较相似，但阈值并非绝对标准，还需结合肿瘤类型判断。</li>
+        </ul>
+      </div>
+      <div class="toy">
+        <div class="t">🧮 小数字例题</div>
+        <p>\(\mathbf{a} = (1, 2, 2)\)，\(\mathbf{b} = (2, 4, 4)\)：\(\mathbf{b}\) 是 \(\mathbf{a}\) 的 2 倍，方向完全相同。</p>
+        <p>\(\cos = \dfrac{1\cdot2 + 2\cdot4 + 2\cdot4}{\sqrt{1+4+4}\ \sqrt{4+16+16}} = \dfrac{18}{3 \times 6} = 1\)。</p>
+        <p>再比较 \(\mathbf{a} = (1, 0)\) 和 \(\mathbf{b} = (1, 1)\)：\(\cos = \dfrac{1}{1 \times \sqrt{2}} \approx 0.707\)，有一定相似但不完全一致。</p>
+      </div>
+
+      <h3 id="lv6-6">6.6 经典临床签名速查表</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>签名</th><th>相关过程</th><th>常见特征 / 临床意义</th></tr></thead>
+        <tbody>
+          <tr><td>SBS1</td><td>5-甲基胞嘧啶自发脱氨，与年龄（细胞分裂）相关</td><td>CpG 位点的 C&gt;T；几乎所有癌症中都可见，随年龄积累</td></tr>
+          <tr><td>SBS2 / SBS13</td><td>APOBEC 胞嘧啶脱氨酶活性</td><td>SBS2 多为 C&gt;T，SBS13 多为 C&gt;G；常见于乳腺癌、膀胱癌等</td></tr>
+          <tr><td>SBS3</td><td>同源重组修复缺陷（HRD）</td><td>平坦的突变谱；与 BRCA1/2 缺陷相关，可能提示 PARP 抑制剂等治疗机会</td></tr>
+          <tr><td>SBS4</td><td>烟草烟雾</td><td>大量 C&gt;A；常见于肺癌等与吸烟相关的癌症</td></tr>
+          <tr><td>SBS7a / SBS7b</td><td>紫外线</td><td>大量 C&gt;T；常见于黑色素瘤等皮肤癌</td></tr>
+          <tr><td>SBS6 / SBS15 / SBS26（及 SBS44 等）</td><td>DNA 错配修复缺陷（MMR）</td><td>常与微卫星不稳定相关；MMR 缺陷的肿瘤可能从免疫检查点抑制剂治疗中获益</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>提醒：</strong>签名提示的是「可能的原因」，临床决策需要结合基因检测、病理和其他检查，不能仅凭签名下结论。</p>
+
+      <div class="card">
+        <h3>📇 第 6 关速查卡片</h3>
+        <ul>
+          <li>NMF：\(V \approx WH\)，全部非负，「只能加不能减」。</li>
+          <li>\(W\) = 签名（每种过程的突变偏好），\(H\) = 每个样本中各签名的贡献。</li>
+          <li>目标函数：Frobenius 误差或广义 KL 散度（计数 / 泊松直觉）。</li>
+          <li>选 \(K\)：重构误差 + 多次运行的稳定性（轮廓系数）。</li>
+          <li>单样本拟合：非负最小二乘，deconstructSigs。</li>
+          <li>余弦相似度：比较方向，越接近 1 越像。</li>
+        </ul>
+        <h4>✍️ 自测题</h4>
+        <ol class="quiz">
+          <li>NMF 为什么要求 \(W\) 和 \(H\) 非负？</li>
+          <li>在 6.1 的例题中，样本 3 = ? 份签名 1 + ? 份签名 2。</li>
+          <li>\(K\) 选得过大，会有什么问题？</li>
+          <li>SBS4 和 SBS7a 分别与什么因素相关？</li>
+        </ol>
+        <details><summary>查看答案</summary>
+          <p>1. 突变个数和各过程的贡献都不能是负数，非负约束让结果能解释为「若干过程叠加」。</p>
+          <p>2. 2 份签名 1 + 3 份签名 2（见 \(H\) 的第 3 列）。</p>
+          <p>3. 可能把噪声也分解成签名，过拟合，且结果不稳定、难以解释。</p>
+          <p>4. SBS4 与烟草烟雾相关，SBS7a 与紫外线相关。</p>
+        </details>
+        <a class="watch-link" href="./#path">🎬 去视频版看第 6 关的精选视频</a>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <p>策展：ZY · 页面框架基于开源项目 <a href="https://github.com/limin112/bilipicks" target="_blank" rel="noopener noreferrer">BiliPicks</a>（MIT 许可）定制。本站不是 B 站官方产品。</p>
+      <p>文字讲义用于入门理解，部分公式采用常见的简化写法；具体软件实现可能在归一化、参数默认值上有所不同，请以相应软件文档和原始论文为准。</p>
+    </div>
+  </article>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var THEME_KEY = 'bilipicks_bioinfo_theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('btn-theme');
+  function paintBtn() {
+    var dark = root.classList.contains('dark');
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+  }
+  btn.onclick = function () {
+    root.classList.toggle('dark');
+    try { localStorage.setItem(THEME_KEY, root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    paintBtn();
+  };
+  paintBtn();
+
+  function escHtml(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // 目录
+  var heads = document.querySelectorAll('#content h1[id], #content section.level[id] > h2, #content h3[id]');
+  var tocList = document.getElementById('toc-list');
+  var mtocList = document.getElementById('mtoc-list');
+  var links = [];
+  for (var i = 0; i < heads.length; i++) {
+    var h = heads[i];
+    var a = document.createElement('a');
+    a.href = '#' + (h.tagName === 'H2' ? h.parentNode.id : h.id);
+    var label = '';
+    if (h.tagName === 'H2') {
+      var no = h.querySelector('.no');
+      var t = '';
+      for (var c = 0; c < h.childNodes.length; c++) {
+        if (h.childNodes[c] !== no) t += h.childNodes[c].textContent;
+      }
+      label = (no ? no.textContent.trim() + ' · ' : '') + t.replace(/\s+/g, ' ').trim();
+      a.className = 'lv';
+    } else if (h.tagName === 'H1') {
+      label = '前言';
+    } else {
+      label = h.textContent.replace(/\s+/g, ' ').trim();
+      a.className = 'sub';
+    }
+    a.textContent = label;
+    a.setAttribute('data-label', label);
+    a.setAttribute('data-target', h.tagName === 'H2' ? h.parentNode.id : h.id);
+    tocList.appendChild(a);
+    var b = a.cloneNode(true);
+    b.onclick = function () { document.getElementById('mtoc').open = false; };
+    mtocList.appendChild(b);
+    links.push(a); links.push(b);
+  }
+
+  // 阅读进度 + 当前章节高亮
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? (window.scrollY || doc.scrollTop) / max : 0;
+    bar.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+    var cur = heads[0];
+    for (var j = 0; j < heads.length; j++) {
+      if (heads[j].getBoundingClientRect().top <= 120) cur = heads[j];
+    }
+    for (var k = 0; k < links.length; k++) {
+      var curId = cur ? (cur.tagName === 'H2' ? cur.parentNode.id : cur.id) : '';
+    if (cur && links[k].getAttribute('data-target') === curId) links[k].classList.add('on');
+      else links[k].classList.remove('on');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // 公式渲染；宽公式外层包一层可横向滚动的容器
+  function renderMath() {
+    if (!window.renderMathInElement) return;
+    renderMathInElement(document.getElementById('content'), {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+    var blocks = document.querySelectorAll('#content .math-block');
+    for (var m = 0; m < blocks.length; m++) {
+      if (blocks[m].scrollWidth > blocks[m].clientWidth + 2) blocks[m].setAttribute('title', '公式较宽，可左右滑动查看');
+    }
+  }
+  function renderTocMath() {
+    renderMath();
+    if (!window.katex) return;
+    var tocLinks = document.querySelectorAll('#toc-list a, #mtoc-list a');
+    for (var q = 0; q < tocLinks.length; q++) {
+      var lab = tocLinks[q].getAttribute('data-label') || '';
+      if (lab.indexOf('\\(') < 0) continue;
+      var html = '', rest = lab, m;
+      while ((m = rest.match(/\\\(([\s\S]*?)\\\)/))) {
+        html += escHtml(rest.slice(0, m.index));
+        try { html += katex.renderToString(m[1], { throwOnError: false }); } catch (e) { html += escHtml(m[1]); }
+        rest = rest.slice(m.index + m[0].length);
+      }
+      tocLinks[q].innerHTML = html + escHtml(rest);
+    }
+  }
+  if (document.readyState === 'complete') renderTocMath();
+  else window.addEventListener('load', renderTocMath);
+})();
+</script>
+</body>
+</html>

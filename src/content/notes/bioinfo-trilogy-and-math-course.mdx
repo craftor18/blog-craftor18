@@ -1,0 +1,126 @@
+---
+title: 零基础生信三部曲（单细胞转录组 · 虚拟细胞 · 肿瘤突变签名）与直觉数学补课站
+description: 面向零数学门槛读者的生信三大方向（单细胞转录组、虚拟细胞、肿瘤突变签名）实验与算法全解析，配套 6 关「傻瓜也能听懂」高等数学补课讲义与 41 条 B 站精选入门视频，支持电脑、手机与电视端直看。
+pubDate: 2026-12-21
+category: 生物信息学
+tags: [单细胞转录组, 虚拟细胞, 肿瘤突变签名, 高等数学, 算法入门, 精选课程]
+pinned: true
+draft: false
+---
+
+<Callout type="info" title="🚀 互动课程站直达入口（已托管在本站域名下）">
+本篇是整套课程的博客总览与知识索引。如果你希望直接按关卡**看视频打卡**、**对照手算例题读完整文字讲义**、或**先补一补微积分/线代/概率/信息论**，直接点下面 4 个完整互动页面：
+
+- 🎬 **[生信三部曲 · 视频闯关课（电脑 / 手机 / 平板）](/bilipicks-bioinfo/)** —— 6 关 23 条精选 B 站入门视频，内置播放器与本地学习进度打卡
+- 📖 **[生信三部曲 · 完整文字知识版（含 KaTeX 公式与手算例题）](/bilipicks-bioinfo/notes.html)** —— 6 关实验原理 + 算法公式逐符号白话拆解 + 速查卡与自测题
+- 📐 **[零基础直觉数学补课站（微积分 · 线代 · 概率 · 信息论）](/bilipicks-bioinfo/math.html)** —— 6 关「傻瓜也能听懂」数学讲义 + 18 条神仙科普视频，逐一对应生信算法
+- 📺 **[电视 / 投影仪遥控器版](/bilipicks-bioinfo/tv.html)** —— 遥控器方向键选片、OK 播放，与网页版共用本地打卡进度
+</Callout>
+
+## 为什么做这套课程站？
+
+生物信息学最近最火、也最容易让人劝退的三个方向——**单细胞转录组（scRNA-seq）**、**虚拟细胞基础模型（AIVC / scGPT / Geneformer）**、**肿瘤突变签名（Mutational Signatures）**——往往横跨湿实验、统计建模与深度学习。很多教程要么只讲命令行调包，要么一上来就丢一页矩阵与偏导公式。
+
+这套学习站把三个方向拆成 **6 关生信主线**（以「零数学门槛讲透算法直觉」为主，兼顾实验原理），再专门配了一套 **6 关直觉数学补课**，让你看到任何一个公式都不再发怵。
+
+---
+
+## 一、推荐学习路线（数学基础薄弱也能顺着读）
+
+1. **数学打底（选修 / 随查随用）**：如果看到 $\ln(1+x)$、梯度下降、矩阵分解、$p$ 值、KL 散度觉得发懵，先打开 [📐 数学补课站](/bilipicks-bioinfo/math.html) 对应关卡花 10 分钟建立几何与图像直觉。
+2. **文字看懂直觉**：在 [📖 文字知识版](/bilipicks-bioinfo/notes.html) 里先看「一句话人话解释 + 迷你手算例题」，再扫一眼公式里的每个符号代表什么。
+3. **视频加深印象**：去 [🎬 视频闯关课](/bilipicks-bioinfo/) 按关卡刷完精选 B 站视频并打卡，电脑手机电视都能无缝接着看。
+
+---
+
+## 二、生信三部曲 · 6 关核心算法公式速览
+
+> 下面挑出三部曲里最核心的 5 组公式做快速导览；每组公式的完整逐符号拆解、原理示意图和迷你手算例题，详见 [📖 生信三部曲 · 完整文字知识版](/bilipicks-bioinfo/notes.html)。
+
+### 1. 单细胞转录组（第 1–2 关）：从 10x 液滴建库到降维聚类
+
+- **实验与双胞率**：10x Genomics 把细胞和带 Barcode 的凝胶珠包进微液滴（GEMs），液滴内细胞数服从泊松分布 $P(k) = \frac{\lambda^k e^{-\lambda}}{k!}$，上样浓度越高，两个细胞掉进同一液滴（doublet）的概率越大。
+- **LogNormalize 标准化**：消除不同细胞测序深度差异，同时把动辄上万的表达量压回可比尺度：
+
+$$
+y_{ij} = \ln\!\left(1 + \frac{x_{ij}}{\sum_{g} x_{gj}} \times 10^4\right)
+$$
+
+- **降维与聚类**：先用 **PCA** 找方差最大的正交主方向去噪，再用 **t-SNE / UMAP** 在二维平面保留局部邻居关系，最后在 kNN 图上用 **Leiden** 算法最大化模块度切分细胞亚群。
+
+### 2. 虚拟细胞（第 3–4 关）：从 Perturb-seq 扰动实验到单细胞大模型
+
+- **数据底座**：CRISPR 高通量筛选 + **Perturb-seq** 把「敲掉哪个基因」与「细胞转录组怎么变」配对记录，构成训练虚拟细胞的因果扰动数据。
+- **Transformer 自注意力（Geneformer / scGPT 核心）**：让每个基因去「关注」跟它协同调控的其他基因，权重由点积相似度经 Softmax 归一化得到：
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+$$
+
+其中 Geneformer 把细胞内基因按表达量排名编码成「句子」，scGPT 则把连续表达值分箱嵌入并做生成式预训练，从而预测未见过的基因扰动后果。
+
+### 3. 肿瘤突变签名（第 5–6 关）：从 DNA 损伤到 NMF 拆解与 COSMIC 匹配
+
+- **SBS-96 突变谱**：把单碱基替换（6 类嘧啶标准型 $\times$ 左右相邻 4$\times$4 碱基上下文）统计成 96 维非负计数向量，拼成患者突变矩阵 $V \in \mathbb{R}_{\ge 0}^{96 \times N}$。
+- **非负矩阵分解（NMF）**：把每个肿瘤样本的突变谱拆成若干个「纯加法」叠加的病因签名 $W$ 与各自暴露强度 $H$：
+
+$$
+V \approx W H \qquad (W \ge 0,\; H \ge 0), \qquad \min_{W,H \ge 0} \|V - WH\|_F^2
+$$
+
+- **COSMIC 临床匹配**：提取出未知签名后，用**余弦相似度**与 COSMIC 参考签名库比对（通常 $> 0.85$ 高度可信），识别抽烟（SBS4）、紫外线（SBS7）、APOBEC（SBS2/13）或同源重组缺陷 HRD（SBS3）等病因：
+
+$$
+\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}
+$$
+
+---
+
+## 三、生信三部曲 · 6 关 23 条精选 B 站视频清单
+
+以下 23 条视频均已集成在 [🎬 视频闯关课](/bilipicks-bioinfo/) 中，可直接在网页内点播与打卡：
+
+| 关卡 | 视频标题（B 站直达） | UP 主 | 时长 | 核心看点 |
+| --- | --- | --- | --- | --- |
+| 第 1 关 · 单细胞实验 | [秒懂单细胞测序原理与步骤](https://www.bilibili.com/video/BV1R5fGBqEFy) | 我的野生实验室 | 11:03 | 大白话串通单细胞测序原理与核心步骤 |
+| 第 1 关 · 单细胞实验 | [单细胞测序介绍与原理](https://www.bilibili.com/video/BV1H5411b7Lf) | 之发爱分享 | 15:19 | 对比 Bulk 与单细胞差异的经典入门 |
+| 第 1 关 · 单细胞实验 | [【陈巍学基因】视频56：10X genomics分析单细胞表达](https://www.bilibili.com/video/BV11r4y1C73c) | 恶魔人いう导师DrChen | 07:32 | 拆解 10x 液滴微流控、Barcode 与 UMI |
+| 第 1 关 · 单细胞实验 | [10x Genomics单细胞建库测序原理分享](https://www.bilibili.com/video/BV1Yo4y147ni) | 易研科技 | 36:49 | 样本制备、GEMs 建库到测序质控闭环 |
+| 第 2 关 · 单细胞算法 | [用最直观的方式告诉你：什么是主成分分析PCA](https://www.bilibili.com/video/BV1E5411E71z) | 时空数据小旭老师 | 24:45 | 不堆公式，用几何投影讲清 PCA 直觉 |
+| 第 2 关 · 单细胞算法 | [潜在空间可视化：PCA、t-SNE、UMAP](https://www.bilibili.com/video/BV1oH4y1c7ZR) | 技术Flow | 18:46 | 横向可视化对比三大降维算法优缺点 |
+| 第 2 关 · 单细胞算法 | [十分钟理解Umap是什么——适合反复观看学习](https://www.bilibili.com/video/BV1qB4y1p7CF) | 理智兔就是我 | 10:52 | 跳过拓扑证明，10 分钟建立 UMAP 直觉 |
+| 第 2 关 · 单细胞算法 | [50分钟入门单细胞测序：实验方法+算法原理+scanpy与seurat框架](https://www.bilibili.com/video/BV1waebz9EbB) | 生信碱移 | 52:01 | 打通质控、高变基因、聚类注释与分析框架 |
+| 第 3 关 · 虚拟细胞实验 | [手把手教你生物实验之【CRISPR筛选】](https://www.bilibili.com/video/BV1dcH56sE6s) | Cassie的生物实验室 | 04:34 | 4 分钟看懂 CRISPR 高通量基因扰动筛选 |
+| 第 3 关 · 虚拟细胞实验 | [如何看待下一个大火的Perturb-seq技术?](https://www.bilibili.com/video/BV1o5iQBhEaw) | 新格元 | 13:34 | 讲清 Perturb-seq 如何产出虚拟细胞训练数据 |
+| 第 3 关 · 虚拟细胞实验 | [Perturb-Multi技术：完整组织中基因扰动的多模态全景解析](https://www.bilibili.com/video/BV18tntz8E3f) | 晶能学院 | 19:41 | 解读 Cell 论文多模态单细胞扰动图谱 |
+| 第 4 关 · 虚拟细胞模型 | [虚拟细胞综述：来自 Cell 的最新视角](https://www.bilibili.com/video/BV1mdYXzhERy) | 陈世神 | 22:07 | 精读 Cell 重磅 AIVC 综述，建立整体直觉 |
+| 第 4 关 · 虚拟细胞模型 | [【陈巍学基因】160：AIVC 虚拟细胞（1）-- Geneformer](https://www.bilibili.com/video/BV19La86xEbQ) | 陈巍学基因 | 44:13 | 零公式拆解 Geneformer 秩值编码与 Transformer |
+| 第 4 关 · 虚拟细胞模型 | [AI+Science \| 大模型与生物医学 \| scFoundation_1](https://www.bilibili.com/video/BV1zN411G7ia) | Yo_Holly | 11:49 | 通俗讲清单细胞预训练模型如何解决稀疏性 |
+| 第 4 关 · 虚拟细胞模型 | [scGPT : 迈向生物学的基础模型 \|\| Prof.Bo Wang](https://www.bilibili.com/video/BV1ctNZeBEhY) | MCBRLab | 55:23 | scGPT 核心作者原版报告（英文） |
+| 第 5 关 · 突变签名基础 | [分子生物学：DNA损伤修复（错配/切除/重组/SOS修复）](https://www.bilibili.com/video/BV14M4y1c7oh) | 暖安老师 | 12:42 | 理清 DNA 损伤修复通路与突变源头 |
+| 第 5 关 · 突变签名基础 | [肿瘤发生的遗传理论（单克隆起源、二次打击理论等）](https://www.bilibili.com/video/BV1KT4y1u7tX) | JinXin-SX | 07:55 | 8 分钟讲透体细胞突变累积驱动肿瘤发生 |
+| 第 5 关 · 突变签名基础 | [Whole Exome Sequencing全外显子组测序](https://www.bilibili.com/video/BV1nR4y1F7pc) | FLOWHUB | 06:55 | 7 分钟看懂体细胞突变上游测序捕获流程 |
+| 第 5 关 · 突变签名基础 | [二代测序数据GATK变异检测（质控篇）](https://www.bilibili.com/video/BV1dUTTzEE5x) | 基因泡泡涵 | 08:33 | 入门 GATK 变异检测质控与突变呼出 |
+| 第 6 关 · 突变签名算法 | [简单理解：非负矩阵分解（NMF）](https://www.bilibili.com/video/BV1Jb4y1N7TR) | Bill和你一起学 | 08:37 | 8 分钟零公式讲懂 NMF「纯加法拆解」直觉 |
+| 第 6 关 · 突变签名算法 | [非负矩阵分解NMF（原理讲解和应用实例）](https://www.bilibili.com/video/BV1ab421J7BP) | 医学僧的科研日记 | 12:57 | 结合生信场景巩固 NMF 的 K 值选择与解读 |
+| 第 6 关 · 突变签名算法 | [肿瘤体细胞突变数据库COSMIC的介绍及使用](https://www.bilibili.com/video/BV19M4y1A7C4) | 分子科普小feng子 | 47:32 | 系统介绍 COSMIC 突变签名病因与临床意义 |
+| 第 6 关 · 突变签名算法 | [突变特征分析之deconstructSigs](https://www.bilibili.com/video/BV1hc411u7YW) | 集思慧远生物云 | 23:36 | 演示单样本突变谱拟合 COSMIC 签名组合 |
+
+---
+
+## 四、零基础直觉数学补课 · 6 关地图与 18 条精选视频
+
+专为「微积分、线代、概率统计快忘光了」的读者准备。每一关在 [📐 零基础直觉数学补课站](/bilipicks-bioinfo/math.html) 里都配了**手算小例题、原理图与页内视频播放器**，并且明确标出了它对应生信里的哪一步：
+
+| 数学关卡 | 核心直觉 | 对应生信算法 | 精选 B 站视频 |
+| --- | --- | --- | --- |
+| 第 1 关 · 函数、对数与指数 | 把「乘除变加减」、压缩超大动态范围、Softmax 变概率 | 单细胞 LogNormalize、Transformer 注意力 | [对数是怎么被发明的](https://www.bilibili.com/video/BV12PnR6DEg1) · [自然常数 e](https://www.bilibili.com/video/BV1t3411p7Kn) · [Softmax 搞笑教程](https://www.bilibili.com/video/BV1Cw411C71D) |
+| 第 2 关 · 微积分上（导数与梯度） | 瞬时变化率、偏导数与「蒙眼下山」梯度下降 | t-SNE / UMAP 优化、大模型训练、NMF 迭代 | [导数到底咋回事](https://www.bilibili.com/video/BV1Ji421r75X) · [3Blue1Brown 微积分的本质](https://www.bilibili.com/video/BV1qW411N7FU) · [3D 可视化梯度下降](https://www.bilibili.com/video/BV18P4y1j7uH) |
+| 第 3 关 · 微积分下（积分与面积） | 把曲线切碎再相加的「无限加法」、概率密度下面积为 1 | 连续分布概率、t 分布长尾理解 | [微积分基本定理图解](https://www.bilibili.com/video/BV1qo4y1G7Da) · [3Blue1Brown 积分分P](https://www.bilibili.com/video/BV1qW411N7FU) · [不定积分与定积分](https://www.bilibili.com/video/BV1NRS3YzEwh) |
+| 第 4 关 · 线性代数（向量与矩阵） | 空间投影、点积与余弦相似度、矩阵乘法、特征值分解 | PCA 降维、Attention 矩阵运算、NMF、COSMIC 匹配 | [3Blue1Brown 线性代数的本质（向量/矩阵乘法/特征值）](https://www.bilibili.com/video/BV1ib411t7YR) |
+| 第 5 关 · 概率与统计 | 期望方差、正态/泊松/长尾 t 分布、假设检验与 $p$ 值 | 10x 泊松双胞、高变基因筛选、差异表达检验 | [10 分钟入门正态分布](https://www.bilibili.com/video/BV1EY411w7j1) · [泊松分布怎么用](https://www.bilibili.com/video/BV1B54y1s7Ud) · [假设检验与 p 值](https://www.bilibili.com/video/BV1em42177eA) |
+| 第 6 关 · 信息论与距离 | 信息熵（惊喜度）、交叉熵、KL 散度（两个分布有多像） | t-SNE / UMAP 损失函数、大模型预训练、KL-NMF | [如何理解信息熵](https://www.bilibili.com/video/BV1oX4y1w7aG) · [熵/交叉熵/KL 散度关系](https://www.bilibili.com/video/BV1mkgwzZEN9) · [10 分钟搞定 KL 散度](https://www.bilibili.com/video/BV1r6jHzpE1J) |
+
+<Callout type="tip" title="学习小贴士">
+所有互动页面的视频进度打卡均保存在当前浏览器本地（<code>localStorage</code>），无需登录、不收集任何数据；每个互动页右上角都有 <strong>← 返回博客</strong> 入口，随时可以切回 ZY の生信笔记继续阅读其他笔记。
+</Callout>
