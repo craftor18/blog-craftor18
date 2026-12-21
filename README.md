@@ -83,6 +83,19 @@ GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完
 可选环境变量：`OAUTH_SCOPE`（默认 `public_repo,read:user`，仓库改为私有时改成 `repo,read:user`）、`OAUTH_ALLOWED_ORIGINS`（允许接收登录结果的后台地址，默认 craftor18.top / www / craftor18.github.io / localhost:4321）。
 备用：「Sign In Using Access Token」，用 fine-grained token（只勾选本仓库，Contents: Read and write）登录，token 只保存在你自己浏览器里。
 
+### 🩺 博客健康状态（/admin/health/）
+
+后台快捷坞里有「🩺 健康状态」，打开 <https://craftor18.top/admin/health/>（GitHub Pages 镜像为 `/blog-craftor18/admin/health/`）。
+页面读取仓库里的静态数据 `src/data/health-status.json`，展示正式站 / 镜像站关键路径、HTTP→HTTPS 跳转、证书与域名到期倒计时、关键 GitHub Actions 最近一次运行，以及最近若干次巡检历史。所有时间均为北京时间（UTC+8）。
+
+数据由固定脚本采集，**不调用 AI、不消耗 token**：
+
+```bash
+npm run health:collect   # 写入 src/data/health-status.json，保留最近 48 次
+```
+
+GitHub Actions 工作流 `.github/workflows/health-status.yml` 每天北京时间 08:30 自动运行，也可在 Actions 页手动触发。采集结果有变化时由 `github-actions[bot]` 提交到 `main`，随后走现有的 Pages / Vercel 自动部署。域名 RDAP / WHOIS 若超时或被限流，会保留上次有效到期时间并标明「沿用上次有效值」，不会让整次采集失败。
+
 **上传 Markdown 文件直接变成文章**
 
 后台左侧「素材 / Assets」→ 选择「📥 上传 Markdown → 学习笔记」或「📥 上传 Markdown → 工作日志」→ Upload（或直接把 .md 拖进去）。
@@ -160,5 +173,5 @@ src/
   styles/global.css     主题与全局样式
 public/admin/           后台（config.yml）
 api/                    Vercel 函数：后台 GitHub 登录（OAuth）
-scripts/                copy-cms / notion-sync / verify
+scripts/                copy-cms / notion-sync / collect-health / verify
 ```
