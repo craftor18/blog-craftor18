@@ -42,6 +42,7 @@ const PAGES = [
   ['search', '/search/?q=' + encodeURIComponent('比对')],
   ['about', '/about/'],
   ['admin', '/admin/'],
+  ['admin-health', '/admin/health/'],
   ['404', '/this-page-does-not-exist/'],
 ];
 const VIEWPORTS = [

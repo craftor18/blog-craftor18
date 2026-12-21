@@ -336,4 +336,4 @@ html body .main > .container > .inner:has(> .buttons) img.logo { border-radius: 
 .zy-dock .zy-dock-main:hover { filter: saturate(1.2); background: linear-gradient(120deg, #ffb547 0%, #e8890c 45%, #38bdf8 100%); }
 .zy-dock-toggle { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--zy-line); background: none; cursor: pointer; color: #e8890c; font-size: 15px; }
 .zy-dock.closed a { display: none; }
-@media (max-width: 600px) { .zy-dock a:not(.zy-dock-main) { display: none; } }
+@media (max-width: 600px) { .zy-dock a:not(.zy-dock-main):not(.zy-dock-keep) { display: none; } }

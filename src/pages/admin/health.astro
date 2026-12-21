@@ -1,0 +1,266 @@
+---
+// 🩺 博客健康状态（后台子页面 /admin/health/）
+// 数据来自仓库静态文件 src/data/health-status.json，由定时脚本采集，页面本身不发起巡检、不消耗 AI token。
+import '../../styles/global.css';
+import '../../styles/sao.css';
+import { SITE } from '../../site.config';
+import { withBase } from '../../utils/base';
+import health from '../../data/health-status.json';
+import {
+  LEVEL_LABEL,
+  daysText,
+  formatCst,
+  ms,
+  workflowConclusionText,
+  workflowStatusText,
+  type HealthFile,
+  type HealthLevel,
+} from '../../utils/health';
+
+const data = health as HealthFile;
+const latest = data.latest;
+const overall = (latest?.overall || 'warn') as HealthLevel;
+const overallLabel = latest ? LEVEL_LABEL[overall] : '尚未采集';
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-scene="aincrad">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>博客健康状态 · {SITE.title} 后台</title>
+  <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+  <script is:inline>
+    try { var t = localStorage.getItem('theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'; var s = localStorage.getItem('scene'); if (s) document.documentElement.dataset.scene = s; } catch (e) {}
+  </script>
+</head>
+<body class="health">
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="back" href={withBase('/admin/')}>← 返回后台</a>
+    <h1><span class="dia" aria-hidden="true"></span>博客健康状态 <small>Health · UTC+8</small></h1>
+    <a class="back" href={withBase('/admin/import/')}>Markdown 导入工坊</a>
+    <a class="back" href={withBase('/')} target="_blank" rel="noopener">查看博客 ↗</a>
+  </header>
+
+  <main class="wrap">
+    {!latest ? (
+      <section class="card card-pad empty">
+        <h2>还没有巡检数据</h2>
+        <p>仓库里的 <code>src/data/health-status.json</code> 尚未写入结果。合并后可由 GitHub Actions 定时任务采集，也可以在本地运行 <code>npm run health:collect</code>。</p>
+      </section>
+    ) : (
+      <>
+        <section class={`card card-pad hero level-${overall}`}>
+          <p class="kicker">最近一次巡检 · 北京时间</p>
+          <div class="hero-row">
+            <div>
+              <h2 class="status-title">{overallLabel}</h2>
+              <p class="summary">{latest.summary}</p>
+            </div>
+            <dl class="hero-meta">
+              <div><dt>巡检时间</dt><dd><time datetime={latest.collectedAt}>{latest.collectedAtCst || formatCst(latest.collectedAt)}</time></dd></div>
+              <div><dt>时区</dt><dd>北京时间（UTC+8）</dd></div>
+              <div><dt>历史条数</dt><dd>{data.history.length} / {data.historyLimit}</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <article class={`card card-pad level-${latest.tls.level}`}>
+            <h3>HTTPS 证书</h3>
+            <p class="big">{daysText(latest.tls.daysRemaining)}</p>
+            <p class="muted">剩余有效期 · {LEVEL_LABEL[latest.tls.level]}{latest.tls.stale ? ' · 沿用上次结果' : ''}</p>
+            <ul class="kv">
+              <li><span>主机</span><b>{latest.tls.host}</b></li>
+              <li><span>颁发者</span><b>{latest.tls.issuer || '—'}</b></li>
+              <li><span>生效</span><b>{latest.tls.validFromCst || formatCst(latest.tls.validFrom)}</b></li>
+              <li><span>到期</span><b>{latest.tls.validToCst || formatCst(latest.tls.validTo)}</b></li>
+            </ul>
+            {latest.tls.error && <p class="hint">{latest.tls.error}</p>}
+            {latest.tls.level !== 'ok' && latest.tls.daysRemaining != null && latest.tls.daysRemaining <= 21 && (
+              <p class="hint warn">证书将在 {daysText(latest.tls.daysRemaining)} 内到期，请留意自动续期是否成功。</p>
+            )}
+          </article>
+
+          <article class={`card card-pad level-${latest.domain.level}`}>
+            <h3>域名到期</h3>
+            <p class="big">{daysText(latest.domain.daysRemaining)}</p>
+            <p class="muted">剩余有效期 · {LEVEL_LABEL[latest.domain.level]} · {latest.domain.lookupStatus === 'fresh' ? '本次查询成功' : latest.domain.lookupStatus === 'stale' ? '沿用上次有效值' : '暂无有效结果'}</p>
+            <ul class="kv">
+              <li><span>域名</span><b>{latest.domain.domain}</b></li>
+              <li><span>到期时间</span><b>{latest.domain.expiresAtCst || formatCst(latest.domain.expiresAt)}</b></li>
+              <li><span>数据来源</span><b>{latest.domain.source || '—'}</b></li>
+            </ul>
+            {latest.domain.error && <p class="hint">{latest.domain.error}</p>}
+            {latest.domain.level !== 'ok' && latest.domain.daysRemaining != null && latest.domain.daysRemaining <= 30 && (
+              <p class="hint warn">域名将在 {daysText(latest.domain.daysRemaining)} 内到期，请提前续费。</p>
+            )}
+          </article>
+        </section>
+
+        <section class="card card-pad">
+          <h3>正式站 {latest.production.origin}</h3>
+          <p class="muted">关键路径的 HTTP 状态、首字节时间（TTFB）与总耗时。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>路径</th><th>状态</th><th>HTTP</th><th>TTFB</th><th>总耗时</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                {latest.production.endpoints.map((ep) => (
+                  <tr class={ep.ok ? 'ok' : 'bad'}>
+                    <td><a href={ep.url} target="_blank" rel="noopener">{ep.label}</a></td>
+                    <td>{ep.ok ? '正常' : '异常'}</td>
+                    <td>{ep.status || '—'}</td>
+                    <td>{ms(ep.ttfbMs)}</td>
+                    <td>{ms(ep.totalMs)}</td>
+                    <td>{ep.error || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul class="kv compact">
+            <li>
+              <span>HTTP → HTTPS</span>
+              <b>{latest.httpToHttps.ok ? `正常 · ${latest.httpToHttps.status} → ${latest.httpToHttps.location}` : latest.httpToHttps.error}</b>
+            </li>
+            <li>
+              <span>www 跳转</span>
+              <b>{latest.wwwRedirect.ok ? `正常 · ${latest.wwwRedirect.status} → ${latest.wwwRedirect.location}` : latest.wwwRedirect.error}</b>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card card-pad">
+          <h3>GitHub Pages 镜像</h3>
+          <p class="muted">{latest.mirror.origin}</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>路径</th><th>状态</th><th>HTTP</th><th>TTFB</th><th>总耗时</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                {latest.mirror.endpoints.map((ep) => (
+                  <tr class={ep.ok ? 'ok' : 'bad'}>
+                    <td><a href={ep.url} target="_blank" rel="noopener">{ep.label}</a></td>
+                    <td>{ep.ok ? '正常' : '异常'}</td>
+                    <td>{ep.status || '—'}</td>
+                    <td>{ms(ep.ttfbMs)}</td>
+                    <td>{ms(ep.totalMs)}</td>
+                    <td>{ep.error || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <h3>GitHub Actions</h3>
+          <p class="muted">各关键工作流最近一次运行。时间已换算为北京时间。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>工作流</th><th>状态</th><th>结果</th><th>更新时间</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                {latest.workflows.map((wf) => (
+                  <tr class={wf.level === 'ok' ? 'ok' : 'bad'}>
+                    <td>{wf.url ? <a href={wf.url} target="_blank" rel="noopener">{wf.label}</a> : wf.label}</td>
+                    <td>{workflowStatusText(wf.status, wf.found)}</td>
+                    <td>{workflowConclusionText(wf.conclusion, wf.found, wf.status)}</td>
+                    <td>{wf.updatedAtCst || formatCst(wf.updatedAt)}</td>
+                    <td>{wf.error || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <h3>最近巡检历史</h3>
+          <p class="muted">最多保留 {data.historyLimit} 次，便于对照趋势。时间为北京时间。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>时间</th><th>总体</th><th>正式站首页</th><th>镜像首页</th><th>证书剩余</th><th>域名剩余</th><th>摘要</th></tr>
+              </thead>
+              <tbody>
+                {data.history.map((row) => (
+                  <tr class={row.overall === 'ok' ? 'ok' : 'bad'}>
+                    <td><time datetime={row.collectedAt}>{row.collectedAtCst || formatCst(row.collectedAt)}</time></td>
+                    <td>{LEVEL_LABEL[row.overall] || row.overall}</td>
+                    <td>{row.productionHomeStatus || '—'}{row.productionHomeTotalMs != null ? ` · ${row.productionHomeTotalMs} ms` : ''}</td>
+                    <td>{row.mirrorHomeStatus || '—'}</td>
+                    <td>{daysText(row.tlsDaysRemaining)}</td>
+                    <td>{daysText(row.domainDaysRemaining)}</td>
+                    <td>{row.summary}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </>
+    )}
+  </main>
+
+  <style is:global>
+    .health { min-height: 100vh; display: block; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px clamp(12px, 3vw, 28px); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar h1 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; flex: 1; min-width: 14em; }
+    .topbar h1 small { font-size: .68rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .dia { width: 12px; height: 12px; transform: rotate(45deg); background: var(--grad); box-shadow: 0 0 10px var(--hud-glow); border-radius: 2px; }
+    .back { font-size: .88rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); text-decoration: none !important; }
+    .back:hover { border-color: var(--primary); color: var(--primary-ink); }
+    .wrap { display: grid; gap: 16px; padding: 16px clamp(12px, 3vw, 28px) 48px; max-width: 1180px; margin: 0 auto; }
+    .wrap > * { min-width: 0; }
+    .hero { background-image: var(--grad-soft); }
+    .kicker { margin: 0 0 8px; color: var(--muted); font-size: .82rem; letter-spacing: .08em; }
+    .hero-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: start; }
+    .status-title { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); }
+    .summary { margin: 8px 0 0; color: var(--text-2); }
+    .hero-meta { margin: 0; display: grid; gap: 8px; min-width: 220px; }
+    .hero-meta div { display: grid; gap: 2px; }
+    .hero-meta dt { font-size: .75rem; color: var(--muted); }
+    .hero-meta dd { margin: 0; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+    h3 { margin: 0 0 8px; }
+    .big { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: .02em; }
+    .muted { color: var(--muted); }
+    .kv { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+    .kv li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed var(--border); padding-top: 8px; font-size: .9rem; }
+    .kv span { color: var(--muted); }
+    .kv b { font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+    .kv.compact { margin-top: 16px; }
+    .hint { margin: 12px 0 0; font-size: .86rem; color: var(--text-2); }
+    .hint.warn { color: #b45309; }
+    :root[data-theme='dark'] .hint.warn { color: #fcd34d; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+    th { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 720px) {
+      .topbar { align-items: flex-start; }
+      .topbar h1 { flex: 1 1 100%; min-width: 0; font-size: 1.05rem; }
+      .topbar h1 small { display: none; }
+      .kv li { flex-direction: column; align-items: flex-start; }
+      .kv b { text-align: left; }
+    }
+    td a { color: var(--primary-ink); }
+    tr.ok td:nth-child(2) { color: #15803d; font-weight: 700; }
+    tr.bad td:nth-child(2) { color: #b45309; font-weight: 700; }
+    :root[data-theme='dark'] tr.ok td:nth-child(2) { color: #86efac; }
+    :root[data-theme='dark'] tr.bad td:nth-child(2) { color: #fcd34d; }
+    .level-ok { box-shadow: inset 4px 0 0 #16a34a; }
+    .level-warn { box-shadow: inset 4px 0 0 #d97706; }
+    .level-error { box-shadow: inset 4px 0 0 #dc2626; }
+    .empty h2 { margin-top: 0; }
+    code { font-family: var(--font-mono); font-size: .86em; }
+  </style>
+</body>
+</html>
