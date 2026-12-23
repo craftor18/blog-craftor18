@@ -1,11 +1,51 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
+      "title": "An in-silico pipeline for miRNA therapeutic identification, ranking and functional assessment in solid tumour cancers",
+      "summary": "bioRxiv。摘要摘录：RNA therapeutics are clinically established, and advances in lipid nanoparticle and vesicle-based delivery have shifted the principal bottleneck in therapeutic microRNA (miRNA) development from delivery to candidate…",
+      "source": "bioRxiv",
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774147v1"
+    },
+    {
+      "rank": 2,
+      "title": "Sampling Depth Drives Mechanism-of-Action Classification Accuracy in a Controlled Cross-Platform Evaluation of Fixed- and Live-Cell Painting",
+      "summary": "bioRxiv。摘要摘录：Image-based morphological profiling can predict compound mechanisms of action (MoA). Fixed-cell Cell Painting is well established, whereas live-cell imaging captures dynamic responses but typically samples few imaging…",
+      "source": "bioRxiv",
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774172v1"
+    },
+    {
+      "rank": 3,
+      "title": "PeakSig: a web server for genomic interval enrichment and locus-level regulatory annotation",
+      "summary": "bioRxiv。摘要摘录：Epigenomic profiling generates large collections of regulatory genomic intervals, whose biological interpretation can benefit from comparisons with tissue- and cell-type-specific reference datasets. The growing number…",
+      "source": "bioRxiv",
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774452v1"
+    },
+    {
+      "rank": 4,
+      "title": "A structural atlas of catalytic-site organisation across the human papain fold",
+      "summary": "bioRxiv。摘要摘录：Human papain-fold proteins catalyse reactions ranging from peptide-bond hydrolysis to protein crosslinking and acyl transfer, yet how a common fold accommodates this functional diversity remains poorly understood. Here,…",
+      "source": "bioRxiv",
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773859v1"
+    },
+    {
+      "rank": 5,
+      "title": "Our Losses, Your Gain: GPU-powered contrastive learning protocols to dissect chemical space",
+      "summary": "bioRxiv。摘要摘录：Molecular fingerprints are arguably the most widely used molecular representation method in cheminformatics, but they are sparse, high-dimensional, and cannot be easily inverted, which makes them inconvenient as…",
+      "source": "bioRxiv",
+      "published": "2026-12-21",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774526v1"
+    },
+    {
+      "rank": 6,
       "title": "Scoring-Function Decomposition Reveals Divergent Binding-Site Rankings in RNA-Targeted Virtual Screening of SARS-CoV-2 SL4",
       "summary": "bioRxiv。摘要摘录：RNA-targeted virtual screening is confounded by heterogeneous binding sites and empirical scoring functions, yet how these factors influence compound prioritization within a single RNA target remains poorly…",
       "source": "bioRxiv",
@@ -13,7 +53,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775582v1"
     },
     {
-      "rank": 2,
+      "rank": 7,
       "title": "SEAReg decodes multi-scale chromatin regulation from spatial epigenomics data across diverse tissues, modalities and developmental stages",
       "summary": "bioRxiv。摘要摘录：Linking tissue organization to regulatory elements and transcription factors (TFs) remains challenging using spatial epigenomic data. Here, we present SEAReg, a multi-relational heterogeneous graph…",
       "source": "bioRxiv",
@@ -21,7 +61,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775202v1"
     },
     {
-      "rank": 3,
+      "rank": 8,
       "title": "RedKinNet: exact selection of unrelated individuals from kinship networks, with selection uncertainty and composition targets",
       "summary": "bioRxiv。摘要摘录：Motivation: Many genetic analyses require the largest set of mutually unrelated individuals, a maximum independent set of the kinship network. Greedy tools may lose individuals, and enumeration becomes intractable in…",
       "source": "bioRxiv",
@@ -29,7 +69,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775252v1"
     },
     {
-      "rank": 4,
+      "rank": 9,
       "title": "Data Leakage and Evaluation Bias in Protein Function Prediction with Protein Language Models",
       "summary": "bioRxiv。摘要摘录：Protein language models (PLMs) have been widely reported to outperform traditional alignment-based methods for protein function prediction, even for sequences in the \"twilight zone\" of low sequence identity. However,…",
       "source": "bioRxiv",
@@ -37,52 +77,12 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775253v1"
     },
     {
-      "rank": 5,
+      "rank": 10,
       "title": "Ionara: A fragment-centric framework for generalizable and adaptable mass spectrometry spectrum prediction",
       "summary": "bioRxiv。摘要摘录：Accurate and generalizable spectral prediction is essential for realizing the potential of mass spectrometry-based proteomics across diverse peptide chemistries and acquisition conditions. Here we introduce Ionara, a…",
       "source": "bioRxiv",
       "published": "2026-12-21",
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.774881v1"
-    },
-    {
-      "rank": 6,
-      "title": "Generative AI models imprint signatures on protein sequences",
-      "summary": "bioRxiv。摘要摘录：As AI-designed proteins increasingly enter biological research, tracing their origins is vital for provenance transparency, reliable data reuse and biosecurity oversight, yet how much origin information persists in…",
-      "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.774794v1"
-    },
-    {
-      "rank": 7,
-      "title": "Graphs of Literature Knowledge produced with LLMs unlock decades of research on the filamentous fungus Posospora anserina",
-      "summary": "bioRxiv。摘要摘录：Background A comprehensive understanding of existing literature is essential for developing critical and innovative thinking. The emergence of Large Language Models (LLMs) marks a significant shift in how scientific…",
-      "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.774469v1"
-    },
-    {
-      "rank": 8,
-      "title": "Serving Rescoring, Localization and Quantification on One Table with Oktoberfest",
-      "summary": "bioRxiv。摘要摘录：Rescoring with predicted peptide properties increases peptide identifications, yet getting from spectra to localized modification sites and quantities still requires several separate tools. Here, we present Oktoberfest…",
-      "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775167v1"
-    },
-    {
-      "rank": 9,
-      "title": "Pooled Gaussian Models for Single-Cell Inference and Prediction",
-      "summary": "bioRxiv。摘要摘录：Predicting how cells respond to drugs and genetic perturbations, and to combinations of them, is a central goal of single-cell perturbation screens. We introduce PING (Perturbation Inference via Networked Gaussians) for…",
-      "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775337v1"
-    },
-    {
-      "rank": 10,
-      "title": "Explainable and Confidence-Aware Reverse Vaccinology for Prioritizing a MultiEpitope Vaccine Candidate against Multidrug-Resistant Elizabethkingia miricola",
-      "summary": "bioRxiv。摘要摘录：Antimicrobial resistance has increased the need for preventive strategies against emerging multidrug-resistant opportunistic pathogens, including Elizabethkingia miricola. Being an emerging opportunistic pathogen of…",
-      "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773527v1"
     }
   ]
 }
