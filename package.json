@@ -41,6 +41,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "notion:sync": "node scripts/notion-sync.mjs",
+    "health:collect": "node scripts/collect-health.mjs",
     "test:e2e": "node scripts/verify.mjs"
   }
 }

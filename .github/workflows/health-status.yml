@@ -1,0 +1,41 @@
+# 每天北京时间 08:30（UTC 00:30）采集博客健康状态，写入 src/data/health-status.json。
+# 只跑固定脚本，不调用 AI。提交到 main 后，GitHub Pages 会重新发布；
+# craftor18.top 仍由现有的 Vercel 同步处理（Git 连接或 VERCEL_TOKEN 工作流，二者只启用一种）。
+name: Blog health status
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: health-status
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Collect health snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/collect-health.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/health-status.json
+          if git diff --cached --quiet; then
+            echo '健康状态没有变化'
+            exit 0
+          fi
+          git commit -m 'content: 更新博客健康状态'
+          git push
