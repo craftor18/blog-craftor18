@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "An in-silico pipeline for miRNA therapeutic identification, ranking and functional assessment in solid tumour cancers",
-      "summary": "bioRxiv。摘要摘录：RNA therapeutics are clinically established, and advances in lipid nanoparticle and vesicle-based delivery have shifted the principal bottleneck in therapeutic microRNA (miRNA) development from delivery to candidate…",
+      "title": "SCOPE: A generative model for decoding cellular evolution from unpaired single-cell transcriptomic snapshots via Schrödinger Bridge",
+      "summary": "bioRxiv。摘要摘录：The dynamic evolution of cell fate is a fundamental scientific question in developmental biology, disease modeling, and regenerative medicine. While single-cell RNA-sequencing provides high-resolution snapshots of…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774147v1"
+      "published": "2026-12-23",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775627v1"
     },
     {
       "rank": 2,
-      "title": "Sampling Depth Drives Mechanism-of-Action Classification Accuracy in a Controlled Cross-Platform Evaluation of Fixed- and Live-Cell Painting",
-      "summary": "bioRxiv。摘要摘录：Image-based morphological profiling can predict compound mechanisms of action (MoA). Fixed-cell Cell Painting is well established, whereas live-cell imaging captures dynamic responses but typically samples few imaging…",
+      "title": "How many donors does a single-cell perturbation study need? Guaranteed bounds on responding cell proportions",
+      "summary": "bioRxiv。摘要摘录：Paired single-cell RNA sequencing studies, in which each donor contributes both treated and untreated cells, can reveal which cell types respond to a perturbation and in what proportion. Although such designs are widely…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774172v1"
+      "published": "2026-12-23",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775644v1"
     },
     {
       "rank": 3,
-      "title": "PeakSig: a web server for genomic interval enrichment and locus-level regulatory annotation",
-      "summary": "bioRxiv。摘要摘录：Epigenomic profiling generates large collections of regulatory genomic intervals, whose biological interpretation can benefit from comparisons with tissue- and cell-type-specific reference datasets. The growing number…",
+      "title": "How perturbation response scores shape follow-up selection in single-cell chemical screens",
+      "summary": "bioRxiv。摘要摘录：Single-cell chemical screens produce more candidates than can be followed up, and similar score rankings may still yield different outcomes. We retrospectively compared five scores in sciPlex3, OP3 and Tahoe-100M at…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774452v1"
+      "published": "2026-12-23",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775567v1"
     },
     {
       "rank": 4,
-      "title": "A structural atlas of catalytic-site organisation across the human papain fold",
-      "summary": "bioRxiv。摘要摘录：Human papain-fold proteins catalyse reactions ranging from peptide-bond hydrolysis to protein crosslinking and acyl transfer, yet how a common fold accommodates this functional diversity remains poorly understood. Here,…",
+      "title": "Structure-Informed Scoring Bridges the Generation-Selection Gap in Antibody-Antigen Structure Prediction",
+      "summary": "bioRxiv。摘要摘录：Protein co-folding models often sample accurate antibody-antigen complex structures, yet their confidence scores fail to reliably identify them, exposing a gap between structure generation and candidate selection. In…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773859v1"
+      "published": "2026-12-23",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775951v1"
     },
     {
       "rank": 5,
-      "title": "Our Losses, Your Gain: GPU-powered contrastive learning protocols to dissect chemical space",
-      "summary": "bioRxiv。摘要摘录：Molecular fingerprints are arguably the most widely used molecular representation method in cheminformatics, but they are sparse, high-dimensional, and cannot be easily inverted, which makes them inconvenient as…",
+      "title": "BLAIP: A transferable brain language model for atlas interpretation and prediction",
+      "summary": "bioRxiv。摘要摘录：Large-scale brain cell atlases have revealed extensive cellular diversity across species, anatomical regions and life stages, yet translating this knowledge into transferable analytical models remains challenging.…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774526v1"
+      "published": "2026-12-23",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775946v1"
     },
     {
       "rank": 6,
-      "title": "Scoring-Function Decomposition Reveals Divergent Binding-Site Rankings in RNA-Targeted Virtual Screening of SARS-CoV-2 SL4",
-      "summary": "bioRxiv。摘要摘录：RNA-targeted virtual screening is confounded by heterogeneous binding sites and empirical scoring functions, yet how these factors influence compound prioritization within a single RNA target remains poorly…",
+      "title": "Hidden severe-response tails in single-cell perturbation atlases: a measured tail-risk dimension for perturbation consequence and CRISPR safety",
+      "summary": "bioRxiv。摘要摘录：Assessing the functional consequence of an off-target cut is central to sgRNA evaluation. DNA-level assays (GUIDE-seq, CIRCLE-seq, Digenome-seq) catalog where a guide cuts, not what a cut does. Shifting from the mean to…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775582v1"
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775628v1"
     },
     {
       "rank": 7,
-      "title": "SEAReg decodes multi-scale chromatin regulation from spatial epigenomics data across diverse tissues, modalities and developmental stages",
-      "summary": "bioRxiv。摘要摘录：Linking tissue organization to regulatory elements and transcription factors (TFs) remains challenging using spatial epigenomic data. Here, we present SEAReg, a multi-relational heterogeneous graph…",
+      "title": "3D-SC-EG Profiler: integration of 3D chromatin and single-cell epigenomic profiles to define sub-population specific enhancer-gene regulatory interactions",
+      "summary": "bioRxiv。摘要摘录：Enhancers are distal non-coding regulatory elements whose context-specific activation is essential for establishing cell identity. Their activity is constrained by the three-dimensional (3D) organization of chromatin,…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775202v1"
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775735v1"
     },
     {
       "rank": 8,
-      "title": "RedKinNet: exact selection of unrelated individuals from kinship networks, with selection uncertainty and composition targets",
-      "summary": "bioRxiv。摘要摘录：Motivation: Many genetic analyses require the largest set of mutually unrelated individuals, a maximum independent set of the kinship network. Greedy tools may lose individuals, and enumeration becomes intractable in…",
+      "title": "OmegaRNA: An RNA Language Model for MicroRNA Precursor Recognition Across Species and Families",
+      "summary": "bioRxiv。摘要摘录：A microRNA precursor screen of a newly sequenced genome returns far more candidate hairpins than any laboratory can test, so what matters is not how many annotated loci a predictor recovers but how many distinct…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775252v1"
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775736v1"
     },
     {
       "rank": 9,
-      "title": "Data Leakage and Evaluation Bias in Protein Function Prediction with Protein Language Models",
-      "summary": "bioRxiv。摘要摘录：Protein language models (PLMs) have been widely reported to outperform traditional alignment-based methods for protein function prediction, even for sequences in the \"twilight zone\" of low sequence identity. However,…",
+      "title": "SynteniTOL: A Nextflow Pipeline to Study Microsynteny in Prokaryotic Assemblies",
+      "summary": "bioRxiv。摘要摘录：Motivation: Conserved gene neighborhoods provide evidence about genome evolution and functional associations. However, large-scale microsynteny analyses often require several independent tools to retrieve assemblies,…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775253v1"
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775741v1"
     },
     {
       "rank": 10,
-      "title": "Ionara: A fragment-centric framework for generalizable and adaptable mass spectrometry spectrum prediction",
-      "summary": "bioRxiv。摘要摘录：Accurate and generalizable spectral prediction is essential for realizing the potential of mass spectrometry-based proteomics across diverse peptide chemistries and acquisition conditions. Here we introduce Ionara, a…",
+      "title": "Creating Galathea: A Coastal Community Marine Survey Tool",
+      "summary": "bioRxiv。摘要摘录：Existing marine survey methods do not empower community groups to (1) share recent activity with stakeholders, or (2) plan future surveys. To this end the authors created Galathea, a cloud-first application for logging…",
       "source": "bioRxiv",
-      "published": "2026-12-21",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.774881v1"
+      "published": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775173v1"
     }
   ]
 }
