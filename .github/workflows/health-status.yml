@@ -1,6 +1,8 @@
 # 每天北京时间 08:30（UTC 00:30）采集博客健康状态，写入 src/data/health-status.json。
-# 只跑固定脚本，不调用 AI。提交到 main 后，GitHub Pages 会重新发布；
-# craftor18.top 仍由现有的 Vercel 同步处理（Git 连接或 VERCEL_TOKEN 工作流，二者只启用一种）。
+# 只跑固定脚本，不调用 AI。
+# 用默认 GITHUB_TOKEN 推送的提交不会触发后续 push 工作流，也不会触发 GitHub Pages 构建。
+# 因此提交成功后，再用 workflow_dispatch 主动拉起 Pages / Vercel 部署工作流。
+# Vercel 工作流在未设置 VERCEL_TOKEN 时会自行跳过；若正式站已由 Vercel Git 连接部署，不要再依赖该工作流重复发布。
 name: Blog health status
 
 on:
@@ -10,7 +12,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: health-status
@@ -29,13 +31,23 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/collect-health.mjs
       - name: Commit if changed
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/data/health-status.json
           if git diff --cached --quiet; then
             echo '健康状态没有变化'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m 'content: 更新博客健康状态'
           git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Redeploy sites after bot commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run deploy-pages.yml --ref main
+          gh workflow run deploy-vercel.yml --ref main

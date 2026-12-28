@@ -94,7 +94,7 @@ GitHub 登录由本仓库的 Vercel 函数 `api/auth.js`、`api/callback.js` 完
 npm run health:collect   # 写入 src/data/health-status.json，保留最近 48 次
 ```
 
-GitHub Actions 工作流 `.github/workflows/health-status.yml` 每天北京时间 08:30 自动运行，也可在 Actions 页手动触发。采集结果有变化时由 `github-actions[bot]` 提交到 `main`，随后走现有的 Pages / Vercel 自动部署。域名 RDAP / WHOIS 若超时或被限流，会保留上次有效到期时间并标明「沿用上次有效值」，不会让整次采集失败。
+GitHub Actions 工作流 `.github/workflows/health-status.yml` 每天北京时间 08:30 自动运行，也可在 Actions 页手动触发。采集结果有变化时由 `github-actions[bot]` 提交到 `main`。由于默认 `GITHUB_TOKEN` 推送不会触发后续 `push` 工作流，提交成功后会再以 `workflow_dispatch` 拉起 Pages / Vercel 部署。域名 RDAP / WHOIS 若超时或被限流，会保留上次有效到期时间并标明「沿用上次有效值」，不会让整次采集失败。
 
 **上传 Markdown 文件直接变成文章**
 
