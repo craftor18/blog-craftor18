@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-29",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "SCOPE: A generative model for decoding cellular evolution from unpaired single-cell transcriptomic snapshots via Schrödinger Bridge",
-      "summary": "bioRxiv。摘要摘录：The dynamic evolution of cell fate is a fundamental scientific question in developmental biology, disease modeling, and regenerative medicine. While single-cell RNA-sequencing provides high-resolution snapshots of…",
+      "title": "Ranking inaccurate citations with a small decision model",
+      "summary": "bioRxiv。摘要摘录：Motivation: Studies across fields of science find that about one citation in five does not support the claim it is cited for. Recent tools that compare citing sentences with the cited works ask a large generative model…",
       "source": "bioRxiv",
-      "published": "2026-12-23",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775627v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773810v1"
     },
     {
       "rank": 2,
-      "title": "How many donors does a single-cell perturbation study need? Guaranteed bounds on responding cell proportions",
-      "summary": "bioRxiv。摘要摘录：Paired single-cell RNA sequencing studies, in which each donor contributes both treated and untreated cells, can reveal which cell types respond to a perturbation and in what proportion. Although such designs are widely…",
+      "title": "Integrative Transcriptomic Meta-Analysis, Co-Expression Network Modeling, and Machine Learning Identify Core Drivers and Biomarkers in Triple-Negative Breast Cancer",
+      "summary": "bioRxiv。摘要摘录：Abstract Background: Triple-negative breast cancer (TNBC) is an aggressive and heterogeneous breast cancer (BC) subtype, lacking hormone receptors and HER2 amplification, leading to limited targeted treatment options…",
       "source": "bioRxiv",
-      "published": "2026-12-23",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775644v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.773273v1"
     },
     {
       "rank": 3,
-      "title": "How perturbation response scores shape follow-up selection in single-cell chemical screens",
-      "summary": "bioRxiv。摘要摘录：Single-cell chemical screens produce more candidates than can be followed up, and similar score rankings may still yield different outcomes. We retrospectively compared five scores in sciPlex3, OP3 and Tahoe-100M at…",
+      "title": "Enhanced Binding Affinity Prediction via Transformer-Based Protein Embeddings and Ensemble Learning",
+      "summary": "bioRxiv。摘要摘录：In the establishment of the efficacy of protein and ligand interactions, Binding Affinity Prediction plays a key role. It is very important in the discovery of drugs and development of therapeutic agents. The paper has…",
       "source": "bioRxiv",
-      "published": "2026-12-23",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775567v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1"
     },
     {
       "rank": 4,
-      "title": "Structure-Informed Scoring Bridges the Generation-Selection Gap in Antibody-Antigen Structure Prediction",
-      "summary": "bioRxiv。摘要摘录：Protein co-folding models often sample accurate antibody-antigen complex structures, yet their confidence scores fail to reliably identify them, exposing a gap between structure generation and candidate selection. In…",
+      "title": "Deep learning-based de novo peptide sequencing enables discrimination of isoleucine and leucine from conventional tandem mass spectra",
+      "summary": "bioRxiv。摘要摘录：Leucine and isoleucine have identical masses and are widely considered indistinguishable by conventional tandem mass spectrometry, presenting a longstanding challenge for de novo peptide sequencing.Here we show that…",
       "source": "bioRxiv",
-      "published": "2026-12-23",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775951v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.26.776900v1"
     },
     {
       "rank": 5,
-      "title": "BLAIP: A transferable brain language model for atlas interpretation and prediction",
-      "summary": "bioRxiv。摘要摘录：Large-scale brain cell atlases have revealed extensive cellular diversity across species, anatomical regions and life stages, yet translating this knowledge into transferable analytical models remains challenging.…",
+      "title": "CATIG: a web server for context-aware CRISPR guide RNA library design",
+      "summary": "bioRxiv。摘要摘录：Perturb-seq links predefined genetic perturbations to cellular transcriptomic responses, providing training data for artificial intelligence virtual cell (AIVC) models. Reliable perturbation data depend on well-designed…",
       "source": "bioRxiv",
-      "published": "2026-12-23",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775946v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777063v1"
     },
     {
       "rank": 6,
-      "title": "Hidden severe-response tails in single-cell perturbation atlases: a measured tail-risk dimension for perturbation consequence and CRISPR safety",
-      "summary": "bioRxiv。摘要摘录：Assessing the functional consequence of an off-target cut is central to sgRNA evaluation. DNA-level assays (GUIDE-seq, CIRCLE-seq, Digenome-seq) catalog where a guide cuts, not what a cut does. Shifting from the mean to…",
+      "title": "Conformal Guarantees for RNA Secondary Structure Prediction Break Under Family-Level Distribution Shift",
+      "summary": "bioRxiv。摘要摘录：Base-pair probabilities from RNA secondary structure predictors are often used as confidence scores, but they do not say how many true pairs a set of high-probability pairs will miss. Conformal risk control (CRC) can…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775628v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775410v1"
     },
     {
       "rank": 7,
-      "title": "3D-SC-EG Profiler: integration of 3D chromatin and single-cell epigenomic profiles to define sub-population specific enhancer-gene regulatory interactions",
-      "summary": "bioRxiv。摘要摘录：Enhancers are distal non-coding regulatory elements whose context-specific activation is essential for establishing cell identity. Their activity is constrained by the three-dimensional (3D) organization of chromatin,…",
+      "title": "SG-Seek: Sensitive and Efficient Protein Structure Search through a Superposition Graph",
+      "summary": "bioRxiv。摘要摘录：Motivation: Structure databases now hold hundreds of millions of entries, too many to align a query with every structure, as exhaustive aligners do. Most database-search methods align only targets selected by comparing…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775735v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.19.775444v1"
     },
     {
       "rank": 8,
-      "title": "OmegaRNA: An RNA Language Model for MicroRNA Precursor Recognition Across Species and Families",
-      "summary": "bioRxiv。摘要摘录：A microRNA precursor screen of a newly sequenced genome returns far more candidate hairpins than any laboratory can test, so what matters is not how many annotated loci a predictor recovers but how many distinct…",
+      "title": "QSAR-Evo: A human-in-the-loop multi-agent framework for QSAR model evolution",
+      "summary": "bioRxiv。摘要摘录：Predicting biological activity from molecular structure is a central task in computational drug discovery. However, developing high-performing quantitative structure-activity relationship (QSAR) models remains…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775736v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775664v1"
     },
     {
       "rank": 9,
-      "title": "SynteniTOL: A Nextflow Pipeline to Study Microsynteny in Prokaryotic Assemblies",
-      "summary": "bioRxiv。摘要摘录：Motivation: Conserved gene neighborhoods provide evidence about genome evolution and functional associations. However, large-scale microsynteny analyses often require several independent tools to retrieve assemblies,…",
+      "title": "A pan-genotypic multiepitope vaccine against human restricted and zoonotic hepatitis E virus genotypes",
+      "summary": "bioRxiv。摘要摘录：Hepatitis E virus (HEV) is a major cause of acute viral hepatitis in the world and genotypes 1-4 are mainly responsible for human infections, in which genotypes 3 and 4 are zoonotic. In immunocompromised patients and…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775741v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.27.771546v1"
     },
     {
       "rank": 10,
-      "title": "Creating Galathea: A Coastal Community Marine Survey Tool",
-      "summary": "bioRxiv。摘要摘录：Existing marine survey methods do not empower community groups to (1) share recent activity with stakeholders, or (2) plan future surveys. To this end the authors created Galathea, a cloud-first application for logging…",
+      "title": "How much composition explains depends on how the subset is labelled: marker specificity, label inversion and protocol in a pre-registered re-analysis of macrophage iron handling in human liver",
+      "summary": "bioRxiv。摘要摘录：Differences in gene expression across a cell compartment are routinely split into two parts. One reflects shifts in subset abundance, and the other reflects changed expression within subsets. The split, however, is…",
       "source": "bioRxiv",
-      "published": "2026-12-22",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775173v1"
+      "published": "2026-12-28",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774745v1"
     }
   ]
 }
