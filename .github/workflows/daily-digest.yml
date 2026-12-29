@@ -1,5 +1,6 @@
 # 每天北京时间 08:00（UTC 00:00）收集 10 条生物信息学条目，
 # 整份覆盖 src/data/daily-digest.json，不保留上一天。
+# 另加 push 触发：仅当本工作流或收集脚本本身被修改时运行一次，便于修复后立即验证；日常仍按上面的定时运行。
 # 提交到 main 后，GitHub Pages 会重新发布；craftor18.top 仍由现有的 Vercel 同步处理。
 name: Daily bioinformatics digest
 
@@ -7,6 +8,11 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-digest.yml'
+      - 'scripts/collect-daily-digest.mjs'
 
 permissions:
   contents: write
