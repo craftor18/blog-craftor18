@@ -25,6 +25,8 @@ jobs:
           node-version: 24
       - name: Replace today's digest
         run: node scripts/collect-daily-digest.mjs
+        env:
+          TZ: Asia/Shanghai
       - name: Commit if changed
         run: |
           git config user.name 'github-actions[bot]'
@@ -35,4 +37,11 @@ jobs:
             exit 0
           fi
           git commit -m 'content: 更新每日生信快报'
+          # 推送期间若 main 有新提交，先 rebase 再推，最多重试 3 次
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "第 ${i} 次推送失败，同步 main 后重试"
+            git pull --rebase origin main
+            sleep 5
+          done
           git push
