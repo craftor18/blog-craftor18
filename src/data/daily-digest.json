@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "Ranking inaccurate citations with a small decision model",
-      "summary": "bioRxiv。摘要摘录：Motivation: Studies across fields of science find that about one citation in five does not support the claim it is cited for. Recent tools that compare citing sentences with the cited works ask a large generative model…",
+      "title": "A contextual transformer framework for joint molecular state inference across cancers",
+      "summary": "bioRxiv。摘要摘录：Transcriptomic profiles alone provide an incomplete representation of tumour signalling. Here, we present a contextual transformer framework that integrates RNA expression, paired reference profiles and patient-specific…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773810v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774854v1"
     },
     {
       "rank": 2,
-      "title": "Integrative Transcriptomic Meta-Analysis, Co-Expression Network Modeling, and Machine Learning Identify Core Drivers and Biomarkers in Triple-Negative Breast Cancer",
-      "summary": "bioRxiv。摘要摘录：Abstract Background: Triple-negative breast cancer (TNBC) is an aggressive and heterogeneous breast cancer (BC) subtype, lacking hormone receptors and HER2 amplification, leading to limited targeted treatment options…",
+      "title": "Phylo-Framework: A web platform for integrated execution and inspection of B-cell receptor lineage-reconstruction methods",
+      "summary": "bioRxiv。摘要摘录：B-cell receptor lineage reconstruction supports studies of antibody diversification, but applying several methods can require separate software environments, input preparation and output inspection. We present…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.773273v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775197v1"
     },
     {
       "rank": 3,
-      "title": "Enhanced Binding Affinity Prediction via Transformer-Based Protein Embeddings and Ensemble Learning",
-      "summary": "bioRxiv。摘要摘录：In the establishment of the efficacy of protein and ligand interactions, Binding Affinity Prediction plays a key role. It is very important in the discovery of drugs and development of therapeutic agents. The paper has…",
+      "title": "FISHi-C: A Unified Foundation model for Cross-Modal Imputation and Enhancement through Integrated 3D Genomic Data",
+      "summary": "bioRxiv。摘要摘录：Integrating 3D genomic data across sequencing and imaging platforms remains challenging. Hi-C provides genome-wide contact maps without direct spatial coordinates, whereas multiplexed DNA FISH measures single-cell…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774990v1"
     },
     {
       "rank": 4,
-      "title": "Deep learning-based de novo peptide sequencing enables discrimination of isoleucine and leucine from conventional tandem mass spectra",
-      "summary": "bioRxiv。摘要摘录：Leucine and isoleucine have identical masses and are widely considered indistinguishable by conventional tandem mass spectrometry, presenting a longstanding challenge for de novo peptide sequencing.Here we show that…",
+      "title": "PolyJuice: an Embodied AI Agent for Cellular Pharmacology with Minimal Laboratory Retrofitting",
+      "summary": "bioRxiv。摘要摘录：Cellular pharmacology requires context-aware models for cell-specific drug-response prediction, cross-species transfer and compound screening. Yet computational predictions remain weakly connected to experimental…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.26.776900v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.775009v1"
     },
     {
       "rank": 5,
-      "title": "CATIG: a web server for context-aware CRISPR guide RNA library design",
-      "summary": "bioRxiv。摘要摘录：Perturb-seq links predefined genetic perturbations to cellular transcriptomic responses, providing training data for artificial intelligence virtual cell (AIVC) models. Reliable perturbation data depend on well-designed…",
+      "title": "Pyntegrate: a scalable Python framework for integrated RNA-seq, ChIP-seq and ATAC-seq analysis",
+      "summary": "bioRxiv。摘要摘录：Motivation Joint analysis of RNA-seq, ChIP-seq and ATAC-seq is essential for understanding transcriptional regulation, yet heterogeneous file formats, resolutions and the scale of modern data hinder integration, and…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777063v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775207v1"
     },
     {
       "rank": 6,
-      "title": "Conformal Guarantees for RNA Secondary Structure Prediction Break Under Family-Level Distribution Shift",
-      "summary": "bioRxiv。摘要摘录：Base-pair probabilities from RNA secondary structure predictors are often used as confidence scores, but they do not say how many true pairs a set of high-probability pairs will miss. Conformal risk control (CRC) can…",
+      "title": "triMGE: multiclass prediction of mobile genetic elements and phage-plasmid subtyping",
+      "summary": "bioRxiv。摘要摘录：Phage-plasmids combine properties of bacteriophages and plasmids, but several sequence classifiers do not distinguish them as a separate class. We developed triMGE, a classifier that predicts phages, plasmids, and…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775410v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775205v1"
     },
     {
       "rank": 7,
-      "title": "SG-Seek: Sensitive and Efficient Protein Structure Search through a Superposition Graph",
-      "summary": "bioRxiv。摘要摘录：Motivation: Structure databases now hold hundreds of millions of entries, too many to align a query with every structure, as exhaustive aligners do. Most database-search methods align only targets selected by comparing…",
+      "title": "Meta-proteome-scale prediction of HLA-DQ presentation identifies candidates for molecular mimicry",
+      "summary": "bioRxiv。摘要摘录：Peptide presentation is central to acquired immunity. A proteome contains hundreds of millions of peptide-length windows, and which of them are presented to CD4+ T cells depends on proteolysis as well as binding.…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.19.775444v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775204v1"
     },
     {
       "rank": 8,
-      "title": "QSAR-Evo: A human-in-the-loop multi-agent framework for QSAR model evolution",
-      "summary": "bioRxiv。摘要摘录：Predicting biological activity from molecular structure is a central task in computational drug discovery. However, developing high-performing quantitative structure-activity relationship (QSAR) models remains…",
+      "title": "Arcane 2.0: Fast single cell gene expression quantification using a two-level gapped k-mer index",
+      "summary": "bioRxiv。摘要摘录：Motivation: Single-cell RNA sequencing (scRNA-seq) allows measuring gene expression profiles of thousands of single cells in parallel. This has, for example, enabled the study of cell differentiation, cell heterogeneity…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775664v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775142v1"
     },
     {
       "rank": 9,
-      "title": "A pan-genotypic multiepitope vaccine against human restricted and zoonotic hepatitis E virus genotypes",
-      "summary": "bioRxiv。摘要摘录：Hepatitis E virus (HEV) is a major cause of acute viral hepatitis in the world and genotypes 1-4 are mainly responsible for human infections, in which genotypes 3 and 4 are zoonotic. In immunocompromised patients and…",
+      "title": "A benchmark of general language models on raw scientific records",
+      "summary": "bioRxiv。摘要摘录：Specialist models predict protein function, molecular structure or diagnosis from raw scientific records, and each is trained for one type of record. General-purpose language models can now receive these records, but…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.27.771546v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775015v1"
     },
     {
       "rank": 10,
-      "title": "How much composition explains depends on how the subset is labelled: marker specificity, label inversion and protocol in a pre-registered re-analysis of macrophage iron handling in human liver",
-      "summary": "bioRxiv。摘要摘录：Differences in gene expression across a cell compartment are routinely split into two parts. One reflects shifts in subset abundance, and the other reflects changed expression within subsets. The split, however, is…",
+      "title": "Predictable perturbations have good neighbors",
+      "summary": "bioRxiv。摘要摘录：A central goal of systems biology is to predict the downstream effects of activating or inactivating a gene. High-throughput assays now make it possible to perturb many genes in parallel and measure the corresponding…",
       "source": "bioRxiv",
-      "published": "2026-12-28",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774745v1"
+      "published": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.19.775237v1"
     }
   ]
 }
