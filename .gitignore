@@ -11,3 +11,6 @@ test-results/
 screenshots/
 verify.out
 .preview.pid
+
+# 已下线后台在旧工作目录中可能残留的生成文件
+public/admin/cms/
