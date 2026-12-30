@@ -21,7 +21,7 @@
   "announcement": {
     "enabled": true,
     "level": "quest",
-    "text": "新功能上线：访客地图、首页任务面板、场景切换，以及后台 Markdown 导入工坊。",
+    "text": "新功能上线：访客地图、首页任务面板、场景切换。",
     "link": "/visitors/",
     "linkLabel": "前往访客地图"
   },
@@ -157,12 +157,6 @@
         "url": "https://astro.build",
         "desc": "本站使用的静态站点框架",
         "icon": "🚀"
-      },
-      {
-        "name": "Sveltia CMS",
-        "url": "https://github.com/sveltia/sveltia-cms",
-        "desc": "本站后台",
-        "icon": "🛠️"
       },
       {
         "name": "bioRxiv",
