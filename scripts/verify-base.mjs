@@ -11,7 +11,7 @@
  *  1. 把 dist 复制到临时目录的 <base>/ 子目录下，起一个模拟 GitHub Pages 的静态服务器（含 404.html、目录补斜杠）。
  *  2. 静态爬取 dist 里所有 HTML：每个 href/src/srcset/action 都必须落在 base 内且文件真实存在。
  *  3. 用 Chrome 在 1280 / 375 宽度逐页检查：状态码、控制台报错、失败/越界请求、横向溢出、站内链接前缀。
- *  4. 点击导航与文章链接、搜索（结果链接带前缀并可打开）、深浅色切换（含刷新后保持）、/admin/ 能加载。
+ *  4. 点击导航与文章链接、搜索（结果链接带前缀并可打开）、深浅色切换（含刷新后保持）、已下线的后台地址返回 404。
  */
 import { chromium } from 'playwright-core';
 import http from 'node:http';
@@ -117,7 +117,7 @@ const PAGES = [
   ['categories', '/categories/'], ['category-one', '/categories/' + encodeURIComponent('转录组') + '/'],
   ['tags', '/tags/'], ['tag-one', '/tags/rna-seq/'],
   ['archive', '/archive/'], ['search', '/search/'], ['about', '/about/'],
-  ['404', '/this-page-does-not-exist/', 404], ['admin', '/admin/'],
+  ['404', '/this-page-does-not-exist/', 404], ['removed-admin', '/admin/', 404],
 ];
 const VIEWPORTS = [[1280, 800], [375, 812]];
 const EXTERNAL_OK = (u) => !u.startsWith(ORIGIN) && !u.startsWith('data:') && !u.startsWith('blob:');
@@ -145,24 +145,19 @@ for (const [w, h] of VIEWPORTS) {
     });
     const resp = await page.goto(ORIGIN + PREFIX + path, { waitUntil: 'networkidle' });
     if (resp.status() !== expect) fail(where, `状态码 ${resp.status()}，期望 ${expect}`); else ok();
-    if (name === 'admin') await page.waitForTimeout(2500);
-    // 控制台：后台页会尝试访问 GitHub API（已被阻断），忽略因阻断导致的 net::ERR_BLOCKED_BY_CLIENT / Failed to fetch
+    // 控制台：外部请求已被阻断，忽略因阻断导致的 net::ERR_BLOCKED_BY_CLIENT / Failed to fetch
     // 404 页自身的「资源 404」控制台提示是浏览器对该文档的正常提示，不算报错
     const realErrors = errors.filter((e) => !/ERR_BLOCKED_BY_CLIENT|Failed to fetch|NetworkError|Failed to load resource: net::ERR_FAILED/.test(e) && !(expect === 404 && /Failed to load resource: the server responded with a status of 404/.test(e)));
     if (realErrors.length) fail(where, '控制台报错：' + realErrors.slice(0, 3).join(' | ')); else ok();
     if (badReq.length) fail(where, '资源 4xx/5xx：' + badReq.slice(0, 5).join(', ')); else ok();
     if (outside.length) fail(where, '请求跳出 base：' + [...new Set(outside)].slice(0, 5).join(', ')); else ok();
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    if (name !== 'admin' && ov > 1) fail(where, `横向溢出 ${ov}px`); else ok();
+    if (ov > 1) fail(where, `横向溢出 ${ov}px`); else ok();
     // 站内链接都在 base 之内
     const links = await page.$$eval('a[href]', (as) => as.map((a) => a.href));
     for (const l of links) {
       const u = new URL(l);
       if (u.origin === ORIGIN && !inBase(u.pathname)) fail(where, `链接跳出 base：${l}`); else ok();
-    }
-    if (name === 'admin') {
-      const text = (await page.evaluate(() => document.body.innerText)).trim();
-      if (text.length < 10) fail(where, '后台页面没有渲染出内容'); else ok();
     }
     if (['home', 'post-note', 'about', 'archive', 'notes'].includes(name) && w === 1280 || name === 'home' && w === 375) {
       // 图片都加载成功
@@ -171,7 +166,6 @@ for (const [w, h] of VIEWPORTS) {
     }
     if (name === 'home') await page.screenshot({ path: shot(`home-${w}.png`), fullPage: false });
     if (name === 'post-note') await page.screenshot({ path: shot(`post-${w}.png`), fullPage: false });
-    if (name === 'admin') await page.screenshot({ path: shot(`admin-${w}.png`), fullPage: false });
     if (name === '404') await page.screenshot({ path: shot(`404-${w}.png`), fullPage: false });
     pageChecks++;
     await page.close();
@@ -289,9 +283,13 @@ for (const [w, h] of VIEWPORTS) {
 {
   const where = '站点文件';
   const ctx = await browser.newContext();
-  for (const f of ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'rss.xml', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'admin/config.yml', 'admin/cms/sveltia-cms.js', 'pagefind/pagefind.js']) {
+  for (const f of ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'rss.xml', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'pagefind/pagefind.js']) {
     const r = await ctx.request.get(ORIGIN + PREFIX + '/' + f);
     if (r.status() !== 200) fail(where, `${f} → ${r.status()}`); else ok();
+  }
+  for (const f of ['admin/', 'admin/index.html', 'admin/import/', 'admin/config.yml', 'admin/cms/sveltia-cms.js', 'api/auth', 'api/callback']) {
+    const r = await ctx.request.get(ORIGIN + PREFIX + '/' + f);
+    if (r.status() !== 404) fail(where, `${f} → ${r.status()}，期望 404`); else ok();
   }
   const mf = JSON.parse(readFileSync(join(siteDir, 'manifest.webmanifest'), 'utf8'));
   const mfUrl = new URL(PREFIX + '/manifest.webmanifest', ORIGIN);

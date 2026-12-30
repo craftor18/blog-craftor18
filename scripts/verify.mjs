@@ -41,7 +41,6 @@ const PAGES = [
   ['archive', '/archive/'],
   ['search', '/search/?q=' + encodeURIComponent('比对')],
   ['about', '/about/'],
-  ['admin', '/admin/'],
   ['404', '/this-page-does-not-exist/'],
 ];
 const VIEWPORTS = [
@@ -68,7 +67,7 @@ async function check(name, path, [vw, size, mobile], theme = 'light') {
   const t0 = Date.now();
   const resp = await page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 45000 }).catch((e) => { errors.push('goto: ' + e.message); return null; });
   const loadMs = Date.now() - t0;
-  await page.waitForTimeout(name === 'search' ? 1500 : name === 'admin' ? 2500 : 600);
+  await page.waitForTimeout(name === 'search' ? 1500 : 600);
   const overflow = await page.evaluate(() => {
     const vw = document.documentElement.clientWidth;
     const sw = document.documentElement.scrollWidth;
@@ -87,7 +86,7 @@ async function check(name, path, [vw, size, mobile], theme = 'light') {
   // 等待一次性入场动画结束（无限循环的装饰动画除外），避免对比度检查误判
   await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => null))));
   let a11y = null;
-  if ((vw === '1280' || vw === '375') && name !== 'admin') {
+  if (vw === '1280' || vw === '375') {
     await page.addScriptTag({ content: axeSource });
     a11y = await page.evaluate(async () => {
       const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } });
@@ -95,7 +94,7 @@ async function check(name, path, [vw, size, mobile], theme = 'light') {
     });
   }
   const file = `${name}-${vw}${theme === 'dark' ? '-dark' : ''}.png`;
-  await page.screenshot({ path: join(OUT, file), fullPage: name !== 'admin' });
+  await page.screenshot({ path: join(OUT, file), fullPage: true });
   report.results.push({ name, path, viewport: vw, theme, status: resp?.status() ?? null, loadMs, errors, failed, a11y, ...overflow, screenshot: file });
   await ctx.close();
 }
@@ -152,6 +151,12 @@ for (const v of [VIEWPORTS[0], VIEWPORTS[2]]) for (const [n, p] of PAGES.filter(
   report.interactions.sitemap = { status: sm.status() };
   const rb = await page.goto(BASE + '/robots.txt');
   report.interactions.robots = { status: rb.status(), text: (await rb.text()).trim() };
+  for (const p of ['/admin/', '/admin/index.html', '/admin/import/', '/admin/config.yml', '/admin/cms/sveltia-cms.js', '/api/auth', '/api/callback']) {
+    const r = await page.goto(BASE + p);
+    const status = r?.status() ?? null;
+    report.interactions['removed ' + p] = { status };
+    if (status !== 404) throw new Error(p + ' 应返回 404，实际 ' + status);
+  }
   const draft = await page.goto(BASE + '/logs/2026-12-09-draft/');
   report.interactions.draftHiddenInProd = { status: draft.status() };
   await ctx.close();

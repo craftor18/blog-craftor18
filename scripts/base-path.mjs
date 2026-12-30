@@ -1,4 +1,4 @@
-// 站点子路径（base）规范化：供 astro.config.mjs 与 scripts/copy-cms.mjs 共用。
+// 站点子路径（base）规范化：供 astro.config.mjs 使用。
 // BASE_PATH 未设置 → '/'（Vercel / craftor18.top 根目录部署）
 // BASE_PATH=/blog-craftor18/ → GitHub Pages 项目站（https://craftor18.github.io/blog-craftor18/）
 /** @param {string | undefined} raw */

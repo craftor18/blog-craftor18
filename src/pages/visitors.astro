@@ -99,7 +99,7 @@ const TZ: Record<string, [number, number, string]> = {
           <li>你的位置只根据浏览器时区估算（精度到时区代表城市），不调用定位权限、不请求 IP 定位接口。</li>
           {mmv
             ? <li>下方已开启第三方 <b>MapMyVisitors</b> 免费访客地图：它会根据访客 IP 记录大致位置，数据由该服务统计。</li>
-            : <li>如需真实的访客分布，可以在后台「⚙️ 站点设置 → 访客地图」填写 MapMyVisitors 免费地图 ID（公开 ID，不是密钥）。目前<b>未开启</b>，不加载任何第三方统计脚本。</li>}
+            : <li>如需真实的访客分布，可以在本地配置 MapMyVisitors 免费地图 ID（公开 ID，不是密钥）。目前<b>未开启</b>，不加载任何第三方统计脚本。</li>}
         </ul>
       </section>
     </div>

@@ -57,7 +57,7 @@ const related = all
           <a class="chip tool" href={withBase('/random/')}>🌀 随机传送</a>
         </div>
         <p class="stale-note" data-stale={(d.updatedDate ?? d.pubDate).toISOString()} hidden></p>
-        {d.sample && <p class="sample-note">🧪 这是一篇<strong>示例文章</strong>，用于演示博客排版与功能，内容仅供参考，正式使用时可在后台删除。</p>}
+        {d.sample && <p class="sample-note">🧪 这是一篇<strong>示例文章</strong>，用于演示博客排版与功能，内容仅供参考，正式使用时可删除。</p>}
       </header>
 
       <div class="toc-mobile"><Toc headings={headings} open={false} /></div>
