@@ -117,7 +117,7 @@ const PAGES = [
   ['categories', '/categories/'], ['category-one', '/categories/' + encodeURIComponent('转录组') + '/'],
   ['tags', '/tags/'], ['tag-one', '/tags/rna-seq/'],
   ['archive', '/archive/'], ['search', '/search/'], ['about', '/about/'],
-  ['404', '/this-page-does-not-exist/', 404], ['admin', '/admin/'],
+  ['404', '/this-page-does-not-exist/', 404], ['admin', '/admin/'], ['admin-health', '/admin/health/'],
 ];
 const VIEWPORTS = [[1280, 800], [375, 812]];
 const EXTERNAL_OK = (u) => !u.startsWith(ORIGIN) && !u.startsWith('data:') && !u.startsWith('blob:');

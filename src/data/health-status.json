@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Asia/Shanghai",
+  "historyLimit": 48,
+  "note": "由 scripts/collect-health.mjs 定时写入，不含 AI 调用。时间同时保留 ISO 与北京时间。",
+  "latest": {
+    "collectedAt": "2026-12-21T10:17:12.298Z",
+    "collectedAtCst": "2026-12-21 18:17:12",
+    "timezone": "Asia/Shanghai",
+    "overall": "ok",
+    "summary": "各项检查正常",
+    "production": {
+      "origin": "https://craftor18.top",
+      "endpoints": [
+        {
+          "id": "home",
+          "label": "首页",
+          "url": "https://craftor18.top/",
+          "status": 200,
+          "ttfbMs": 340,
+          "totalMs": 353,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "notes",
+          "label": "学习笔记",
+          "url": "https://craftor18.top/notes/",
+          "status": 200,
+          "ttfbMs": 19,
+          "totalMs": 19,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "daily",
+          "label": "每日快报",
+          "url": "https://craftor18.top/daily/",
+          "status": 200,
+          "ttfbMs": 19,
+          "totalMs": 19,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "robots",
+          "label": "robots.txt",
+          "url": "https://craftor18.top/robots.txt",
+          "status": 200,
+          "ttfbMs": 18,
+          "totalMs": 18,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "sitemap",
+          "label": "sitemap-index.xml",
+          "url": "https://craftor18.top/sitemap-index.xml",
+          "status": 200,
+          "ttfbMs": 18,
+          "totalMs": 18,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "rss",
+          "label": "RSS",
+          "url": "https://craftor18.top/rss.xml",
+          "status": 200,
+          "ttfbMs": 20,
+          "totalMs": 20,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "admin",
+          "label": "后台",
+          "url": "https://craftor18.top/admin/",
+          "status": 200,
+          "ttfbMs": 19,
+          "totalMs": 20,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        }
+      ],
+      "level": "ok"
+    },
+    "httpToHttps": {
+      "url": "http://craftor18.top/",
+      "status": 308,
+      "location": "https://craftor18.top/",
+      "ttfbMs": 307,
+      "totalMs": 308,
+      "ok": true,
+      "error": ""
+    },
+    "wwwRedirect": {
+      "url": "https://www.craftor18.top/",
+      "status": 308,
+      "location": "https://craftor18.top/",
+      "ttfbMs": 262,
+      "totalMs": 262,
+      "ok": true,
+      "error": ""
+    },
+    "mirror": {
+      "origin": "https://craftor18.github.io/blog-craftor18",
+      "endpoints": [
+        {
+          "id": "home",
+          "label": "镜像首页",
+          "url": "https://craftor18.github.io/blog-craftor18/",
+          "status": 200,
+          "ttfbMs": 49,
+          "totalMs": 58,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "robots",
+          "label": "镜像 robots.txt",
+          "url": "https://craftor18.github.io/blog-craftor18/robots.txt",
+          "status": 200,
+          "ttfbMs": 10,
+          "totalMs": 10,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "sitemap",
+          "label": "镜像 sitemap",
+          "url": "https://craftor18.github.io/blog-craftor18/sitemap-index.xml",
+          "status": 200,
+          "ttfbMs": 10,
+          "totalMs": 10,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "rss",
+          "label": "镜像 RSS",
+          "url": "https://craftor18.github.io/blog-craftor18/rss.xml",
+          "status": 200,
+          "ttfbMs": 11,
+          "totalMs": 11,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        },
+        {
+          "id": "admin",
+          "label": "镜像后台",
+          "url": "https://craftor18.github.io/blog-craftor18/admin/",
+          "status": 200,
+          "ttfbMs": 11,
+          "totalMs": 11,
+          "hops": 0,
+          "ok": true,
+          "error": ""
+        }
+      ],
+      "level": "ok"
+    },
+    "tls": {
+      "ok": true,
+      "host": "craftor18.top",
+      "issuer": "Let's Encrypt / YE2",
+      "subject": "craftor18.top",
+      "validFrom": "2026-12-09T00:09:36.000Z",
+      "validTo": "2027-03-09T00:09:35.000Z",
+      "validFromCst": "2026-12-09 08:09:36",
+      "validToCst": "2027-03-09 08:09:35",
+      "daysRemaining": 77,
+      "level": "ok",
+      "authorized": true,
+      "stale": false,
+      "error": "",
+      "totalMs": 42
+    },
+    "domain": {
+      "ok": true,
+      "domain": "craftor18.top",
+      "expiresAt": "2027-02-07T04:23:12.000Z",
+      "expiresAtCst": "2027-02-07 12:23:12",
+      "daysRemaining": 47,
+      "level": "ok",
+      "source": "rdap",
+      "lookupStatus": "fresh",
+      "error": ""
+    },
+    "workflows": [
+      {
+        "id": "daily-digest",
+        "file": "daily-digest.yml",
+        "label": "每日生信快报",
+        "found": true,
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "2026-12-21T03:05:29Z",
+        "updatedAtCst": "2026-12-21 11:05:29",
+        "url": "https://github.com/craftor18/blog-craftor18/actions/runs/50718642408",
+        "ok": true,
+        "level": "ok",
+        "error": ""
+      },
+      {
+        "id": "deploy-pages",
+        "file": "deploy-pages.yml",
+        "label": "GitHub Pages 部署",
+        "found": true,
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "2026-12-21T06:25:13Z",
+        "updatedAtCst": "2026-12-21 14:25:13",
+        "url": "https://github.com/craftor18/blog-craftor18/actions/runs/50742608444",
+        "ok": true,
+        "level": "ok",
+        "error": ""
+      },
+      {
+        "id": "deploy-vercel",
+        "file": "deploy-vercel.yml",
+        "label": "Vercel 正式站部署",
+        "found": true,
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "2026-12-21T06:24:21Z",
+        "updatedAtCst": "2026-12-21 14:24:21",
+        "url": "https://github.com/craftor18/blog-craftor18/actions/runs/50742608389",
+        "ok": true,
+        "level": "ok",
+        "error": ""
+      },
+      {
+        "id": "health-status",
+        "file": "health-status.yml",
+        "label": "博客健康巡检",
+        "found": false,
+        "status": "",
+        "conclusion": "",
+        "updatedAt": "",
+        "updatedAtCst": "",
+        "url": "https://github.com/craftor18/blog-craftor18/actions/workflows/health-status.yml",
+        "ok": true,
+        "level": "ok",
+        "error": "工作流尚未出现在默认分支，或尚未运行过"
+      }
+    ]
+  },
+  "history": [
+    {
+      "collectedAt": "2026-12-21T10:17:12.298Z",
+      "collectedAtCst": "2026-12-21 18:17:12",
+      "overall": "ok",
+      "summary": "各项检查正常",
+      "productionHomeStatus": 200,
+      "productionHomeTotalMs": 353,
+      "mirrorHomeStatus": 200,
+      "tlsDaysRemaining": 77,
+      "domainDaysRemaining": 47
+    }
+  ]
+}
