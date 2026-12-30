@@ -77,7 +77,7 @@ Step5 功能注释：数据库比对
 
 我们可以先将拼接序列用BLAST比对nr以及swissprot蛋白数据库，然后提取其比对上的同源序列的位置来识别CDS，最后再通过TransDecoder的第一步和第三步来预测那些未比对上的序列的CDS
 
-来自 <https://blog.csdn.net/m0_49960764/article/details/117357870>
+来自 [https://blog.csdn.net/m0_49960764/article/details/117357870（存档）](https://web.archive.org/web/20241209200656/https://blog.csdn.net/m0_49960764/article/details/117357870)
 
 Transdecoder输出：
 
@@ -111,6 +111,6 @@ Transdecoder输出：
 
 版权声明：本文为CSDN博主「生信技术」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
 
-原文链接：<https://blog.csdn.net/m0_49960764/article/details/117357870>
+原文链接：[https://blog.csdn.net/m0_49960764/article/details/117357870（存档）](https://web.archive.org/web/20241209200656/https://blog.csdn.net/m0_49960764/article/details/117357870)
 
 ![](/images/suibi/实操记录-未命名图片-5.png)

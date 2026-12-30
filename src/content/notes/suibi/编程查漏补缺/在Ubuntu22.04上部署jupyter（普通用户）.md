@@ -116,6 +116,6 @@ sudo systemctl status jupyter_screen.service
 sudo systemctl enable jupyter_screen.service
 ```
 
-然后就可以浏览器打开 <http://10.220.4.10:8022/>
+然后就可以浏览器打开 `http://10.220.4.10:8022/`（内网地址，仅示例）
 
 输入在配置文件passwd()中设置好的密码，就可以进入jupyterlab工作台了！

@@ -17,7 +17,7 @@ const tips = [
   'P 值不显著也没关系，先检查一下批次效应吧！',
 ];
 ---
-<aside class="mascot" aria-label="导航精灵">
+<aside class="mascot compact" aria-label="导航精灵">
   <div class="bubble" role="status" aria-live="polite" hidden></div>
   <div class="panel" hidden>
     <button type="button" class="mini" data-act="tip">💬 换一句</button>
@@ -43,30 +43,160 @@ const tips = [
     var face = root.querySelector('.face');
     var timer = 0;
     var hidden = false;
-    try { hidden = localStorage.getItem('mascot') === 'off'; } catch (e) {}
+    var mq = window.matchMedia('(max-width: 1023px)');
+    var tablet = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
+    var frame = 0;
+    var dirty = true;
+    var content = [];
+
+    var schedule = function () {
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; update(); });
+    };
+    var invalidate = function () { dirty = true; schedule(); };
+    var isOpen = function () { return !panel.hidden; };
+    var close = function () {
+      panel.hidden = true;
+      bubble.hidden = true;
+      face.setAttribute('aria-expanded', 'false');
+      clearTimeout(timer);
+    };
     var setHidden = function (v) {
       hidden = v; root.hidden = v; restore.hidden = !v;
       try { localStorage.setItem('mascot', v ? 'off' : 'on'); } catch (e) {}
+      schedule();
     };
-    setHidden(hidden);
     var say = function (text) {
       bubble.textContent = text || tips[Math.floor(Math.random() * tips.length)];
       bubble.hidden = false;
       clearTimeout(timer);
       timer = setTimeout(function () { bubble.hidden = true; }, 5200);
     };
+
+    // 记录正文、图片和可操作元素的位置；装饰背景不算作需要避让的内容。
+    var collect = function () {
+      content = [];
+      var sx = window.scrollX, sy = window.scrollY;
+      var clipCache = new Map();
+      var getClips = function (el) {
+        var result = [], cur = el;
+        while (cur && cur !== document.body) {
+          if (clipCache.has(cur)) { result = result.concat(clipCache.get(cur)); break; }
+          var st = getComputedStyle(cur);
+          if (st.overflowX !== 'visible' || st.overflowY !== 'visible') result.push({ el: cur, x: st.overflowX !== 'visible', y: st.overflowY !== 'visible' });
+          cur = cur.parentElement;
+        }
+        clipCache.set(el, result);
+        return result;
+      };
+      var add = function (el, r) {
+        if (!r || r.width < 1 || r.height < 1) return;
+        var l = r.left, t = r.top, rr = r.right, b = r.bottom;
+        var clips = getClips(el);
+        for (var i = 0; i < clips.length; i++) {
+          var c = clips[i], cr = c.el.getBoundingClientRect();
+          if (c.x) { l = Math.max(l, cr.left); rr = Math.min(rr, cr.right); }
+          if (c.y) { t = Math.max(t, cr.top); b = Math.min(b, cr.bottom); }
+        }
+        if (rr - l >= 1 && b - t >= 1) content.push([l + sx, t + sy, rr + sx, b + sy]);
+      };
+      var areas = document.querySelectorAll('main, .site-footer, .announce');
+      areas.forEach(function (area) {
+        var skip = 'script, style, noscript, template, .sr-only, [aria-hidden="true"], .post-banner';
+        var walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        var node;
+        var range = document.createRange();
+        while ((node = walker.nextNode())) {
+          if (node.nodeType === 3) {
+            var parent = node.parentElement;
+            if (!parent || !node.textContent.trim() || parent.closest(skip) || parent.closest('svg')) continue;
+            range.selectNodeContents(node);
+            var list = range.getClientRects();
+            for (var j = 0; j < list.length; j++) add(parent, list[j]);
+          } else if (node.matches('img, svg, canvas, video, iframe, input, select, textarea, button, summary, hr, pre, table')) {
+            if (node.closest(skip)) continue;
+            if (node.parentElement && node.parentElement.closest('svg')) continue;
+            var st = getComputedStyle(node);
+            if (st.visibility === 'hidden' || st.display === 'none') continue;
+            add(node, node.getBoundingClientRect());
+          }
+        }
+      });
+      dirty = false;
+    };
+
+    var clearAvoidance = function () {
+      root.classList.remove('compact', 'wide', 'tucked');
+      restore.classList.remove('compact', 'wide', 'tucked');
+      root.style.removeProperty('--mascot-y');
+      restore.style.removeProperty('--mascot-y');
+    };
+
+    function update() {
+      if (!mq.matches) { clearAvoidance(); return; }
+      if (dirty) collect();
+      var active = hidden ? restore : root;
+      var cs = getComputedStyle(active);
+      var left = parseFloat(cs.left) || 0;
+      var bottom = window.innerHeight - (parseFloat(cs.bottom) || 0);
+      var sx = window.scrollX, sy = window.scrollY;
+
+      // 菜单由用户主动打开，打开期间保持完整头像。
+      if (!hidden && isOpen()) {
+        root.classList.remove('compact', 'tucked');
+        root.style.setProperty('--mascot-y', '0px');
+        return;
+      }
+
+      var near = content.filter(function (r) {
+        return r[0] - sx < left + 64 && r[3] - sy > 0 && r[1] - sy < window.innerHeight;
+      });
+      var free = function (x, width, height, offset) {
+        var l = left + x, r = l + width;
+        var b = bottom - offset, t = b - height;
+        for (var i = 0; i < near.length; i++) {
+          var c = near[i];
+          var cl = c[0] - sx, ct = c[1] - sy, cr = c[2] - sx, cb = c[3] - sy;
+          if (l < cr + 3 && r > cl - 3 && t < cb + 3 && b > ct - 3) return false;
+        }
+        return true;
+      };
+
+      var size = tablet.matches ? 46 : 38;
+      var mode = '', offset = 0, wide = false;
+      if (free(4, size, size, 0)) {
+        mode = 'normal';
+      } else if (tablet.matches && free(0, 40, 52, 0)) {
+        mode = 'compact'; wide = true;
+      } else if (free(0, 26, 48, 0)) {
+        mode = 'compact';
+      } else {
+        // 底部没有空位时，沿左侧向上寻找最近的空白处。
+        var maxOffset = Math.max(0, Math.min(window.innerHeight * .45, bottom - 150));
+        for (var d = 8; d <= maxOffset; d += 8) {
+          if (free(0, 26, 48, d)) { mode = 'compact'; offset = d; break; }
+        }
+      }
+      active.classList.toggle('compact', mode === 'compact');
+      active.classList.toggle('wide', wide);
+      active.classList.toggle('tucked', mode === '');
+      active.style.setProperty('--mascot-y', (-offset) + 'px');
+    }
+
+    setHidden(hidden);
     face.addEventListener('click', function () {
       var open = panel.hidden;
       panel.hidden = !open;
       face.setAttribute('aria-expanded', String(open));
       if (open) say();
+      else if (mq.matches) close();
+      update();
     });
     panel.addEventListener('click', function (e) {
       var act = e.target.closest('[data-act]');
       if (!act) return;
       var a = act.getAttribute('data-act');
       if (a === 'tip') say();
-      if (a === 'hide') { panel.hidden = true; setHidden(true); }
+      if (a === 'hide') { panel.hidden = true; face.setAttribute('aria-expanded', 'false'); setHidden(true); }
       if (a === 'sakura') {
         var off = false;
         try { off = localStorage.getItem('sakura') === 'off'; localStorage.setItem('sakura', off ? 'on' : 'off'); } catch (e) {}
@@ -79,20 +209,63 @@ const tips = [
         say(fxOff ? '剑技特效已开启，点一下试试！⚔️' : '剑技特效已关闭～');
       }
     });
-    // 移动端：向下滚动时收起看板娘，避免遮挡正文；向上滚动或回到顶部时再出现
+
     var lastY = window.scrollY;
-    var mq = window.matchMedia('(max-width: 767px)');
     window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      var away = mq.matches && y > 200 && y > lastY;
-      root.classList.toggle('tucked', away);
-      if (away) { panel.hidden = true; bubble.hidden = true; face.setAttribute('aria-expanded', 'false'); }
-      lastY = y;
+      if (mq.matches) {
+        var y = window.scrollY;
+        if (Math.abs(y - lastY) > 2) close();
+        lastY = y;
+        schedule();
+      }
     }, { passive: true });
-    restore.addEventListener('click', function () { setHidden(false); say('我回来啦！'); });
+    document.addEventListener('scroll', function (e) {
+      if (mq.matches && e.target !== document && e.target !== window && e.target !== document.documentElement) invalidate();
+    }, { passive: true, capture: true });
+    document.addEventListener('click', function (e) {
+      if (mq.matches && isOpen() && !root.contains(e.target) && e.target !== restore && !restore.contains(e.target)) {
+        close(); schedule();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (mq.matches && e.key === 'Escape' && isOpen()) {
+        close(); face.focus(); update();
+      }
+    });
+    restore.addEventListener('click', function () {
+      setHidden(false);
+      if (mq.matches) {
+        panel.hidden = false;
+        face.setAttribute('aria-expanded', 'true');
+      }
+      say('我回来啦！');
+      schedule();
+    });
+
+    window.addEventListener('resize', invalidate, { passive: true });
+    window.addEventListener('load', invalidate);
+    window.addEventListener('pageshow', invalidate);
+    document.addEventListener('load', invalidate, true);
+    document.addEventListener('toggle', invalidate, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(invalidate);
+    mq.addEventListener('change', function () { close(); invalidate(); });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(invalidate);
+      ro.observe(document.body);
+      var main = document.querySelector('main');
+      if (main) ro.observe(main);
+    }
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(invalidate);
+      document.querySelectorAll('main, .site-footer, .announce').forEach(function (area) {
+        mo.observe(area, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'open', 'class', 'style'] });
+      });
+    }
+
     var h = new Date().getHours();
     setTimeout(function () {
-      if (hidden) return;
+      // 小屏不自动弹出问候气泡，避免遮住正文；用户点击头像后仍会显示。
+      if (hidden || mq.matches) return;
       say(h < 6 ? '这么晚还在跑流程吗？早点休息哦 🌙' : h < 12 ? '早上好！今天的任务清单列好了吗？☀️' : h < 18 ? '下午好～来杯咖啡继续比对吧 ☕' : '晚上好！记得写今天的工作日志 📓');
     }, 2500);
   })();
@@ -113,6 +286,44 @@ const tips = [
   .mascot-restore { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; font-size: 1.2rem; }
   .mascot { transition: transform .35s ease, opacity .35s ease; }
   .mascot.tucked { transform: translateX(-130%); opacity: 0; pointer-events: none; }
-  @media (max-width: 767px) { .face { width: 50px; height: 50px; border-width: 2px; } .bubble { font-size: .82rem; } }
+  @media (max-width: 1023px) {
+    .mascot {
+      left: env(safe-area-inset-left);
+      bottom: max(10px, env(safe-area-inset-bottom));
+      max-width: calc(100vw - 16px);
+      translate: 0 var(--mascot-y, 0px);
+      transition: transform .2s ease, opacity .2s ease, translate .2s ease;
+    }
+    .face { width: 38px; height: 38px; margin-left: 4px; border-width: 2px; animation: none; }
+    .face:hover { transform: none; }
+    .mascot.compact .face {
+      width: 26px; height: 48px; margin-left: 0;
+      border: 1px solid var(--border); border-left: 0;
+      border-radius: 0 14px 14px 0;
+      box-shadow: 0 2px 8px rgb(0 0 0 / .18);
+    }
+    .mascot.compact.wide .face, .mascot-restore.compact.wide { width: 40px; height: 52px; }
+    .mascot.tucked:focus-within, .mascot-restore.tucked:focus-visible { transform: none; opacity: 1; pointer-events: auto; }
+    .bubble { font-size: .82rem; margin-left: 8px; max-width: min(260px, calc(100vw - 24px)); }
+    .bubble::after { left: 15px; }
+    .panel { margin-left: 8px; max-width: calc(100vw - 24px); }
+    .mascot-restore {
+      left: env(safe-area-inset-left);
+      bottom: max(10px, env(safe-area-inset-bottom));
+      width: 38px; height: 38px; margin-left: 4px;
+      background: var(--surface-solid);
+      translate: 0 var(--mascot-y, 0px);
+      transition: transform .2s ease, opacity .2s ease, translate .2s ease;
+    }
+    .mascot-restore.compact { width: 26px; height: 48px; margin-left: 0; padding: 0; border-left: 0; border-radius: 0 14px 14px 0; }
+    .mascot-restore.tucked { transform: translateX(-130%); opacity: 0; pointer-events: none; }
+    :global([data-theme='dark']) .mascot.compact .face { border-color: rgb(160 190 255 / .55); }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .face { width: 46px; height: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mascot, .mascot-restore { transition: none; }
+  }
   @media print { .mascot, .mascot-restore { display: none; } }
 </style>
