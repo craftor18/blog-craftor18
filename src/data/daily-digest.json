@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
-      "title": "Patient rankings by T-cell abundance and CD8 fraction across CITE-seq and CODEX in melanoma",
-      "summary": "bioRxiv。摘要摘录：When two assays rank patients similarly by T-cell abundance, how well do they agree on CD8 composition? We reanalyzed published annotations from CITE-seq of dissociated in-transit melanoma metastases and CODEX imaging…",
+      "title": "Skope: streaming containment estimation using syncmers",
+      "summary": "bioRxiv。摘要摘录：Motivation: A question often asked of a genome or metagenome is whether it contains particular target genes or genomes. This may be answered efficiently by sampling k-mers from target sequences and calculating the…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777200v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777594v1"
     },
     {
       "rank": 2,
-      "title": "MolLift: Target-State 3D Conformer Generation under Partial 2D Projection Constraints",
-      "summary": "bioRxiv。摘要摘录：Molecular function frequently depends on specific three-dimensional conformational states, yet isolating a state of interest within ensembles generated solely from molecular connectivity remains challenging. Here, we…",
+      "title": "One virtual heart, every test: a browser-based laboratory for teaching multimodality cardiac imaging, with technical verification",
+      "summary": "bioRxiv。摘要摘录：Purpose: Cardiac imaging is usually taught one modality at a time, although clinicians must choose and combine tests. We developed a free, browser-based laboratory in which echocardiogra-phy, nuclear cardiology,…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.777243v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777619v1"
     },
     {
       "rank": 3,
-      "title": "mitoCollab: a collaborative platform for proofreading mitochondria in volume electron microscopy with AI assistance",
-      "summary": "bioRxiv。摘要摘录：Quantitative analysis of mitochondria in volume electron microscopy (EM) needs an accurate 3D label for every mitochondrion. Automatic segmentation still makes many errors on mitochondria with complex shapes or close…",
+      "title": "Structure-informed protein language models for generalizable prediction of protein-protein binding affinity",
+      "summary": "bioRxiv。摘要摘录：Predicting the standard binding free energy ({Delta}G) of protein-protein complexes from three-dimensional structures remains a central challenge in molecular biophysics. Although deep learning predictors often report…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775222v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777537v1"
     },
     {
       "rank": 4,
-      "title": "PathwaySpectra frames pathway analysis as competitive allocation",
-      "summary": "bioRxiv。摘要摘录：Biological pathways share genes, and many change together between conditions, which makes them difficult to prioritize. Here we present PathwaySpectra, a method in which annotated pathways, data-driven modules and…",
+      "title": "dbVisuals: interactive, database-backed visualization of spatial omics data",
+      "summary": "bioRxiv。摘要摘录：High-resolution spatial omics technologies are rapidly becoming a cornerstone of tissue-based studies. Exploring these data requires iterative selection of tissue regions, cells or transcripts, followed by examination…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773715v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777593v1"
     },
     {
       "rank": 5,
-      "title": "Agentic reasoning enables mass spectrometry-guided discovery of metabolic dark matter",
-      "summary": "bioRxiv。摘要摘录：Tandem mass spectrometry (MS/MS) enables high-throughput characterization of metabolites in biological samples, yet the vast majority of acquired spectra remain unannotated, constituting metabolic dark matter. Existing…",
+      "title": "Joint cell-state discovery and phenotype prediction through compositional learning",
+      "summary": "bioRxiv。摘要摘录：Relating cell-state composition to patient phenotypes is a central goal of clinical single-cell studies. However, unsupervised clustering can merge transcriptionally similar states with distinct clinical associations.…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777087v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777673v1"
     },
     {
       "rank": 6,
-      "title": "Disease information across scales informs sensing system and deep learning model design for hyperspectral detection of plant diseases",
-      "summary": "bioRxiv。摘要摘录：Hyperspectral sensing enables plant disease detection from leaves to fields. However, whether observations at different sensing scales capture shared or complementary disease information remains unclear, leaving a gap…",
+      "title": "Detection of germline and somatic variants from brain tissue using ONT long-read sequencing data",
+      "summary": "bioRxiv。摘要摘录：Abstract: Germline variants along with tissue-specific somatic variants in the brain may influence cell biology and disease processes in trinucleotide repeat expansion disorders. Use of Oxford Nanopore technology yields…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777158v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777473v1"
     },
     {
       "rank": 7,
-      "title": "ProSift: Ultrafast sequence-based contrastive learning for billion-scale virtual screening",
-      "summary": "bioRxiv。摘要摘录：Efficiently enriching active ligands across chemical spaces of tens of millions of compounds and beyond is a central challenge in virtual screening. Conventional structure-based approaches are constrained by the…",
+      "title": "Why AI-designed protein binders look so acidic",
+      "summary": "bioRxiv。摘要摘录：AI-designed miniprotein binders look strikingly unusual: compared with natural proteins and antibodies, they are strongly acidic and depleted in aromatic residues. At first glance, this pattern might seem like a recipe…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.777233v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.777457v1"
     },
     {
       "rank": 8,
-      "title": "Modern Tree View: a script-GUI hybrid workflow with many alternative layouts for interactive phylogenetic and clustering tree visualization",
-      "summary": "bioRxiv。摘要摘录：Visualizing phylogenetic and clustering trees alongside multi-omic data is critical to evolutionary genomics and comparative biology. Yet current tools face two limitations: scripted frameworks ensure reproducibility…",
+      "title": "How much is your proteomic classifier worth? A controlled audit of data leakage in machine learning on clinical proteogenomics",
+      "summary": "bioRxiv。摘要摘录：Motivation. Machine learning applied to clinical proteomics is routinely reported with strong discrimination. Proteomic matrices, however, combine four properties that make preprocessing leakage easy to introduce and…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.27.776856v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777591v1"
     },
     {
       "rank": 9,
-      "title": "Assessing protein redesign by general-purpose language models to inform biosecurity",
-      "summary": "bioRxiv。摘要摘录：Natural-language interfaces could broaden access to protein design through direct sequence generation and assistance with Biological Design Tools (BDTs). Biosecurity assessment therefore requires evidence about the…",
+      "title": "Action-conditioned cell state transitions for generalisable perturbation prediction with ALTeR",
+      "summary": "bioRxiv。摘要摘录：Predicting cellular responses beyond experimentally measured conditions remains a central challenge for virtual cell modelling. We developed Action-conditioned Latent Transitions enhanced by Retrieval (ALTeR), a…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.765766v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.31.777672v1"
     },
     {
       "rank": 10,
-      "title": "RNA-seq-Assisted Structural Gene Annotation of an Existing Okra Genome Assembly: A Predicted Gene and Protein Sequence Resource",
-      "summary": "bioRxiv。摘要摘录：Okra (Abelmoschus esculentus L.) is an economically important vegetable crop; however, the availability of comprehensive and accessible gene annotation resources remains an important consideration for downstream genomic…",
+      "title": "RunePPI: Learning to rank protein pairs for efficient proteome-wide interaction screening",
+      "summary": "bioRxiv。摘要摘录：Motivation. The human proteome contains enough proteins to form over 200 million distinct non-self pairs. Structural modeling and experimental validation can typically cover only a small fraction of these pairs. Even…",
       "source": "bioRxiv",
-      "published": "2026-12-30",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.19.775400v1"
+      "published": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777453v1"
     }
   ]
 }
