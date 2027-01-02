@@ -1,11 +1,67 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "timezone": "Asia/Shanghai",
   "headline": "每日生信快报",
   "note": "只保留当天这一期。下一天整份替换，不另存往期。条目按公开来源的发表日期从新到旧选取。",
   "items": [
     {
       "rank": 1,
+      "title": "miREvidence: grounded and verifiable evidence reports for experimentally supported miRNA-target interactions",
+      "summary": "bioRxiv。摘要摘录：Thousands of microRNA (miRNA)-target interactions (MTIs) have been experimentally tested and curated in public databases. However, translating these findings into biological insights remains challenging, requiring the…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775789v1"
+    },
+    {
+      "rank": 2,
+      "title": "Multi-omics feature analysis through Trajectory Embeddings",
+      "summary": "bioRxiv。摘要摘录：Integrating transcriptomics and metabolomics provides a powerful approach for discovering the genes and enzymes underlying specialized metabolic pathways. However, a major challenge in pathway discovery is that…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.25.776766v1"
+    },
+    {
+      "rank": 3,
+      "title": "Comprehensive evaluation of single-cell data integration benchmarking",
+      "summary": "bioRxiv。摘要摘录：The accessibility of single-cell technologies has led to large datasets comprising numerous samples across different technologies, conditions, and experiments. Data integration, the removal of technical (batch) effects…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.764948v1"
+    },
+    {
+      "rank": 4,
+      "title": "The Dirichlet (Alpha)-Multinomial Distribution as a model in Genomics and the utility of Artificial Intelligence in exploring gene interaction and epigenetics of depression, anxiety and Chronic Pain: development of a preliminary model",
+      "summary": "bioRxiv。摘要摘录：The Biopsychosocial Model (BPSM) in medical science and practice has significant utility. An expansion of how the model could be applied specifically in chronic pain condition such as Depression has been presented…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.20.775540v1"
+    },
+    {
+      "rank": 5,
+      "title": "Metacell pretraining accelerates and improves representation learning from single-cell transcriptomes",
+      "summary": "bioRxiv。摘要摘录：The scale and sparsity of single-cell transcriptomes hinder efficient biological representation learning. We introduce MetacellFormer, pretrained on metacells that aggregate transcriptionally similar cells. Aggregation…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775772v1"
+    },
+    {
+      "rank": 6,
+      "title": "Optimal transport uncovers sex-specific aging trajectories from scRNA-seq data",
+      "summary": "bioRxiv。摘要摘录：Aging is a sex-specific process: in mammals, females typically outlive males, and many age-associated diseases have sex-biased prevalence and presentation, yet the cellular mechanisms underlying these differences remain…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.21.775844v1"
+    },
+    {
+      "rank": 7,
+      "title": "Generating COL1A2 Protein Barcodes from Vertebrate Genome Data",
+      "summary": "bioRxiv。摘要摘录：As the dominant bone protein across vertebrates, Type I collagen (COL1) is a valuable taxonomic and phylogenetic information source. Owing to their superior stability and reliability over DNA-based methods, COL1-based…",
+      "source": "bioRxiv",
+      "published": "2027-01-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.22.775676v1"
+    },
+    {
+      "rank": 8,
       "title": "Skope: streaming containment estimation using syncmers",
       "summary": "bioRxiv。摘要摘录：Motivation: A question often asked of a genome or metagenome is whether it contains particular target genes or genomes. This may be answered efficiently by sampling k-mers from target sequences and calculating the…",
       "source": "bioRxiv",
@@ -13,7 +69,7 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777594v1"
     },
     {
-      "rank": 2,
+      "rank": 9,
       "title": "One virtual heart, every test: a browser-based laboratory for teaching multimodality cardiac imaging, with technical verification",
       "summary": "bioRxiv。摘要摘录：Purpose: Cardiac imaging is usually taught one modality at a time, although clinicians must choose and combine tests. We developed a free, browser-based laboratory in which echocardiogra-phy, nuclear cardiology,…",
       "source": "bioRxiv",
@@ -21,68 +77,12 @@
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777619v1"
     },
     {
-      "rank": 3,
+      "rank": 10,
       "title": "Structure-informed protein language models for generalizable prediction of protein-protein binding affinity",
       "summary": "bioRxiv。摘要摘录：Predicting the standard binding free energy ({Delta}G) of protein-protein complexes from three-dimensional structures remains a central challenge in molecular biophysics. Although deep learning predictors often report…",
       "source": "bioRxiv",
       "published": "2026-12-31",
       "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777537v1"
-    },
-    {
-      "rank": 4,
-      "title": "dbVisuals: interactive, database-backed visualization of spatial omics data",
-      "summary": "bioRxiv。摘要摘录：High-resolution spatial omics technologies are rapidly becoming a cornerstone of tissue-based studies. Exploring these data requires iterative selection of tissue regions, cells or transcripts, followed by examination…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777593v1"
-    },
-    {
-      "rank": 5,
-      "title": "Joint cell-state discovery and phenotype prediction through compositional learning",
-      "summary": "bioRxiv。摘要摘录：Relating cell-state composition to patient phenotypes is a central goal of clinical single-cell studies. However, unsupervised clustering can merge transcriptionally similar states with distinct clinical associations.…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777673v1"
-    },
-    {
-      "rank": 6,
-      "title": "Detection of germline and somatic variants from brain tissue using ONT long-read sequencing data",
-      "summary": "bioRxiv。摘要摘录：Abstract: Germline variants along with tissue-specific somatic variants in the brain may influence cell biology and disease processes in trinucleotide repeat expansion disorders. Use of Oxford Nanopore technology yields…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777473v1"
-    },
-    {
-      "rank": 7,
-      "title": "Why AI-designed protein binders look so acidic",
-      "summary": "bioRxiv。摘要摘录：AI-designed miniprotein binders look strikingly unusual: compared with natural proteins and antibodies, they are strongly acidic and depleted in aromatic residues. At first glance, this pattern might seem like a recipe…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.777457v1"
-    },
-    {
-      "rank": 8,
-      "title": "How much is your proteomic classifier worth? A controlled audit of data leakage in machine learning on clinical proteogenomics",
-      "summary": "bioRxiv。摘要摘录：Motivation. Machine learning applied to clinical proteomics is routinely reported with strong discrimination. Proteomic matrices, however, combine four properties that make preprocessing leakage easy to introduce and…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777591v1"
-    },
-    {
-      "rank": 9,
-      "title": "Action-conditioned cell state transitions for generalisable perturbation prediction with ALTeR",
-      "summary": "bioRxiv。摘要摘录：Predicting cellular responses beyond experimentally measured conditions remains a central challenge for virtual cell modelling. We developed Action-conditioned Latent Transitions enhanced by Retrieval (ALTeR), a…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.31.777672v1"
-    },
-    {
-      "rank": 10,
-      "title": "RunePPI: Learning to rank protein pairs for efficient proteome-wide interaction screening",
-      "summary": "bioRxiv。摘要摘录：Motivation. The human proteome contains enough proteins to form over 200 million distinct non-self pairs. Structural modeling and experimental validation can typically cover only a small fraction of these pairs. Even…",
-      "source": "bioRxiv",
-      "published": "2026-12-31",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777453v1"
     }
   ]
 }
